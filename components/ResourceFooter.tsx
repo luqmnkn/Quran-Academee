@@ -73,7 +73,7 @@ export default function ResourceFooter({ onOpenTrialModal }: ResourceFooterProps
               <div className="relative w-72 sm:w-80 lg:w-[380px] h-[300px] sm:h-[340px] lg:h-[380px] flex items-end justify-end pointer-events-none">
                 <Image
                   src="/images/footerpicture.png"
-                  alt="Quran Academee Learning"
+                  alt="Online Quran learning and Islamic studies illustration by Quran Academee"
                   width={600}
                   height={500}
                   className="object-contain object-bottom w-full h-full filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.3)]"

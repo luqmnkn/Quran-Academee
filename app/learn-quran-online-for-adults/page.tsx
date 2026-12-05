@@ -17,16 +17,25 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Learn Quran Online for Adults | Private 1-on-1 Classes | Quran Academee',
+  title: 'Learn Quran Online for Adults | 1-on-1 Classes',
   description:
-    'Private, judgment-free online Quran classes for adults. Learn Tajweed, reading, and Quranic Arabic at your own pace with certified scholars. 24/7 flexible hours.',
+    'Private, judgment-free online Quran classes for adults. Learn online Quran reading, Tajweed & Quranic Arabic 1-on-1 with certified teachers 24/7.',
+  keywords: [
+    'learn Quran online for adults',
+    'online quran reading',
+    'online quran teacher',
+    'tajweed teacher',
+    'quran teacher',
+    'online Islamic education',
+    'quran academy',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/learn-quran-online-for-adults',
   },
   openGraph: {
-    title: 'Learn Quran Online for Adults | Private 1-on-1 Classes | Quran Academee',
+    title: 'Learn Quran Online for Adults | 1-on-1 Classes | Quran Academee',
     description:
-      'Private, judgment-free online Quran classes for adults. Learn Tajweed, reading, and Quranic Arabic at your own pace with certified scholars. 24/7 flexible hours.',
+      'Private, judgment-free online Quran classes for adults. Learn online Quran reading, Tajweed & Quranic Arabic 1-on-1 with certified teachers 24/7.',
     url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
     siteName: 'Quran Academee',
     images: [
@@ -34,7 +43,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Learn Quran Online for Adults',
+        alt: 'Learn Quran Online for Adults at Quran Academee',
       },
     ],
     locale: 'en_US',
@@ -42,10 +51,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Learn Quran Online for Adults | Beginners to Advanced Tajweed',
+    title: 'Learn Quran Online for Adults | 1-on-1 Classes | Quran Academee',
     description:
       'Personalized 1-on-1 online Quran classes for busy adults. Flexible 24/7 scheduling, certified male & female teachers, and private learning.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Learn Quran Online for Adults at Quran Academee',
+      },
+    ],
   },
 };
 
@@ -53,13 +67,22 @@ export default function LearnQuranForAdultsPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/learn-quran-online-for-adults#course',
+    url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
     name: 'Learn Quran Online for Adults',
     description:
-      'Private, judgment-free 1-on-1 online Quran classes tailored for adult beginners, professionals, and reverts. Master Tajweed, reading fluency, and Quranic Arabic.',
+      'Private, judgment-free 1-on-1 online Quran classes tailored for adult beginners, professionals, and reverts. Master Tajweed, online Quran reading fluency, and Quranic Arabic.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['Adults', 'Beginners', 'Reverts'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -67,6 +90,15 @@ export default function LearnQuranForAdultsPage() {
       priceCurrency: 'USD',
       category: 'Adult Online Quran Tuition',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -129,19 +161,19 @@ export default function LearnQuranForAdultsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -372,6 +404,6 @@ export default function LearnQuranForAdultsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

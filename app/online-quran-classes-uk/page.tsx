@@ -16,16 +16,24 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes UK | 1-on-1 Lessons in British Time | Quran Academee',
+  title: 'Online Quran Classes UK | GMT/BST 1-on-1 Lessons',
   description:
-    'Certified 1-on-1 online Quran classes for UK kids and adults. Convenient GMT/BST timings (4pm-8pm), certified male & female scholars, from £28/month. Book a 3-day free trial.',
+    'Certified 1-on-1 online Quran classes in the UK. Flexible GMT/BST timings (4pm–8pm) with male & female Quran teachers from £28/mo. Free trial!',
+  keywords: [
+    'online Quran classes UK',
+    'online quran teacher UK',
+    'quran academy UK',
+    'tajweed teacher UK',
+    'online quran reading',
+    'online Islamic education UK',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/online-quran-classes-uk',
   },
   openGraph: {
-    title: 'Online Quran Classes UK | 1-on-1 Lessons in British Time | Quran Academee',
+    title: 'Online Quran Classes UK | GMT/BST 1-on-1 Lessons | Quran Academee',
     description:
-      'Certified 1-on-1 online Quran classes for UK kids and adults. Convenient GMT/BST timings (4pm-8pm), certified male & female scholars, from £28/month. Book a 3-day free trial.',
+      'Certified 1-on-1 online Quran classes in the UK. Flexible GMT/BST timings (4pm–8pm) with male & female Quran teachers from £28/mo. Free trial!',
     url: 'https://www.quranacademee.com/online-quran-classes-uk',
     siteName: 'Quran Academee',
     images: [
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Online Quran Classes in the UK',
+        alt: 'Online Quran Classes in the UK — Quran Academee',
       },
     ],
     locale: 'en_GB',
@@ -41,10 +49,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes UK | 1-on-1 Lessons in British Time | Quran Academee',
+    title: 'Online Quran Classes UK | GMT/BST 1-on-1 Lessons | Quran Academee',
     description:
       'Certified 1-on-1 online Quran classes for UK kids and adults. Convenient GMT/BST timings (4pm-8pm), certified male & female scholars, from £28/month.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Online Quran Classes in the UK — Quran Academee',
+      },
+    ],
   },
 };
 
@@ -52,13 +65,22 @@ export default function OnlineQuranClassesUKPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/online-quran-classes-uk#course',
+    url: 'https://www.quranacademee.com/online-quran-classes-uk',
     name: 'Online Quran Classes UK',
     description:
       'Live 1-on-1 online Quran tutoring across London, Birmingham, Manchester, and the UK. British GMT/BST schedule, certified male and female scholars, and Tajweed mastery.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['UK Kids', 'UK Teens', 'UK Adults'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -66,6 +88,15 @@ export default function OnlineQuranClassesUKPage() {
       priceCurrency: 'GBP',
       category: 'UK Online Quran Classes',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/online-quran-classes-uk',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -128,19 +159,19 @@ export default function OnlineQuranClassesUKPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -298,6 +329,6 @@ export default function OnlineQuranClassesUKPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

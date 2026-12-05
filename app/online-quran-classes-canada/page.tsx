@@ -16,16 +16,24 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes in Canada | 1-on-1 Lessons | Quran Academee',
+  title: 'Online Quran Classes in Canada | 1-on-1 Lessons',
   description:
-    'Certified 1-on-1 online Quran classes for Canadian kids and adults. Safe, warm home learning across Toronto, Calgary, Vancouver & Ottawa. Starting from CA$45/month with 3-day free trial.',
+    'Certified 1-on-1 online Quran classes in Canada across Toronto, Calgary, Vancouver & Ottawa. Male & female Quran teachers from CA$45/mo. Free trial.',
+  keywords: [
+    'online Quran classes Canada',
+    'online quran teacher Canada',
+    'quran academy Canada',
+    'tajweed teacher Canada',
+    'online quran reading',
+    'online Islamic education Canada',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/online-quran-classes-canada',
   },
   openGraph: {
     title: 'Online Quran Classes in Canada | 1-on-1 Lessons | Quran Academee',
     description:
-      'Certified 1-on-1 online Quran classes for Canadian kids and adults. Safe, warm home learning across Toronto, Calgary, Vancouver & Ottawa. Starting from CA$45/month with 3-day free trial.',
+      'Certified 1-on-1 online Quran classes in Canada across Toronto, Calgary, Vancouver & Ottawa. Male & female Quran teachers from CA$45/mo. Free trial.',
     url: 'https://www.quranacademee.com/online-quran-classes-canada',
     siteName: 'Quran Academee',
     images: [
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Online Quran Classes in Canada',
+        alt: 'Online Quran Classes in Canada — Quran Academee',
       },
     ],
     locale: 'en_CA',
@@ -41,10 +49,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes Canada | 1-on-1 Lessons across Canadian Timezones',
+    title: 'Online Quran Classes in Canada | 1-on-1 Lessons | Quran Academee',
     description:
       'Certified online Quran classes for Muslim families in Toronto, Calgary, Montreal, Vancouver & across Canada. 1-on-1 lessons from CA$45/month.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Online Quran Classes in Canada — Quran Academee',
+      },
+    ],
   },
 };
 
@@ -52,13 +65,22 @@ export default function OnlineQuranClassesCanadaPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/online-quran-classes-canada#course',
+    url: 'https://www.quranacademee.com/online-quran-classes-canada',
     name: 'Online Quran Classes Canada',
     description:
       'Live 1-on-1 online Quran classes across Toronto, Mississauga, Calgary, Vancouver, Ottawa, and all Canadian provinces. Certified male and female scholars.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['Canadian Kids', 'Canadian Teens', 'Canadian Adults'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -66,6 +88,15 @@ export default function OnlineQuranClassesCanadaPage() {
       priceCurrency: 'CAD',
       category: 'Canada Online Quran Classes',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/online-quran-classes-canada',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -128,19 +159,19 @@ export default function OnlineQuranClassesCanadaPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -298,6 +329,6 @@ export default function OnlineQuranClassesCanadaPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

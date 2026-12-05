@@ -18,16 +18,25 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Female Quran Teacher Online | Certified 1-on-1 Classes for Sisters & Kids',
+  title: 'Female Online Quran Teacher for Sisters & Kids',
   description:
-    'Learn with verified female Quran teachers online. Certified Alimas & Hafizat providing private 1-on-1 Tajweed, Hifz, and Qaida classes for sisters and young children.',
+    'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.',
+  keywords: [
+    'female Quran teacher online',
+    'online quran teacher',
+    'quran teacher',
+    'tajweed teacher',
+    'online quran reading',
+    'online Islamic education',
+    'quran academy',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/female-quran-teacher-online',
   },
   openGraph: {
-    title: 'Female Quran Teacher Online | Certified 1-on-1 Classes for Sisters & Kids',
+    title: 'Female Online Quran Teacher for Sisters & Kids | Quran Academee',
     description:
-      'Learn with verified female Quran teachers online. Certified Alimas & Hafizat providing private 1-on-1 Tajweed, Hifz, and Qaida classes for sisters and young children.',
+      'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.',
     url: 'https://www.quranacademee.com/female-quran-teacher-online',
     siteName: 'Quran Academee',
     images: [
@@ -35,7 +44,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Female Quran Teacher Online',
+        alt: 'Female Online Quran Teacher at Quran Academee',
       },
     ],
     locale: 'en_US',
@@ -43,10 +52,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Female Quran Teacher Online | 1-on-1 Classes for Sisters & Kids',
+    title: 'Female Online Quran Teacher for Sisters & Kids | Quran Academee',
     description:
       'Learn Quran with certified female Quran teachers online. Private 1-on-1 classes in Tajweed, Hifz, and Qaida for sisters and young children.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Female Online Quran Teacher at Quran Academee',
+      },
+    ],
   },
 };
 
@@ -54,13 +68,22 @@ export default function FemaleQuranTeacherPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/female-quran-teacher-online#course',
+    url: 'https://www.quranacademee.com/female-quran-teacher-online',
     name: 'Female Quran Teacher Online Classes',
     description:
       'Private 1-on-1 online Quran classes led exclusively by certified female scholars, Alimas, and Hafizat. Designed for sisters and young children.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['Sisters', 'Teenage Girls', 'Young Children'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -68,6 +91,15 @@ export default function FemaleQuranTeacherPage() {
       priceCurrency: 'USD',
       category: 'Female Scholar Quran Tuition',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/female-quran-teacher-online',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Female Scholars',
+      },
     },
   };
 
@@ -130,19 +162,19 @@ export default function FemaleQuranTeacherPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -306,6 +338,6 @@ export default function FemaleQuranTeacherPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

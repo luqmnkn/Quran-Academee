@@ -6,16 +6,25 @@ import TeamMarquee from '@/components/TeamMarquee';
 import CourseCtaCard from '@/components/CourseCtaCard';
 
 export const metadata: Metadata = {
-  title: 'About Quran Academee | Story, Faculty & Scholarly Supervision',
+  title: {
+    absolute: 'About Quran Academee | Faculty & Scholarly Supervision',
+  },
   description:
-    'Learn about Quran Academee, our Madinah University scholarly supervision under Sheikh Jawwad Musa, authentic 1-on-1 methodology, and certified faculty teaching worldwide.',
+    'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
+  keywords: [
+    'quran academy',
+    'online Islamic education',
+    'Sheikh Jawwad Musa',
+    'online quran teacher',
+    'Quran Academee faculty',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/about',
   },
   openGraph: {
-    title: 'About Quran Academee | Story, Faculty & Scholarly Supervision',
+    title: 'About Quran Academee | Faculty & Scholarly Supervision',
     description:
-      'Learn about Quran Academee, our Madinah University scholarly supervision under Sheikh Jawwad Musa, authentic 1-on-1 methodology, and certified faculty teaching worldwide.',
+      'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
     url: 'https://www.quranacademee.com/about',
     siteName: 'Quran Academee',
     images: [
@@ -23,7 +32,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'About Quran Academee',
+        alt: 'About Quran Academee — Online Quran Academy',
       },
     ],
     locale: 'en_US',
@@ -31,10 +40,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Quran Academee | Story, Faculty & Scholarly Supervision',
+    title: 'About Quran Academee | Faculty & Scholarly Supervision',
     description:
-      'Learn about Quran Academee, our Madinah University scholarly supervision under Sheikh Jawwad Musa, authentic 1-on-1 methodology, and certified faculty teaching worldwide.',
-    images: ['/images/link.png'],
+      'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'About Quran Academee — Online Quran Academy',
+      },
+    ],
   },
 };
 
@@ -42,10 +56,13 @@ export default function AboutPage() {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
+    '@id': 'https://www.quranacademee.com/about#webpage',
+    url: 'https://www.quranacademee.com/about',
     name: 'About Quran Academee',
     description:
       'The story, scholarly leadership, and pedagogical methodology of Quran Academee, under the academic supervision of Sheikh Jawwad Musa.',
     mainEntity: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
       url: 'https://www.quranacademee.com',
@@ -90,15 +107,15 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -210,7 +227,7 @@ export default function AboutPage() {
               <div className="w-full h-full flex flex-col items-center justify-center">
                 <Image
                   src="/images/footerLogo.png"
-                  alt="Quran Academee logo"
+                  alt="Quran Academee online Islamic education and Quran academy emblem"
                   width={500}
                   height={400}
                   priority
@@ -248,7 +265,7 @@ export default function AboutPage() {
           <div className="relative w-64 sm:w-72 md:w-80 lg:w-[360px] shrink-0 -mt-20 sm:-mt-24 md:-mt-16 md:self-end flex justify-center z-10">
             <Image
               src="/images/shiekhJawwad.png"
-              alt="Sheikh Jawwad Moosa"
+              alt="Sheikh Jawwad Moosa, Madinah University graduate and Quran Academee academic supervisor"
               width={380}
               height={440}
               priority
@@ -285,6 +302,6 @@ export default function AboutPage() {
 
       {/* SECTION 5: UNIFIED CTA CARD */}
       <CourseCtaCard className="mb-8" />
-    </main>
+    </div>
   );
 }

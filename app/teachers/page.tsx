@@ -15,16 +15,24 @@ import TeamMarquee from '@/components/TeamMarquee';
 import { TEACHERS } from '@/lib/teachersData';
 
 export const metadata: Metadata = {
-  title: 'Our Certified Quran Teachers & Scholars | Quran Academee',
+  title: 'Certified Online Quran & Tajweed Teachers',
   description:
-    'Meet verified online Quran teachers at Quran Academee. Certified scholars, Huffaz, and Tajweed educators fluent in English with child-centered pedagogy.',
+    'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
+  keywords: [
+    'online quran teacher',
+    'quran teacher',
+    'tajweed teacher',
+    'female Quran teacher',
+    'certified Quran scholars',
+    'quran academy',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/teachers',
   },
   openGraph: {
-    title: 'Our Certified Quran Teachers & Scholars | Quran Academee',
+    title: 'Certified Online Quran & Tajweed Teachers | Quran Academee',
     description:
-      'Meet verified online Quran teachers at Quran Academee. Certified scholars, Huffaz, and Tajweed educators fluent in English with child-centered pedagogy.',
+      'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
     url: 'https://www.quranacademee.com/teachers',
     siteName: 'Quran Academee',
     images: [
@@ -32,7 +40,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Quran Academee Faculty and Teachers',
+        alt: 'Quran Academee Certified Quran & Tajweed Teachers',
       },
     ],
     locale: 'en_US',
@@ -40,10 +48,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Our Certified Quran Teachers & Scholars | Quran Academee',
+    title: 'Certified Online Quran & Tajweed Teachers | Quran Academee',
     description:
-      'Meet verified online Quran teachers at Quran Academee. Certified scholars, Huffaz, and Tajweed educators fluent in English with child-centered pedagogy.',
-    images: ['/images/link.png'],
+      'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Certified Quran & Tajweed Teachers',
+      },
+    ],
   },
 };
 
@@ -61,9 +74,10 @@ export default function TeachersPage() {
         name: teacher.name,
         jobTitle: teacher.title,
         description: teacher.bio,
-        image: `https://www.quranacademee.com${teacher.image}`,
+        image: `https://www.quranacademee.com${encodeURI(teacher.image)}`,
         knowsLanguage: teacher.languages,
         worksFor: {
+          '@id': 'https://www.quranacademee.com/#organization',
           '@type': 'EducationalOrganization',
           name: 'Quran Academee',
           url: 'https://www.quranacademee.com',
@@ -92,15 +106,15 @@ export default function TeachersPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(teacherSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(teacherSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -260,7 +274,7 @@ export default function TeachersPage() {
               <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-200/90 shadow-md mb-6 bg-slate-100 shrink-0">
                 <Image
                   src={teacher.image}
-                  alt={teacher.name}
+                  alt={`${teacher.name} — ${teacher.title} at Quran Academee`}
                   width={208}
                   height={208}
                   className="w-full h-full object-cover object-top"
@@ -304,6 +318,6 @@ export default function TeachersPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

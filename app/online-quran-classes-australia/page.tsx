@@ -10,16 +10,24 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes Australia | 1-on-1 AEST Lessons | Quran Academee',
+  title: 'Online Quran Classes Australia | AEST/AWST Tutors',
   description:
-    'Certified 1-on-1 online Quran classes for Australian kids and adults in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings from A$50/mo. Book a 3-day free trial.',
+    'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!',
+  keywords: [
+    'online Quran classes Australia',
+    'online quran teacher Australia',
+    'quran academy Australia',
+    'tajweed teacher Australia',
+    'online quran reading',
+    'online Islamic education Australia',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/online-quran-classes-australia',
   },
   openGraph: {
-    title: 'Online Quran Classes Australia | 1-on-1 AEST Lessons | Quran Academee',
+    title: 'Online Quran Classes Australia | AEST/AWST Tutors | Quran Academee',
     description:
-      'Certified 1-on-1 online Quran classes for Australian kids and adults in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings from A$50/mo. Book a 3-day free trial.',
+      'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!',
     url: 'https://www.quranacademee.com/online-quran-classes-australia',
     siteName: 'Quran Academee',
     images: [
@@ -27,7 +35,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Online Quran Classes in Australia',
+        alt: 'Online Quran Classes in Australia — Quran Academee',
       },
     ],
     locale: 'en_AU',
@@ -35,10 +43,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes Australia | 1-on-1 Classes in AEST/AWST Time',
+    title: 'Online Quran Classes Australia | AEST/AWST Tutors | Quran Academee',
     description:
       'Premier online Quran classes for kids and adults in Sydney, Melbourne, Brisbane & Perth. Certified male and female scholars from A$50/month.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Online Quran Classes in Australia — Quran Academee',
+      },
+    ],
   },
 };
 
@@ -46,13 +59,22 @@ export default function OnlineQuranClassesAustraliaPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/online-quran-classes-australia#course',
+    url: 'https://www.quranacademee.com/online-quran-classes-australia',
     name: 'Online Quran Classes Australia',
     description:
       'Live 1-on-1 online Quran tutoring across Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional Australia. Synchronized AEST and AWST timezones.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['Australian Kids', 'Australian Teens', 'Australian Adults'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -60,6 +82,15 @@ export default function OnlineQuranClassesAustraliaPage() {
       priceCurrency: 'AUD',
       category: 'Australia Online Quran Classes',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/online-quran-classes-australia',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -122,19 +153,19 @@ export default function OnlineQuranClassesAustraliaPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -292,6 +323,6 @@ export default function OnlineQuranClassesAustraliaPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

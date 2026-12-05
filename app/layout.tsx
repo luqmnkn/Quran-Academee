@@ -1,12 +1,39 @@
 import React, { Suspense } from 'react';
+import type { Metadata } from 'next';
 import Script from 'next/script';
 import LayoutContent from './LayoutContent';
 import './globals.css';
 
-export const metadata = {
-  title: 'Online Quran Classes for Kids & Adults | Quran Academee',
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  process.env.GOOGLE_SITE_VERIFICATION;
+
+const bingVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
+  process.env.BING_SITE_VERIFICATION;
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Online Quran Classes for Kids & Adults | Quran Academee',
+    template: '%s | Quran Academee',
+  },
   description:
-    'Master Tajweed, reading & Hifz with certified 1-on-1 online Quran teachers. Interactive online Quran classes for kids and adults worldwide. Book a free trial class today.',
+    'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
+  keywords: [
+    'online Islamic education',
+    'online quran reading',
+    'online quran teacher',
+    'quran academy',
+    'quran teacher',
+    'tajweed teacher',
+    'basics of islam',
+    'islamic courses for teens',
+    'online Quran classes',
+    'Quran Academee',
+    'learn Quran online',
+    'female Quran teacher',
+    'online Hifz program',
+  ],
   // Base URL ensures all relative Open Graph image paths resolve correctly
   metadataBase: new URL('https://www.quranacademee.com'),
 
@@ -18,7 +45,7 @@ export const metadata = {
   openGraph: {
     title: 'Online Quran Classes for Kids & Adults | Quran Academee',
     description:
-      'Master Tajweed, reading & Hifz with certified 1-on-1 online Quran teachers. Interactive online Quran classes for kids and adults worldwide. Book a free trial class today.',
+      'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
     url: 'https://www.quranacademee.com',
     siteName: 'Quran Academee',
     images: [
@@ -26,7 +53,7 @@ export const metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Quran Academee Preview',
+        alt: 'Quran Academee — Online Quran Academy & Islamic Education',
       },
     ],
     locale: 'en_US',
@@ -36,8 +63,13 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Online Quran Classes for Kids & Adults | Quran Academee',
     description:
-      'Master Tajweed, reading & Hifz with certified 1-on-1 online Quran teachers. Interactive online Quran classes for kids and adults worldwide. Book a free trial class today.',
-    images: ['/images/link.png'],
+      'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee — Online Quran Academy & Islamic Education',
+      },
+    ],
   },
   robots: {
     index: true,
@@ -52,14 +84,14 @@ export const metadata = {
   },
   category: 'education',
   verification: {
-    google:
-      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-      process.env.GOOGLE_SITE_VERIFICATION,
-    other: {
-      'msvalidate.01':
-        process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
-        process.env.BING_SITE_VERIFICATION,
-    },
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification
+      ? {
+          other: {
+            'msvalidate.01': bingVerification,
+          },
+        }
+      : {}),
   },
 };
 
@@ -70,14 +102,28 @@ const organizationAndWebsiteSchema = {
       '@type': 'EducationalOrganization',
       '@id': 'https://www.quranacademee.com/#organization',
       name: 'Quran Academee',
+      alternateName: 'Quran Academee Online Quran Academy',
       url: 'https://www.quranacademee.com',
       logo: 'https://www.quranacademee.com/images/favicon.png',
       image: 'https://www.quranacademee.com/images/link.png',
       description:
-        'An international online Quran academy guiding students from proper recitation and Hifz to deep translation, understanding, and daily Islamic life application under scholarly supervision.',
+        'An international online Quran academy offering online Islamic education, 1-on-1 online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for kids, teens, and adults under scholarly supervision.',
       email: 'contact@quranacademee.com',
       telephone: '+923702680670',
-      areaServed: 'Worldwide',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+923702680670',
+        email: 'contact@quranacademee.com',
+        contactType: 'admissions',
+        availableLanguage: ['English', 'Arabic', 'Urdu'],
+      },
+      areaServed: [
+        'Worldwide',
+        'United States',
+        'United Kingdom',
+        'Canada',
+        'Australia',
+      ],
       sameAs: [
         'https://www.facebook.com/quranacademee1',
         'https://www.instagram.com/quranacademee/',
@@ -87,13 +133,22 @@ const organizationAndWebsiteSchema = {
         'https://www.reddit.com/user/quranacademee',
       ],
       knowsAbout: [
-        'Quran Recitation',
+        'Online Islamic Education',
+        'Online Quran Reading',
         'Tajweed Rules',
         'Quran Memorization (Hifz)',
-        'Arabic Language',
-        'Islamic Studies',
+        'Basics of Islam',
+        'Islamic Courses for Teens',
+        'Quranic Arabic',
+        'Conversational Arabic',
         'Masnoon Duas',
+        'Alqaida Almadania',
       ],
+      audience: {
+        '@type': 'EducationalAudience',
+        educationalRole: 'student',
+        audienceType: ['Kids', 'Teens', 'Adults', 'Beginners'],
+      },
       priceRange: '$$',
     },
     {
@@ -101,6 +156,8 @@ const organizationAndWebsiteSchema = {
       '@id': 'https://www.quranacademee.com/#website',
       url: 'https://www.quranacademee.com',
       name: 'Quran Academee',
+      description:
+        'International online Quran academy providing live 1-on-1 online Quran reading, Tajweed teachers, Hifz, and Islamic education courses for kids, teens, and adults.',
       inLanguage: 'en-US',
       publisher: {
         '@id': 'https://www.quranacademee.com/#organization',
@@ -121,7 +178,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationAndWebsiteSchema),
+            __html: JSON.stringify(organizationAndWebsiteSchema).replace(/</g, '\\u003c'),
           }}
         />
         {/* Google tag (gtag.js) */}

@@ -26,6 +26,7 @@ export interface CourseDetail {
   h1: string;
   metaTitle: string;
   metaDescription: string;
+  keywords: string[];
   answerFirstSummary: string;
   category: string;
   ageGroup: string;
@@ -58,8 +59,17 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Madani Qaida',
     arabicTitle: 'القاعدة المدنية',
     h1: 'Online Madani Qaida Classes for Kids & Beginners',
-    metaTitle: 'Online Madani Qaida Classes for Kids & Adults | Quran Academee',
-    metaDescription: 'Learn Madani Qaida online with certified Quran tutors. Master Arabic letters, Makharij pronunciation, and reading rules. Book a free trial class today.',
+    metaTitle: 'Online Madani Qaida Classes for Kids & Adults',
+    metaDescription: 'Learn Madani Qaida online with a certified Quran teacher. Master Arabic letters, Makharij & reading rules. Book a 3-day free trial today.',
+    keywords: [
+      'Madani Qaida online',
+      'Noorani Qaida online',
+      'online quran teacher',
+      'quran teacher for kids',
+      'online quran reading',
+      'basics of islam',
+      'quran academy',
+    ],
     answerFirstSummary:
       'Online Madani Qaida classes at Quran Academee provide live, 1-on-1 foundational Quran reading instruction for kids and adult beginners. Students learn correct Arabic alphabet pronunciation (Makharij), letter joining, Harakat, and basic phonetic rules through certified scholars, transitioning smoothly from Noorani to Madani script for lifelong Quranic recitation fluency.',
     category: 'Foundations & Reading',
@@ -235,8 +245,16 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Quran Reading',
     arabicTitle: 'تلاوة القرآن الكريم',
     h1: 'Online Quran Reading Classes with Fluency & Tajweed',
-    metaTitle: 'Online Quran Reading Classes with Fluency | Quran Academee',
-    metaDescription: 'Read the Holy Quran fluently online with certified 1-on-1 scholars. Master smooth Mushaf reading, pause signs, and Tajweed. Book your free trial class today.',
+    metaTitle: 'Online Quran Reading Classes with Fluency',
+    metaDescription: 'Master online Quran reading fluently with a certified 1-on-1 Quran teacher. Learn Mushaf fluency, Waqf rules & Tajweed. Book a free trial.',
+    keywords: [
+      'online quran reading',
+      'online quran teacher',
+      'quran teacher',
+      'learn quran reading online',
+      'quran academy',
+      'online Islamic education',
+    ],
     answerFirstSummary:
       'Online Quran reading classes at Quran Academee offer personalized 1-on-1 lessons designed to help children and adults recite the Holy Quran directly from the Mushaf with ease. Under certified tutors, learners master word-by-word reading, pause signs (Waqf), breath coordination, and foundational Tajweed, bridging fluent recitation with verse comprehension and practical spirituality.',
     category: 'Fluency & Recitation',
@@ -407,8 +425,16 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Tajweed Classes',
     arabicTitle: 'قواعد التجويد',
     h1: 'Online Tajweed Classes with Certified Quran Scholars',
-    metaTitle: 'Online Tajweed Classes with Certified Scholars | Quran Academee',
-    metaDescription: 'Master Tajweed rules online with 1-on-1 certified Quran scholars. Learn Tarteel, Noon Sakinah, Mudood, and precise Makharij. Book a free trial class today.',
+    metaTitle: 'Online Tajweed Classes with Tajweed Teacher',
+    metaDescription: 'Learn Tajweed online 1-on-1 with a certified Tajweed teacher. Master Tarteel, Noon Sakinah, Mudood & Makharij. Book a free trial class today.',
+    keywords: [
+      'tajweed teacher',
+      'online tajweed classes',
+      'online quran teacher',
+      'quran teacher',
+      'online quran reading',
+      'quran academy',
+    ],
     answerFirstSummary:
       'Online Tajweed classes at Quran Academee provide rigorous 1-on-1 training in classical Quranic recitation (Tarteel). Guided by certified scholars and expert Tajweed instructors, students master the rules of Noon Sakinah, Meem Sakinah, Mudood, and precise Makharij, eliminating hidden errors and reciting the Holy Quran with divine beauty, precision, and reverent mindfulness.',
     category: 'Advanced Recitation',
@@ -580,8 +606,16 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Hifz Program',
     arabicTitle: 'حفظ القرآن الكريم',
     h1: 'Online Quran Memorization (Hifz) Program for Kids & Adults',
-    metaTitle: 'Online Quran Memorization (Hifz) Program | Quran Academee',
-    metaDescription: 'Memorize the Holy Quran online with live 1-on-1 senior Huffaz. Structured daily Sabaq, Sabqi, and Manzil retention routines. Book a free trial class today.',
+    metaTitle: 'Online Quran Memorization (Hifz) Program',
+    metaDescription: 'Memorize the Quran online 1-on-1 with senior Huffaz and Quran teachers. Structured Sabaq, Sabqi, and Manzil revision. Book a free trial.',
+    keywords: [
+      'online Hifz program',
+      'Quran memorization online',
+      'online quran teacher',
+      'quran academy',
+      'islamic courses for teens',
+      'online Islamic education',
+    ],
     answerFirstSummary:
       'The online Hifz program at Quran Academee offers a structured, individualized memorization journey guided by senior Huffaz and scholars. Students follow a proven three-part daily method—Sabaq (new lesson), Sabqi (recent revision), and Manzil (cumulative retention)—ensuring steady progress, flawless Tajweed, long-term Quran retention, and deep spiritual connection to the memorized verses.',
     category: 'Memorization (Hifz)',
@@ -755,8 +789,15 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Hifz Revision',
     arabicTitle: 'مراجعة وتثبيت الحفظ',
     h1: 'Online Hifz Revision & Retention Partner for Huffaz',
-    metaTitle: 'Online Hifz Revision Partner for Huffaz | Quran Academee',
-    metaDescription: 'Strengthen and retain your Hifz online with certified scholar partners. Resolve Mutashabihat verses and build lifelong Manzil. Book a free trial class today.',
+    metaTitle: 'Online Hifz Revision Partner for Huffaz',
+    metaDescription: 'Strengthen and retain your Hifz online with a certified Quran teacher. Resolve Mutashabihat and build daily Manzil. Book a free trial.',
+    keywords: [
+      'Hifz revision partner',
+      'Quran revision online',
+      'online quran teacher',
+      'quran teacher',
+      'quran academy',
+    ],
     answerFirstSummary:
       'The Hifz Revision Partner program at Quran Academee pairs graduates and intermediate Huffaz with certified Quran scholars for 1-on-1 revision sessions. Our mentors identify weak retention points, resolve similar verses (Mutashabihat), and structure sustainable daily Manzil routines, empowering Huffaz to recite effortlessly from memory, lead Taraweeh prayers, and maintain their lifelong Hifz.',
     category: 'Hifz Retention',
@@ -930,8 +971,16 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Islamic Studies',
     arabicTitle: 'الواجبات الإسلامية',
     h1: 'Online Islamic Studies & Masnoon Duas Classes for Kids',
-    metaTitle: 'Online Islamic Studies Classes for Kids | Quran Academee',
-    metaDescription: 'Interactive online Islamic studies for kids. Learn Salah, Wudu, daily Masnoon Duas, Aqeedah, and Seerah with certified tutors. Book a free trial class today.',
+    metaTitle: 'Basics of Islam & Islamic Studies for Kids',
+    metaDescription: 'Learn the basics of Islam online for kids & teens: Salah, Wudu, Masnoon Duas, Aqeedah & Seerah with 1-on-1 tutors. Book a free trial.',
+    keywords: [
+      'basics of islam',
+      'online Islamic education',
+      'islamic courses for teens',
+      'islamic studies for kids',
+      'Masnoon Duas',
+      'quran academy',
+    ],
     answerFirstSummary:
       'Online Islamic studies classes at Quran Academee provide engaging, interactive education for children and new Muslims worldwide. Covering core Aqeedah, step-by-step practical Salah and Wudu training, essential daily Masnoon Duas, and inspiring stories of the Prophets (Seerah), this curriculum nurtures strong Islamic identity, noble morals (Akhlaq), and living Quranic character in everyday family life.',
     category: 'Islamic Studies & Character',
@@ -1082,8 +1131,15 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Quranic Arabic',
     arabicTitle: 'العربية القرآنية',
     h1: 'Online Quranic Arabic Classes to Understand the Quran Directly',
-    metaTitle: 'Online Quranic Arabic Classes | Understand Quran | Quran Academee',
-    metaDescription: 'Learn Quranic Arabic online with certified scholars. Master grammar (Nahw & Sarf), vocabulary, and direct verse comprehension. Book a free trial class today.',
+    metaTitle: 'Online Quranic Arabic for Teens & Adults',
+    metaDescription: 'Learn Quranic Arabic online with certified scholars. Ideal Islamic course for teens & adults covering Nahw, Sarf & vocabulary. Free trial!',
+    keywords: [
+      'Quranic Arabic online',
+      'islamic courses for teens',
+      'online Islamic education',
+      'quran academy',
+      'learn Quranic Arabic',
+    ],
     answerFirstSummary:
       'Online Quranic Arabic classes at Quran Academee enable students to understand the Holy Quran directly in its original revelation without relying solely on translations. Taught by native Arabic scholars, learners master essential grammar (Nahw and Sarf), high-frequency Quranic root vocabulary, and practical sentence construction to connect deeply with divine revelation during recitation and daily prayer.',
     category: 'Arabic Language',
@@ -1256,8 +1312,15 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Conversational Arabic',
     arabicTitle: 'المحادثة العربية',
     h1: 'Online Conversational Arabic Classes for Fluent Daily Speaking',
-    metaTitle: 'Online Conversational Arabic Classes | Speak Arabic | Quran Academee',
-    metaDescription: 'Learn Conversational Arabic online with native tutors. Master daily dialogues, speaking fluency, and Modern Standard Arabic. Book a free trial today.',
+    metaTitle: 'Online Conversational Arabic Classes',
+    metaDescription: 'Learn Conversational Arabic online with native tutors. Daily dialogues and Modern Standard Arabic for kids, teens & adults. Free trial.',
+    keywords: [
+      'Conversational Arabic online',
+      'Modern Standard Arabic Fusha',
+      'islamic courses for teens',
+      'online Islamic education',
+      'quran academy',
+    ],
     answerFirstSummary:
       'Online Conversational Arabic classes at Quran Academee teach students to speak Modern Standard Arabic (Fusha) confidently in everyday life. Guided by native Arabic speakers, learners master practical conversational dialogues, contemporary vocabulary, and natural sentence formation for travel, study, business, and social communication.',
     category: 'Arabic Language',

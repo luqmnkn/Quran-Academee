@@ -65,7 +65,7 @@ export default function DuaDetailClient({ currentDua, allDuas }: DuaDetailClient
       <div className="relative w-full h-[280px] sm:h-[360px] bg-slate-50 rounded-none overflow-hidden flex items-center justify-center border border-slate-200">
         <Image
           src={currentDua.imagePath}
-          alt={currentDua.title}
+          alt={`${currentDua.title} — ${currentDua.category} printable Islamic supplication card`}
           fill
           className="object-contain p-3"
           priority

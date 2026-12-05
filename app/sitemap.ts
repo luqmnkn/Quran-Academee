@@ -15,12 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
   const baseUrl = 'https://www.quranacademee.com';
 
-  const currentDate = new Date();
+  const coreLastModified = new Date('2026-12-05T00:00:00.000Z');
+  const resourceLastModified = new Date('2026-11-10T00:00:00.000Z');
+  const legalLastModified = new Date('2024-10-01T00:00:00.000Z');
 
   // All 8 core courses
   const courseUrls: MetadataRoute.Sitemap = COURSES_DATA.map((course) => ({
     url: `${baseUrl}/courses/${course.slug}`,
-    lastModified: currentDate,
+    lastModified: coreLastModified,
     changeFrequency: 'weekly',
     priority: 0.85,
   }));
@@ -28,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 114 Surah PDF download pages
   const surahUrls: MetadataRoute.Sitemap = SURAHS.map((surah) => ({
     url: `${baseUrl}/resources/downloads/surah/${getSurahSlug(surah)}`,
-    lastModified: currentDate,
+    lastModified: resourceLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
@@ -36,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 30 Para / Juz PDF download pages
   const juzUrls: MetadataRoute.Sitemap = JUZ_LIST.map((juz) => ({
     url: `${baseUrl}/resources/downloads/juz/${getJuzSlug(juz)}`,
-    lastModified: currentDate,
+    lastModified: resourceLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
@@ -44,54 +46,57 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 28 Daily Masnoon Duas pages
   const duaUrls: MetadataRoute.Sitemap = DUAS.map((dua) => ({
     url: `${baseUrl}/resources/downloads/dua/${dua.slug}`,
-    lastModified: currentDate,
+    lastModified: resourceLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
+    images: [`${baseUrl}${encodeURI(dua.imagePath)}`],
   }));
 
   // Downloadable booklet resources (e.g., daily-duas handbook)
   const bookletUrls: MetadataRoute.Sitemap = DOWNLOADABLE_RESOURCES.map((r) => ({
     url: `${baseUrl}/resources/downloads/${r.id}`,
-    lastModified: currentDate,
+    lastModified: resourceLastModified,
     changeFrequency: 'monthly',
     priority: 0.7,
+    images: [`${baseUrl}${encodeURI(r.thumbnail)}`],
   }));
 
   return [
     // Core pages
     {
       url: baseUrl,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 1.0,
+      images: [`${baseUrl}/images/link.png`],
     },
     {
       url: `${baseUrl}/courses`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/pricing`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/resources`,
-      lastModified: currentDate,
+      lastModified: resourceLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/resources/read`,
-      lastModified: currentDate,
+      lastModified: resourceLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/resources/downloads`,
-      lastModified: currentDate,
+      lastModified: resourceLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -100,70 +105,70 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Trust & Profile pages
     {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/teachers`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/reviews`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     // Dedicated conversion page
     {
       url: `${baseUrl}/free-trial`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     // Audience pillar pages
     {
       url: `${baseUrl}/online-quran-classes-for-kids`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/learn-quran-online-for-adults`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/female-quran-teacher-online`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     // Country targeted geo pages
     {
       url: `${baseUrl}/online-quran-classes-uk`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/online-quran-classes-usa`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/online-quran-classes-canada`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/online-quran-classes-australia`,
-      lastModified: currentDate,
+      lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -175,19 +180,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Legal pages
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: currentDate,
+      lastModified: legalLastModified,
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: currentDate,
+      lastModified: legalLastModified,
       changeFrequency: 'yearly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/refund-policy`,
-      lastModified: currentDate,
+      lastModified: legalLastModified,
       changeFrequency: 'yearly',
       priority: 0.4,
     },

@@ -352,6 +352,6 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     snippet:
       'Alhamdulillah! Listen to the beautiful recitation of our student. MashaAllah, his hard work and love for the Quran is truly inspiring.',
     thumbnailGradient: 'from-amber-500/20 via-[#1081b7]/25 to-[#0B3951]/20',
-    videoUrl: '/video-reviews/Khadija.mp4',
+    videoUrl: '/video-reviews/khadija.mp4',
   },
 ];

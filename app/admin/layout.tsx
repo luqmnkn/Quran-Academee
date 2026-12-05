@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Admin Evaluation Panel - Quran Academy',
+  title: 'Admin Evaluation Panel',
+  alternates: {
+    canonical: null,
+  },
+  openGraph: null,
+  twitter: null,
   robots: {
     index: false,
     follow: false,

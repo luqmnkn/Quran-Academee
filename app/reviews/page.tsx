@@ -6,16 +6,22 @@ import Testimonials from '@/components/Testimonials';
 import CourseCtaCard from '@/components/CourseCtaCard';
 
 export const metadata: Metadata = {
-  title: 'Student & Parent Reviews | Video Testimonials | Quran Academee',
+  title: 'Student & Parent Reviews | Video Testimonials',
   description:
-    'Watch real student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz, and Qaida classes worldwide.',
+    'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
+  keywords: [
+    'Quran Academee reviews',
+    'online Quran academy reviews',
+    'online quran teacher reviews',
+    'tajweed student testimonials',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/reviews',
   },
   openGraph: {
     title: 'Student & Parent Reviews | Video Testimonials | Quran Academee',
     description:
-      'Watch real student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz, and Qaida classes worldwide.',
+      'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
     url: 'https://www.quranacademee.com/reviews',
     siteName: 'Quran Academee',
     images: [
@@ -33,8 +39,13 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Student & Parent Reviews | Video Testimonials | Quran Academee',
     description:
-      'Watch real student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz, and Qaida classes worldwide.',
-    images: ['/images/link.png'],
+      'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Student Reviews and Video Testimonials',
+      },
+    ],
   },
 };
 
@@ -50,6 +61,7 @@ export default function ReviewsPage() {
     contentUrl: `https://www.quranacademee.com${encodeURI(video.videoUrl)}`,
     embedUrl: `https://www.quranacademee.com${encodeURI(video.videoUrl)}`,
     publisher: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
       logo: {
@@ -63,6 +75,7 @@ export default function ReviewsPage() {
   const reviewSchema = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
+    '@id': 'https://www.quranacademee.com/#organization',
     name: 'Quran Academee',
     url: 'https://www.quranacademee.com',
     aggregateRating: {
@@ -108,22 +121,22 @@ export default function ReviewsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       {videoObjectSchemas.map((vSchema, idx) => (
         <script
           key={idx}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(vSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(vSchema).replace(/</g, '\\u003c') }}
         />
       ))}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -152,6 +165,6 @@ export default function ReviewsPage() {
 
       {/* 4. UNIFIED CONVERSION CTA CARD */}
       <CourseCtaCard className="mt-12 mb-8" />
-    </main>
+    </div>
   );
 }

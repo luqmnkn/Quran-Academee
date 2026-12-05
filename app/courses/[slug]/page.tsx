@@ -23,7 +23,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Generate static params for all 7 core courses at build time (SSG/ISR)
+// Generate static params for all 8 core courses at build time (SSG/ISR)
 export function generateStaticParams() {
   return COURSES_DATA.map((course) => ({
     slug: course.slug,
@@ -37,21 +37,30 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
   if (!course) {
     return {
-      title: 'Course Not Found | Quran Academee',
+      title: 'Course Not Found',
       description: 'The requested Quran course could not be found.',
+      alternates: {
+        canonical: null,
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
     };
   }
 
   const canonicalUrl = `https://www.quranacademee.com/courses/${course.slug}`;
+  const fullTitle = `${course.metaTitle} | Quran Academee`;
 
   return {
     title: course.metaTitle,
     description: course.metaDescription,
+    keywords: course.keywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: course.metaTitle,
+      title: fullTitle,
       description: course.metaDescription,
       url: canonicalUrl,
       siteName: 'Quran Academee',
@@ -68,9 +77,14 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: course.metaTitle,
+      title: fullTitle,
       description: course.metaDescription,
-      images: ['/images/link.png'],
+      images: [
+        {
+          url: '/images/link.png',
+          alt: course.title,
+        },
+      ],
     },
   };
 }
@@ -83,16 +97,30 @@ export default async function CourseDetailPage(props: PageProps) {
     notFound();
   }
 
+  const canonicalUrl = `https://www.quranacademee.com/courses/${course.slug}`;
+
   // Schema.org Course + Offer Structured Data
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': `${canonicalUrl}#course`,
+    url: canonicalUrl,
     name: course.title,
     description: course.answerFirstSummary,
+    inLanguage: ['en', 'ar'],
+    educationalLevel: course.level,
+    about: course.category,
+    teaches: course.learningOutcomes,
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: course.ageGroup,
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -100,15 +128,15 @@ export default async function CourseDetailPage(props: PageProps) {
       priceCurrency: 'USD',
       category: 'Online Quran Tuition',
       availability: 'https://schema.org/InStock',
-      url: `https://www.quranacademee.com/courses/${course.slug}`,
+      url: canonicalUrl,
     },
     hasCourseInstance: {
       '@type': 'CourseInstance',
       courseMode: 'Online',
       courseWorkload: course.duration,
       instructor: {
-        '@type': 'Person',
-        name: 'Certified Male & Female Quran Scholars',
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
       },
     },
   };
@@ -154,19 +182,19 @@ export default async function CourseDetailPage(props: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -382,6 +410,6 @@ export default async function CourseDetailPage(props: PageProps) {
 
       {/* 8. CTA CARD */}
       <CourseCtaCard courseName={course.title} className="mb-8" />
-    </main>
+    </div>
   );
 }

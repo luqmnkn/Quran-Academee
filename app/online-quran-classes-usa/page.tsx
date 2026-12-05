@@ -16,16 +16,24 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes USA | 1-on-1 Lessons in US Timezones | Quran Academee',
+  title: 'Online Quran Classes USA | US Timezone Tutors',
   description:
-    'Live 1-on-1 online Quran classes for kids and adults across the USA. Flexible EST, CST, MST & PST schedules, certified male & female scholars. From $35/mo with a 3-day free trial.',
+    'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.',
+  keywords: [
+    'online Quran classes USA',
+    'online quran teacher USA',
+    'quran academy USA',
+    'tajweed teacher USA',
+    'online quran reading',
+    'online Islamic education USA',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/online-quran-classes-usa',
   },
   openGraph: {
-    title: 'Online Quran Classes USA | 1-on-1 Lessons in US Timezones | Quran Academee',
+    title: 'Online Quran Classes USA | US Timezone Tutors | Quran Academee',
     description:
-      'Live 1-on-1 online Quran classes for kids and adults across the USA. Flexible EST, CST, MST & PST schedules, certified male & female scholars. From $35/mo with a 3-day free trial.',
+      'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.',
     url: 'https://www.quranacademee.com/online-quran-classes-usa',
     siteName: 'Quran Academee',
     images: [
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Online Quran Classes in the USA',
+        alt: 'Online Quran Classes in the USA — Quran Academee',
       },
     ],
     locale: 'en_US',
@@ -41,10 +49,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes USA | 1-on-1 Classes in US Timezones | Quran Academee',
+    title: 'Online Quran Classes USA | US Timezone Tutors | Quran Academee',
     description:
       'Top-rated online Quran classes for kids and adults across the USA (EST, CST, MST, PST). Certified male & female tutors from $35/month.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Online Quran Classes in the USA — Quran Academee',
+      },
+    ],
   },
 };
 
@@ -52,13 +65,22 @@ export default function OnlineQuranClassesUSAPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/online-quran-classes-usa#course',
+    url: 'https://www.quranacademee.com/online-quran-classes-usa',
     name: 'Online Quran Classes USA',
     description:
       'Certified 1-on-1 online Quran classes for American Muslim kids and adults across New York, Texas, California, Illinois, and nationwide. Flexible EST, CST, and PST scheduling.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['US Kids', 'US Teens', 'US Adults'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -66,6 +88,15 @@ export default function OnlineQuranClassesUSAPage() {
       priceCurrency: 'USD',
       category: 'USA Online Quran Classes',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/online-quran-classes-usa',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -128,19 +159,19 @@ export default function OnlineQuranClassesUSAPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -298,6 +329,6 @@ export default function OnlineQuranClassesUSAPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

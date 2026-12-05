@@ -28,7 +28,7 @@ function SheikhJawwadSection() {
         <div className="w-28 h-28 xs:w-32 xs:h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           <Image
             src="/images/shiekhJawwad.png"
-            alt="Sheikh Jawwad Musa"
+            alt="Sheikh Jawwad Musa, Madinah University graduate and Quran Academee academic supervisor"
             width={240}
             height={240}
             className="w-full h-full object-cover"
@@ -257,7 +257,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
             >
               <Image
                 src={imghero}
-                alt="Quran Academee Students"
+                alt="Students learning online Quran reading and Tajweed in 1-on-1 classes at Quran Academee"
                 priority
                 className="h-full w-auto object-contain object-bottom drop-shadow-[0_16px_36px_rgba(28,141,200,0.15)] filter contrast-[1.02] block select-none pointer-events-none"
               />
@@ -305,7 +305,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
             >
               <Image
                 src={imgheroMobile}
-                alt="Quran Academee Students"
+                alt="Students learning online Quran reading and Tajweed in 1-on-1 classes at Quran Academee"
                 priority
                 className="h-full w-auto object-contain object-bottom drop-shadow-[0_8px_18px_rgba(28,141,200,0.12)] block z-20 select-none"
               />

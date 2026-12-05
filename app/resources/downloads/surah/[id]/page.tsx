@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Download, ArrowLeft, BookOpen, CheckCircle2, ShieldCheck, HelpCircle, ArrowRight } from 'lucide-react';
 import { SURAHS, getSurahSlug } from '@/lib/quranData';
@@ -18,10 +19,20 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const surah = SURAHS.find((s) => getSurahSlug(s) === id || String(s.id) === String(id)) || SURAHS[0];
+  const surah = SURAHS.find((s) => getSurahSlug(s) === id || String(s.id) === String(id));
 
-  const pageTitle = `Download Surah ${surah.name} (${surah.arabic}) PDF - Chapter ${surah.id} | Quran Academee`;
-  const pageDescription = `Download free simple text PDF for Surah ${surah.name} (${surah.transliteration}). Revealed in ${surah.type}, containing ${surah.verses} verses. Theme: ${surah.theme}. Perfect for reading, memorization, and Tajweed revision.`;
+  if (!surah) {
+    return {
+      title: 'Surah Not Found',
+      description: 'The requested Surah PDF could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const pageTitle = `Download Surah ${surah.name} (${surah.arabic}) PDF - Chapter ${surah.id}`;
+  const fullTitle = `${pageTitle} | Quran Academee`;
+  const pageDescription = `Download free simple text PDF for Surah ${surah.name} (${surah.transliteration}), ${surah.type} revelation with ${surah.verses} verses for reading & Hifz.`;
   const canonicalUrl = `https://www.quranacademee.com/resources/downloads/surah/${getSurahSlug(surah)}`;
 
   return {
@@ -40,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       url: canonicalUrl,
       type: 'article',
@@ -50,23 +61,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: '/images/link.png',
           width: 1200,
           height: 630,
-          alt: pageTitle,
+          alt: fullTitle,
         },
       ],
       locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
-      images: ['/images/link.png'],
+      images: [
+        {
+          url: '/images/link.png',
+          alt: fullTitle,
+        },
+      ],
     },
   };
 }
 
 export default async function SurahDownloadDetailPage({ params }: Props) {
   const { id } = await params;
-  const surah = SURAHS.find((s) => getSurahSlug(s) === id || String(s.id) === String(id)) || SURAHS[0];
+  const surah = SURAHS.find((s) => getSurahSlug(s) === id || String(s.id) === String(id));
+
+  if (!surah) {
+    notFound();
+  }
 
   // Prev / Next Surah calculation
   const prevSurah = SURAHS.find((s) => s.id === (surah.id > 1 ? surah.id - 1 : 114)) || SURAHS[0];
@@ -82,6 +102,7 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
     'encodingFormat': 'application/pdf',
     'inLanguage': 'ar',
     'publisher': {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       'name': 'Quran Academee',
       'url': 'https://www.quranacademee.com'
@@ -155,15 +176,15 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
       {/* Inject JSON-LD for Search Engine Optimization */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

@@ -33,7 +33,9 @@ export default function FAQSection() {
       {/* FAQ Schema Structured Data for Search Engines & AI Crawlers */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+        }}
       />
 
       {/* Background radial highlight */}

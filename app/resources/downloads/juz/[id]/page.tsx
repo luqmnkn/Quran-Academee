@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Download, ArrowLeft, Layers, CheckCircle2, ShieldCheck, HelpCircle, ArrowRight } from 'lucide-react';
 import { JUZ_LIST, getJuzSlug, getJuzParaName } from '@/lib/quranData';
@@ -18,11 +19,22 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const juz = JUZ_LIST.find((j) => getJuzSlug(j) === id || String(j.id) === String(id)) || JUZ_LIST[0];
+  const juz = JUZ_LIST.find((j) => getJuzSlug(j) === id || String(j.id) === String(id));
+
+  if (!juz) {
+    return {
+      title: 'Juz Not Found',
+      description: 'The requested Juz PDF could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
+    };
+  }
+
   const paraName = getJuzParaName(juz);
 
-  const pageTitle = `Download Para ${juz.id} ${paraName} (${juz.name}) PDF - Quran Juz ${juz.id} | Quran Academee`;
-  const pageDescription = `Download free simple text PDF for Para ${juz.id} (${paraName} / ${juz.name}). Spans ${juz.startSurah}. High quality script for daily Quran reading, Tajweed practice, and Hifz revision.`;
+  const pageTitle = `Download Para ${juz.id} ${paraName} (${juz.name}) PDF - Quran Juz ${juz.id}`;
+  const fullTitle = `${pageTitle} | Quran Academee`;
+  const pageDescription = `Download free simple text PDF for Para ${juz.id} (${paraName}). Spans ${juz.startSurah}. Clear Arabic script for Quran reading, Tajweed & Hifz revision.`;
   const canonicalUrl = `https://www.quranacademee.com/resources/downloads/juz/${getJuzSlug(juz)}`;
 
   return {
@@ -41,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       url: canonicalUrl,
       type: 'article',
@@ -51,23 +63,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: '/images/link.png',
           width: 1200,
           height: 630,
-          alt: pageTitle,
+          alt: fullTitle,
         },
       ],
       locale: 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
-      images: ['/images/link.png'],
+      images: [
+        {
+          url: '/images/link.png',
+          alt: fullTitle,
+        },
+      ],
     },
   };
 }
 
 export default async function JuzDownloadDetailPage({ params }: Props) {
   const { id } = await params;
-  const juz = JUZ_LIST.find((j) => getJuzSlug(j) === id || String(j.id) === String(id)) || JUZ_LIST[0];
+  const juz = JUZ_LIST.find((j) => getJuzSlug(j) === id || String(j.id) === String(id));
+
+  if (!juz) {
+    notFound();
+  }
+
   const paraName = getJuzParaName(juz);
 
   const prevJuz = JUZ_LIST.find((j) => j.id === (juz.id > 1 ? juz.id - 1 : 30)) || JUZ_LIST[0];
@@ -82,6 +104,7 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
     'encodingFormat': 'application/pdf',
     'inLanguage': 'ar',
     'publisher': {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       'name': 'Quran Academee',
       'url': 'https://www.quranacademee.com'
@@ -154,15 +177,15 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

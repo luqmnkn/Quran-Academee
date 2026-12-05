@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - Quran Academee',
+  title: 'Privacy Policy',
   description:
-    'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information when you use our online Quran learning services.',
+    'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information during online Quran classes.',
   alternates: {
     canonical: 'https://www.quranacademee.com/privacy-policy',
   },
   openGraph: {
-    title: 'Privacy Policy - Quran Academee',
+    title: 'Privacy Policy | Quran Academee',
     description:
       'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information.',
     url: 'https://www.quranacademee.com/privacy-policy',
@@ -27,10 +27,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy Policy - Quran Academee',
+    title: 'Privacy Policy | Quran Academee',
     description:
       'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Privacy Policy',
+      },
+    ],
   },
 };
 
@@ -50,6 +55,7 @@ const privacySchema = {
       description:
         'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information.',
       publisher: {
+        '@id': 'https://www.quranacademee.com/#organization',
         '@type': 'EducationalOrganization',
         name: 'Quran Academee',
         url: 'https://www.quranacademee.com',
@@ -81,7 +87,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-white text-slate-800">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema).replace(/</g, '\\u003c') }}
       />
       {/* Hero Banner */}
       <div className="bg-[#0B3951] text-white py-16 px-4 text-center">

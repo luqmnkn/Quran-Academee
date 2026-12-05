@@ -2,16 +2,23 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
+  title: 'Read Holy Quran Online (114 Surahs & 30 Juz)',
   description:
-    'Read the complete Holy Quran online with English translations, audio recitations, and chapter selection across all 114 Surahs and 30 Juz. Interactive digital Mushaf for desktop and mobile.',
+    'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.',
+  keywords: [
+    'online quran reading',
+    'read Quran online',
+    'digital Mushaf',
+    '114 Surahs online',
+    '30 Juz online',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/resources/read',
   },
   openGraph: {
     title: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
     description:
-      'Read the complete Holy Quran online with English translations, audio recitations, and chapter selection across all 114 Surahs and 30 Juz. Interactive digital Mushaf for desktop and mobile.',
+      'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.',
     url: 'https://www.quranacademee.com/resources/read',
     siteName: 'Quran Academee',
     images: [
@@ -19,7 +26,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Read Holy Quran Online',
+        alt: 'Read Holy Quran Online — Quran Academee',
       },
     ],
     locale: 'en_US',
@@ -29,8 +36,13 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
     description:
-      'Read the complete Holy Quran online with English translations, audio recitations, and chapter selection across all 114 Surahs and 30 Juz.',
-    images: ['/images/link.png'],
+      'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Read Holy Quran Online — Quran Academee',
+      },
+    ],
   },
 };
 
@@ -46,6 +58,7 @@ const readPageSchema = {
         'Interactive digital Quran reader featuring complete Arabic script, English translations, and verse-by-verse audio recitations.',
       inLanguage: ['ar', 'en'],
       publisher: {
+        '@id': 'https://www.quranacademee.com/#organization',
         '@type': 'EducationalOrganization',
         name: 'Quran Academee',
         url: 'https://www.quranacademee.com',
@@ -87,7 +100,7 @@ export default function ReadLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(readPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(readPageSchema).replace(/</g, '\\u003c') }}
       />
       {children}
     </>

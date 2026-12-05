@@ -25,7 +25,7 @@ export default function TeamMarquee() {
             <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-sky-200/90 shadow-md mb-6 bg-slate-100 shrink-0">
               <Image
                 src={member.image}
-                alt={member.name}
+                alt={`${member.name} — ${member.title} at Quran Academee`}
                 width={176}
                 height={176}
                 className="w-full h-full object-cover object-top"

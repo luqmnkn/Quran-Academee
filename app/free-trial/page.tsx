@@ -3,16 +3,23 @@ import type { Metadata } from 'next';
 import InquiryForm from '@/components/InquiryForm';
 
 export const metadata: Metadata = {
-  title: 'Book 3-Day Free Trial Class | Online Quran Classes | Quran Academee',
+  title: 'Book 3-Day Free Trial Online Quran Class',
   description:
-    'Claim your 3-day free online Quran trial class with certified 1-on-1 scholars. No credit card required. Flexible schedules for kids and adults worldwide.',
+    'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.',
+  keywords: [
+    'free trial online Quran class',
+    'online quran teacher',
+    'tajweed teacher',
+    'quran academy',
+    'online Islamic education',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/free-trial',
   },
   openGraph: {
-    title: 'Book 3-Day Free Trial Class | Online Quran Classes | Quran Academee',
+    title: 'Book 3-Day Free Trial Online Quran Class | Quran Academee',
     description:
-      'Claim your 3-day free online Quran trial class with certified 1-on-1 scholars. No credit card required. Flexible schedules for kids and adults worldwide.',
+      'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.',
     url: 'https://www.quranacademee.com/free-trial',
     siteName: 'Quran Academee',
     images: [
@@ -28,10 +35,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Book a 3-Day Free Trial Online Quran Class | Quran Academee',
+    title: 'Book 3-Day Free Trial Online Quran Class | Quran Academee',
     description:
       'Experience 1-on-1 live Quran classes free with certified scholars. No credit card required, flexible scheduling for kids and adults worldwide.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee 3-Day Free Trial',
+      },
+    ],
   },
 };
 
@@ -39,10 +51,13 @@ export default function FreeTrialPage() {
   const trialSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': 'https://www.quranacademee.com/free-trial#webpage',
+    url: 'https://www.quranacademee.com/free-trial',
     name: 'Book a 3-Day Free Online Quran Trial Class',
     description:
       'Register for 3 complimentary 1-on-1 online Quran classes with certified male or female tutors. No credit card required.',
     publisher: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
       url: 'https://www.quranacademee.com',
@@ -53,6 +68,7 @@ export default function FreeTrialPage() {
       priceCurrency: 'USD',
       description: '3-Day Free Trial Class with certified 1-on-1 scholar',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/free-trial',
     },
   };
 
@@ -115,19 +131,19 @@ export default function FreeTrialPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(trialSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(trialSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -236,6 +252,6 @@ export default function FreeTrialPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

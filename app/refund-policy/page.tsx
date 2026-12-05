@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Refund Policy - Quran Academee',
+  title: 'Refund Policy',
   description:
-    'Read the Quran Academee Refund Policy. Understand our fair refund and cancellation process for online Quran classes and subscription plans.',
+    'Read the Quran Academee Refund Policy. Understand our fair refund, trial, and cancellation process for online Quran classes and monthly plans.',
   alternates: {
     canonical: 'https://www.quranacademee.com/refund-policy',
   },
   openGraph: {
-    title: 'Refund Policy - Quran Academee',
+    title: 'Refund Policy | Quran Academee',
     description:
       'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
     url: 'https://www.quranacademee.com/refund-policy',
@@ -27,10 +27,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Refund Policy - Quran Academee',
+    title: 'Refund Policy | Quran Academee',
     description:
       'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Refund Policy',
+      },
+    ],
   },
 };
 
@@ -49,6 +54,7 @@ const refundSchema = {
       description:
         'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
       publisher: {
+        '@id': 'https://www.quranacademee.com/#organization',
         '@type': 'EducationalOrganization',
         name: 'Quran Academee',
         url: 'https://www.quranacademee.com',
@@ -80,7 +86,7 @@ export default function RefundPolicyPage() {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-white text-slate-800">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(refundSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(refundSchema).replace(/</g, '\\u003c') }}
       />
       {/* Hero Banner */}
       <div className="bg-[#0B3951] text-white py-16 px-4 text-center">

@@ -2,16 +2,23 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes Pricing Plans from $35/month | Quran Academee',
+  title: 'Online Quran Classes Pricing from $35/mo',
   description:
-    'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation. Book a free trial class with certified teachers.',
+    'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.',
+  keywords: [
+    'online Quran classes pricing',
+    'online quran teacher fee',
+    'quran academy tuition',
+    'tajweed classes pricing',
+    'online Islamic education pricing',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/pricing',
   },
   openGraph: {
-    title: 'Online Quran Classes Pricing Plans from $35/month | Quran Academee',
+    title: 'Online Quran Classes Pricing from $35/mo | Quran Academee',
     description:
-      'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation. Book a free trial class with certified teachers.',
+      'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.',
     url: 'https://www.quranacademee.com/pricing',
     siteName: 'Quran Academee',
     images: [
@@ -27,10 +34,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes Pricing Plans from $35/month | Quran Academee',
+    title: 'Online Quran Classes Pricing from $35/mo | Quran Academee',
     description:
-      'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation.',
-    images: ['/images/link.png'],
+      'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Pricing Plans',
+      },
+    ],
   },
 };
 
@@ -45,6 +57,7 @@ const pricingPageSchema = {
       description:
         'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation with certified teachers.',
       publisher: {
+        '@id': 'https://www.quranacademee.com/#organization',
         '@type': 'EducationalOrganization',
         name: 'Quran Academee',
         url: 'https://www.quranacademee.com',
@@ -113,7 +126,7 @@ export default function PricingLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingPageSchema).replace(/</g, '\\u003c') }}
       />
       {children}
     </>

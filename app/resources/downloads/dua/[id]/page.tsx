@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { DUAS } from '@/lib/quranData';
@@ -19,11 +20,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: DuaDetailPageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const rawId = resolvedParams.id;
-  const currentDua = DUAS.find((d) => d.slug === rawId || String(d.id) === String(rawId)) || DUAS[0];
+  const currentDua = DUAS.find((d) => d.slug === rawId || String(d.id) === String(rawId));
 
-  const pageTitle = `${currentDua.title} (${currentDua.category}) | Masnoon Dua | Quran Academee`;
-  const pageDescription = `${currentDua.description} Download printable high-resolution Dua card with clear Arabic script and English translation from authentic Sunnah.`;
+  if (!currentDua) {
+    return {
+      title: 'Dua Not Found',
+      description: 'The requested Masnoon Dua card could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const pageTitle = `${currentDua.title} (${currentDua.category}) | Masnoon Dua`;
+  const fullTitle = `${pageTitle} | Quran Academee`;
+  const pageDescription = `${currentDua.description} Download printable Dua card with Arabic script and English translation.`;
   const canonicalUrl = `https://www.quranacademee.com/resources/downloads/dua/${currentDua.slug}`;
+  const encodedImage = encodeURI(currentDua.imagePath);
 
   return {
     title: pageTitle,
@@ -40,14 +52,14 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       url: canonicalUrl,
       type: 'article',
       siteName: 'Quran Academee',
       images: [
         {
-          url: currentDua.imagePath,
+          url: encodedImage,
           width: 800,
           height: 800,
           alt: currentDua.title,
@@ -57,9 +69,14 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
-      images: [currentDua.imagePath],
+      images: [
+        {
+          url: encodedImage,
+          alt: currentDua.title,
+        },
+      ],
     },
   };
 }
@@ -67,7 +84,11 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
 export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
   const resolvedParams = await params;
   const rawId = resolvedParams.id;
-  const currentDua = DUAS.find((d) => d.slug === rawId || String(d.id) === String(rawId)) || DUAS[0];
+  const currentDua = DUAS.find((d) => d.slug === rawId || String(d.id) === String(rawId));
+
+  if (!currentDua) {
+    notFound();
+  }
 
   const schemaJsonLd = {
     '@context': 'https://schema.org',
@@ -75,9 +96,10 @@ export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
     name: `${currentDua.title} - ${currentDua.category}`,
     description: currentDua.description,
     url: `https://www.quranacademee.com/resources/downloads/dua/${currentDua.slug}`,
-    image: `https://www.quranacademee.com${currentDua.imagePath}`,
+    image: `https://www.quranacademee.com${encodeURI(currentDua.imagePath)}`,
     inLanguage: ['ar', 'en'],
     publisher: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
       url: 'https://www.quranacademee.com',
@@ -119,11 +141,11 @@ export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

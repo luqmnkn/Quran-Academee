@@ -23,23 +23,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!resource) {
     return {
-      title: 'Resource Not Found | Quran Academee',
+      title: 'Resource Not Found',
       description: 'The requested educational resource could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
     };
   }
 
-  const pageTitle = `${resource.title} (${resource.category}) Free PDF Download | Quran Academee`;
-  const pageDescription = `${resource.description} Download the verified, printable ${resource.format} guide (${resource.fileSize}, ${resource.pages} pages) under scholarly supervision.`;
+  const pageTitle = `${resource.title} (${resource.category}) Free PDF`;
+  const fullTitle = `${pageTitle} | Quran Academee`;
+  const pageDescription = `${resource.description} Free ${resource.format} download (${resource.fileSize}, ${resource.pages} pages).`;
   const canonicalUrl = `https://www.quranacademee.com/resources/downloads/${resource.id}`;
 
   return {
     title: pageTitle,
     description: pageDescription,
+    keywords: [
+      resource.title,
+      resource.category,
+      'Masnoon Duas PDF',
+      'basics of islam',
+      'online Islamic education',
+    ],
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       url: canonicalUrl,
       type: 'article',
@@ -56,9 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
-      images: [resource.thumbnail],
+      images: [
+        {
+          url: resource.thumbnail,
+          alt: resource.title,
+        },
+      ],
     },
   };
 }
@@ -82,6 +97,7 @@ export default async function BookletDetailPage({ params }: Props) {
     numberOfPages: resource.pages,
     inLanguage: ['en', 'ar'],
     publisher: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
       url: 'https://www.quranacademee.com',
@@ -123,11 +139,11 @@ export default async function BookletDetailPage({ params }: Props) {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -151,7 +167,7 @@ export default async function BookletDetailPage({ params }: Props) {
             <div className="relative w-full max-w-sm h-80 sm:h-96 bg-white rounded-none p-4 shadow-lg border border-[#38aae3]/20 flex items-center justify-center overflow-hidden">
               <Image
                 src={resource.thumbnail}
-                alt={resource.title}
+                alt={`${resource.title} — ${resource.category} printable booklet cover`}
                 width={280}
                 height={340}
                 className="object-contain max-h-full rounded-none shadow"

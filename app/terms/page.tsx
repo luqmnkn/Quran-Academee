@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service - Quran Academee',
+  title: 'Terms of Service',
   description:
-    'Read the Quran Academee Terms of Service. Learn about acceptable use, enrolment conditions, payment obligations, and our commitment to quality Quran education.',
+    'Read the Quran Academee Terms of Service covering enrolment, free trials, tuition payments, scheduling, and acceptable use policies.',
   alternates: {
     canonical: 'https://www.quranacademee.com/terms',
   },
   openGraph: {
-    title: 'Terms of Service - Quran Academee',
+    title: 'Terms of Service | Quran Academee',
     description:
       'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
     url: 'https://www.quranacademee.com/terms',
@@ -27,10 +27,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Terms of Service - Quran Academee',
+    title: 'Terms of Service | Quran Academee',
     description:
       'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
-    images: ['/images/link.png'],
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Quran Academee Terms of Service',
+      },
+    ],
   },
 };
 
@@ -50,6 +55,7 @@ const termsSchema = {
       description:
         'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
       publisher: {
+        '@id': 'https://www.quranacademee.com/#organization',
         '@type': 'EducationalOrganization',
         name: 'Quran Academee',
         url: 'https://www.quranacademee.com',
@@ -81,7 +87,7 @@ export default function TermsPage() {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-white text-slate-800">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(termsSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(termsSchema).replace(/</g, '\\u003c') }}
       />
       {/* Hero Banner */}
       <div className="bg-[#0B3951] text-white py-16 px-4 text-center">

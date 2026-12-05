@@ -18,16 +18,25 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 
 export const metadata: Metadata = {
-  title: 'Online Quran Classes for Kids | Fun & Certified 1-on-1 Lessons',
+  title: 'Online Quran Classes for Kids & Teens',
   description:
-    'Interactive online Quran classes for kids aged 4-15. Learn Madani Qaida, Tajweed, and Hifz with patient, background-checked male & female tutors. Book a 3-day free trial.',
+    'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!',
+  keywords: [
+    'online Quran classes for kids',
+    'islamic courses for teens',
+    'basics of islam',
+    'online Islamic education',
+    'online quran teacher',
+    'online quran reading',
+    'quran academy',
+  ],
   alternates: {
     canonical: 'https://www.quranacademee.com/online-quran-classes-for-kids',
   },
   openGraph: {
-    title: 'Online Quran Classes for Kids | Fun & Certified 1-on-1 Lessons',
+    title: 'Online Quran Classes for Kids & Teens | Quran Academee',
     description:
-      'Interactive online Quran classes for kids aged 4-15. Learn Madani Qaida, Tajweed, and Hifz with patient, background-checked male & female tutors. Book a 3-day free trial.',
+      'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!',
     url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
     siteName: 'Quran Academee',
     images: [
@@ -35,7 +44,7 @@ export const metadata: Metadata = {
         url: '/images/link.png',
         width: 1200,
         height: 630,
-        alt: 'Online Quran Classes for Kids',
+        alt: 'Online Quran Classes for Kids & Teens at Quran Academee',
       },
     ],
     locale: 'en_US',
@@ -43,10 +52,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes for Kids | Fun & Certified 1-on-1 Lessons',
+    title: 'Online Quran Classes for Kids & Teens | Quran Academee',
     description:
-      'Interactive online Quran classes for kids aged 4-15. Learn Madani Qaida, Tajweed, and Hifz with patient, background-checked male & female tutors.',
-    images: ['/images/link.png'],
+      'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam.',
+    images: [
+      {
+        url: '/images/link.png',
+        alt: 'Online Quran Classes for Kids & Teens at Quran Academee',
+      },
+    ],
   },
 };
 
@@ -54,13 +68,22 @@ export default function QuranClassesForKidsPage() {
   const courseSchema = {
     '@context': 'https://schema.org',
     '@type': 'Course',
+    '@id': 'https://www.quranacademee.com/online-quran-classes-for-kids#course',
+    url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
     name: 'Online Quran Classes for Kids',
     description:
-      'Interactive, child-friendly online Quran classes designed for children aged 4 to 15. Covers Madani Qaida, Tajweed, memorization, and daily Islamic manners with certified tutors.',
+      'Interactive, child-friendly online Quran classes designed for children and teens aged 4 to 15. Covers Madani Qaida, Tajweed, memorization, and basics of Islam with certified tutors.',
+    inLanguage: ['en', 'ar'],
+    audience: {
+      '@type': 'EducationalAudience',
+      educationalRole: 'student',
+      audienceType: ['Kids (Ages 4-12)', 'Teens (Ages 13-15)'],
+    },
     provider: {
+      '@id': 'https://www.quranacademee.com/#organization',
       '@type': 'EducationalOrganization',
       name: 'Quran Academee',
-      sameAs: 'https://www.quranacademee.com',
+      url: 'https://www.quranacademee.com',
     },
     offers: {
       '@type': 'Offer',
@@ -68,6 +91,15 @@ export default function QuranClassesForKidsPage() {
       priceCurrency: 'USD',
       category: 'Kids Online Quran Tuition',
       availability: 'https://schema.org/InStock',
+      url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      instructor: {
+        '@type': 'Organization',
+        name: 'Quran Academee Certified Male & Female Scholars',
+      },
     },
   };
 
@@ -130,19 +162,19 @@ export default function QuranClassesForKidsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
       />
 
       {/* Background Glow Accents */}
@@ -373,6 +405,6 @@ export default function QuranClassesForKidsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
