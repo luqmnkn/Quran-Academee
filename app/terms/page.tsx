@@ -1,84 +1,48 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  ORGANIZATION_ID,
+  SITE_NAME,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/terms`;
+const PAGE_DESCRIPTION =
+  'Read the Quran Academee Terms of Service covering enrolment, free trials, tuition payments, scheduling, and acceptable use policies.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service',
-  description:
-    'Read the Quran Academee Terms of Service covering enrolment, free trials, tuition payments, scheduling, and acceptable use policies.',
-  alternates: {
-    canonical: 'https://www.quranacademee.com/terms',
-  },
-  openGraph: {
-    title: 'Terms of Service | Quran Academee',
-    description:
-      'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
-    url: 'https://www.quranacademee.com/terms',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Terms of Service',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Terms of Service | Quran Academee',
-    description:
-      'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Terms of Service',
-      },
-    ],
-  },
-};
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
+  imageAlt: 'Quran Academee Terms of Service',
+});
 
 const LAST_UPDATED = 'October 2024';
 const CONTACT_EMAIL = 'contact@quranacademee.com';
-const SITE_NAME = 'Quran Academee';
-const SITE_URL = 'https://www.quranacademee.com';
 
 const termsSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://www.quranacademee.com/terms#webpage',
-      url: 'https://www.quranacademee.com/terms',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
       name: 'Terms of Service - Quran Academee',
-      description:
-        'Read the Quran Academee Terms of Service including enrolment, payment, and usage conditions.',
+      description: PAGE_DESCRIPTION,
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
-        '@type': 'EducationalOrganization',
-        name: 'Quran Academee',
-        url: 'https://www.quranacademee.com',
+        '@id': ORGANIZATION_ID,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://www.quranacademee.com/terms#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.quranacademee.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Terms of Service',
-          item: 'https://www.quranacademee.com/terms',
-        },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: SITE_URL },
+        { name: 'Terms of Service', url: PAGE_URL },
       ],
-    },
+      `${PAGE_URL}#breadcrumb`
+    ),
   ],
 };
 
@@ -87,7 +51,7 @@ export default function TermsPage() {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-white text-slate-800">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(termsSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(termsSchema) }}
       />
       {/* Hero Banner */}
       <div className="bg-[#0B3951] text-white py-16 px-4 text-center">

@@ -4,13 +4,24 @@ import Image from 'next/image';
 import { CheckCircle } from 'lucide-react';
 import TeamMarquee from '@/components/TeamMarquee';
 import CourseCtaCard from '@/components/CourseCtaCard';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/about`;
+const PAGE_DESCRIPTION =
+  'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: {
     absolute: 'About Quran Academee | Faculty & Scholarly Supervision',
   },
-  description:
-    'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'quran academy',
     'online Islamic education',
@@ -18,104 +29,57 @@ export const metadata: Metadata = {
     'online quran teacher',
     'Quran Academee faculty',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/about',
-  },
-  openGraph: {
-    title: 'About Quran Academee | Faculty & Scholarly Supervision',
-    description:
-      'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
-    url: 'https://www.quranacademee.com/about',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'About Quran Academee — Online Quran Academy',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About Quran Academee | Faculty & Scholarly Supervision',
-    description:
-      'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'About Quran Academee — Online Quran Academy',
-      },
-    ],
-  },
-};
+  ogTitle: 'About Quran Academee | Faculty & Scholarly Supervision',
+  imageAlt: 'About Quran Academee — Online Quran Academy',
+});
 
 export default function AboutPage() {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    '@id': 'https://www.quranacademee.com/about#webpage',
-    url: 'https://www.quranacademee.com/about',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
     name: 'About Quran Academee',
     description:
       'The story, scholarly leadership, and pedagogical methodology of Quran Academee, under the academic supervision of Sheikh Jawwad Musa.',
     mainEntity: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-      logo: 'https://www.quranacademee.com/images/favicon.png',
+      '@id': ORGANIZATION_ID,
+    },
+    about: {
+      '@type': 'Person',
+      name: 'Sheikh Jawwad Musa',
+      alternateName: 'Sheikh Jawwad Moosa',
+      jobTitle: 'Academic & Scholarly Supervisor',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Islamic University of Madinah',
+      },
+      worksFor: {
+        '@id': ORGANIZATION_ID,
+      },
       description:
-        'An international online Quran academy guiding students from foundational reading and Hifz to deep translation and practical daily Islamic life under scholarly supervision.',
-      founder: {
-        '@type': 'Person',
-        name: 'Sheikh Jawwad Musa',
-        jobTitle: 'Head of Academic & Scholarly Supervision',
-        alumniOf: {
-          '@type': 'CollegeOrUniversity',
-          name: 'Islamic University of Madinah',
-        },
-        description:
-          'Graduate of the prestigious Islamic University of Madinah, overseeing Quran Academee’s course design, teacher accreditation, and pedagogical integrity.',
-      },
-      numberOfEmployees: {
-        '@type': 'QuantitativeValue',
-        value: 50,
-      },
+        'Graduate of the Islamic University of Madinah, overseeing Quran Academee’s course design, teacher accreditation, and pedagogical integrity.',
     },
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: 'https://www.quranacademee.com/about',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'About', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

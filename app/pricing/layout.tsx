@@ -1,10 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/pricing`;
+const PAGE_DESCRIPTION =
+  'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes Pricing from $35/mo',
-  description:
-    'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes pricing',
     'online quran teacher fee',
@@ -12,55 +23,21 @@ export const metadata: Metadata = {
     'tajweed classes pricing',
     'online Islamic education pricing',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/pricing',
-  },
-  openGraph: {
-    title: 'Online Quran Classes Pricing from $35/mo | Quran Academee',
-    description:
-      'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.',
-    url: 'https://www.quranacademee.com/pricing',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Pricing Plans',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran Classes Pricing from $35/mo | Quran Academee',
-    description:
-      'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Pricing Plans',
-      },
-    ],
-  },
-};
+  imageAlt: 'Quran Academee Pricing Plans',
+});
 
 const pricingPageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://www.quranacademee.com/pricing#webpage',
-      url: 'https://www.quranacademee.com/pricing',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
       name: 'Online Quran Classes Pricing Plans from $35/month',
       description:
         'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation with certified teachers.',
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
-        '@type': 'EducationalOrganization',
-        name: 'Quran Academee',
-        url: 'https://www.quranacademee.com',
+        '@id': ORGANIZATION_ID,
       },
       mainEntity: {
         '@type': 'OfferCatalog',
@@ -71,49 +48,41 @@ const pricingPageSchema = {
             name: 'Plan 1: 2 Days/Week',
             price: '35.00',
             priceCurrency: 'USD',
+            category: 'Paid',
             description: '8 one-on-one live interactive sessions per month (30 minutes each).',
             availability: 'https://schema.org/InStock',
-            url: 'https://www.quranacademee.com/pricing',
+            url: PAGE_URL,
           },
           {
             '@type': 'Offer',
             name: 'Plan 2: 3 Days/Week (Recommended)',
             price: '50.00',
             priceCurrency: 'USD',
+            category: 'Paid',
             description: '12 one-on-one live interactive sessions per month (30 minutes each).',
             availability: 'https://schema.org/InStock',
-            url: 'https://www.quranacademee.com/pricing',
+            url: PAGE_URL,
           },
           {
             '@type': 'Offer',
             name: 'Plan 3: 5 Days/Week (Intensive)',
             price: '70.00',
             priceCurrency: 'USD',
+            category: 'Paid',
             description: '20 one-on-one live interactive sessions per month (30 minutes each).',
             availability: 'https://schema.org/InStock',
-            url: 'https://www.quranacademee.com/pricing',
+            url: PAGE_URL,
           },
         ],
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://www.quranacademee.com/pricing#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.quranacademee.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Pricing',
-          item: 'https://www.quranacademee.com/pricing',
-        },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: SITE_URL },
+        { name: 'Pricing', url: PAGE_URL },
       ],
-    },
+      `${PAGE_URL}#breadcrumb`
+    ),
   ],
 };
 
@@ -126,7 +95,7 @@ export default function PricingLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingPageSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(pricingPageSchema) }}
       />
       {children}
     </>

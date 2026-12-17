@@ -1,56 +1,26 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { SITE_NAME, SITE_URL, TARGET_KEYWORDS, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+const COURSES_DESCRIPTION =
+  'Explore 1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, Quran reading, Tajweed, Hifz, basics of Islam & Arabic.';
+
+const baseMetadata = buildPageMetadata({
   title: {
     default: 'Online Quran & Islamic Education Courses',
-    template: '%s | Quran Academee',
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Explore 1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, Quran reading, Tajweed, Hifz, basics of Islam & Arabic.',
+  description: COURSES_DESCRIPTION,
+  canonicalUrl: `${SITE_URL}/courses`,
   keywords: [
-    'online Islamic education',
-    'online quran reading',
-    'online quran teacher',
-    'quran academy',
-    'tajweed teacher',
-    'basics of islam',
-    'islamic courses for teens',
+    ...TARGET_KEYWORDS,
     'online Quran courses',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/courses',
-  },
-  openGraph: {
-    title: 'Online Quran & Islamic Courses for Kids, Teens & Adults | Quran Academee',
-    description:
-      'Explore 1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, Quran reading, Tajweed, Hifz, basics of Islam & Arabic.',
-    url: 'https://www.quranacademee.com/courses',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Online Quran & Islamic Courses',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran & Islamic Courses for Kids, Teens & Adults | Quran Academee',
-    description:
-      'Explore 1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, Quran reading, Tajweed, Hifz, basics of Islam & Arabic.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Online Quran & Islamic Courses',
-      },
-    ],
-  },
-};
+  ogTitle: 'Online Quran & Islamic Courses for Kids, Teens & Adults | Quran Academee',
+  imageAlt: 'Quran Academee Online Quran & Islamic Courses',
+});
+
+export const metadata: Metadata = baseMetadata;
 
 export default function CoursesLayout({
   children,

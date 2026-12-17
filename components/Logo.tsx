@@ -28,8 +28,10 @@ export default function Logo({
       className={`inline-flex items-center shrink-0 select-none ${className}`}
     >
       <img
-        src={typeof logoSrc === 'string' ? logoSrc : (logoSrc as any)?.src || logoSrc}
-        alt="Quran Academee Logo"
+        src={typeof logoSrc === 'string' ? logoSrc : (logoSrc as { src?: string })?.src || (logoSrc as unknown as string)}
+        alt="Quran Academee — Online Quran Academy Logo"
+        width={500}
+        height={isDarkBg ? 500 : 138}
         className={`${finalSizeClass} w-auto object-contain transition-all duration-300 hover:scale-[1.02]`}
         loading={priority || !isDarkBg ? 'eager' : 'lazy'}
         decoding="async"

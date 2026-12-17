@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { COURSES_DATA } from '@/lib/coursesData';
+import { TEACHERS } from '@/lib/teachersData';
 import {
   SURAHS,
   JUZ_LIST,
@@ -8,15 +9,16 @@ import {
   getSurahSlug,
   getJuzSlug,
 } from '@/lib/quranData';
+import { SITE_URL } from '@/lib/seo';
 
 export const revalidate = 86400; // Cache and revalidate sitemap every 24 hours
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
-  const baseUrl = 'https://www.quranacademee.com';
+  const baseUrl = SITE_URL;
 
-  const coreLastModified = new Date('2026-12-05T00:00:00.000Z');
-  const resourceLastModified = new Date('2026-11-10T00:00:00.000Z');
+  const coreLastModified = new Date('2026-12-17T00:00:00.000Z');
+  const resourceLastModified = new Date('2026-12-17T00:00:00.000Z');
   const legalLastModified = new Date('2024-10-01T00:00:00.000Z');
 
   // All 8 core courses
@@ -68,7 +70,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 1.0,
-      images: [`${baseUrl}/images/link.png`],
+      images: [
+        `${baseUrl}/images/link.png`,
+        `${baseUrl}/images/imghero.png`,
+        `${baseUrl}/images/shiekhJawwad.png`,
+      ],
     },
     {
       url: `${baseUrl}/courses`,
@@ -87,6 +93,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: resourceLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: [
+        `${baseUrl}/images/readingicon.png`,
+        `${baseUrl}/images/dua.jpg`,
+      ],
     },
     {
       url: `${baseUrl}/resources/read`,
@@ -108,12 +118,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: [
+        `${baseUrl}/images/shiekhJawwad.png`,
+        `${baseUrl}/images/footerLogo.png`,
+      ],
     },
     {
       url: `${baseUrl}/teachers`,
       lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: TEACHERS.map((t) => `${baseUrl}${encodeURI(t.image)}`),
     },
     {
       url: `${baseUrl}/reviews`,

@@ -2,6 +2,18 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import LayoutContent from './LayoutContent';
+import { COURSES_DATA } from '@/lib/coursesData';
+import {
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_SIZE,
+  ORGANIZATION_ID,
+  SITE_NAME,
+  SITE_URL,
+  TARGET_KEYWORDS,
+  WEBSITE_ID,
+  serializeJsonLd,
+} from '@/lib/seo';
 import './globals.css';
 
 const googleVerification =
@@ -12,48 +24,47 @@ const bingVerification =
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
   process.env.BING_SITE_VERIFICATION;
 
+const DEFAULT_DESCRIPTION =
+  'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. Book a 3-day free trial.';
+
 export const metadata: Metadata = {
   title: {
-    default: 'Online Quran Classes for Kids & Adults | Quran Academee',
+    default: 'Online Quran Classes & Islamic Education | Quran Academee',
     template: '%s | Quran Academee',
   },
-  description:
-    'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  referrer: 'origin-when-cross-origin',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   keywords: [
-    'online Islamic education',
-    'online quran reading',
-    'online quran teacher',
-    'quran academy',
-    'quran teacher',
-    'tajweed teacher',
-    'basics of islam',
-    'islamic courses for teens',
+    ...TARGET_KEYWORDS,
     'online Quran classes',
     'Quran Academee',
     'learn Quran online',
     'female Quran teacher',
     'online Hifz program',
   ],
-  // Base URL ensures all relative Open Graph image paths resolve correctly
-  metadataBase: new URL('https://www.quranacademee.com'),
-
-  // Self-referencing canonical tag for the root
-  alternates: {
-    canonical: 'https://www.quranacademee.com',
-  },
+  // Base URL ensures all relative Open Graph and Twitter image paths resolve correctly
+  metadataBase: new URL(SITE_URL),
 
   openGraph: {
-    title: 'Online Quran Classes for Kids & Adults | Quran Academee',
-    description:
-      'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
-    url: 'https://www.quranacademee.com',
-    siteName: 'Quran Academee',
+    title: 'Online Quran Classes & Islamic Education | Quran Academee',
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee — Online Quran Academy & Islamic Education',
+        url: DEFAULT_OG_IMAGE_PATH,
+        width: DEFAULT_OG_IMAGE_SIZE.width,
+        height: DEFAULT_OG_IMAGE_SIZE.height,
+        alt: DEFAULT_OG_IMAGE_ALT,
       },
     ],
     locale: 'en_US',
@@ -61,13 +72,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Online Quran Classes for Kids & Adults | Quran Academee',
-    description:
-      'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens, and adults worldwide. Book a free trial class.',
+    title: 'Online Quran Classes & Islamic Education | Quran Academee',
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
-        url: '/images/link.png',
-        alt: 'Quran Academee — Online Quran Academy & Islamic Education',
+        url: DEFAULT_OG_IMAGE_PATH,
+        alt: DEFAULT_OG_IMAGE_ALT,
       },
     ],
   },
@@ -100,14 +110,28 @@ const organizationAndWebsiteSchema = {
   '@graph': [
     {
       '@type': 'EducationalOrganization',
-      '@id': 'https://www.quranacademee.com/#organization',
-      name: 'Quran Academee',
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
       alternateName: 'Quran Academee Online Quran Academy',
-      url: 'https://www.quranacademee.com',
-      logo: 'https://www.quranacademee.com/images/favicon.png',
-      image: 'https://www.quranacademee.com/images/link.png',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        '@id': `${SITE_URL}/#logo`,
+        url: `${SITE_URL}/images/favicon.png`,
+        contentUrl: `${SITE_URL}/images/favicon.png`,
+        width: 500,
+        height: 500,
+        caption: SITE_NAME,
+      },
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/link.png`,
+        width: 500,
+        height: 500,
+        caption: DEFAULT_OG_IMAGE_ALT,
+      },
       description:
-        'An international online Quran academy offering online Islamic education, 1-on-1 online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for kids, teens, and adults under scholarly supervision.',
+        'An international online Quran academy offering online Islamic education, 1-on-1 online Quran reading with certified Quran and Tajweed teachers, Hifz memorization, basics of Islam, and Islamic courses for teens, kids, and adults under scholarly supervision.',
       email: 'contact@quranacademee.com',
       telephone: '+923702680670',
       contactPoint: {
@@ -118,11 +142,11 @@ const organizationAndWebsiteSchema = {
         availableLanguage: ['English', 'Arabic', 'Urdu'],
       },
       areaServed: [
-        'Worldwide',
-        'United States',
-        'United Kingdom',
-        'Canada',
-        'Australia',
+        { '@type': 'Country', name: 'United States' },
+        { '@type': 'Country', name: 'United Kingdom' },
+        { '@type': 'Country', name: 'Canada' },
+        { '@type': 'Country', name: 'Australia' },
+        { '@type': 'Place', name: 'Worldwide' },
       ],
       sameAs: [
         'https://www.facebook.com/quranacademee1',
@@ -135,6 +159,8 @@ const organizationAndWebsiteSchema = {
       knowsAbout: [
         'Online Islamic Education',
         'Online Quran Reading',
+        'Online Quran Teacher',
+        'Tajweed Teacher',
         'Tajweed Rules',
         'Quran Memorization (Hifz)',
         'Basics of Islam',
@@ -149,18 +175,30 @@ const organizationAndWebsiteSchema = {
         educationalRole: 'student',
         audienceType: ['Kids', 'Teens', 'Adults', 'Beginners'],
       },
-      priceRange: '$$',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Online Quran & Islamic Education Courses',
+        itemListElement: COURSES_DATA.map((course) => ({
+          '@type': 'Course',
+          '@id': `${SITE_URL}/courses/${course.slug}#course`,
+          name: course.title,
+          description: course.metaDescription,
+          url: `${SITE_URL}/courses/${course.slug}`,
+          provider: { '@id': ORGANIZATION_ID },
+        })),
+      },
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://www.quranacademee.com/#website',
-      url: 'https://www.quranacademee.com',
-      name: 'Quran Academee',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: 'Quran Academee Online Quran Academy',
       description:
-        'International online Quran academy providing live 1-on-1 online Quran reading, Tajweed teachers, Hifz, and Islamic education courses for kids, teens, and adults.',
+        'International online Quran academy providing live 1-on-1 online Islamic education, online Quran reading, certified Quran and Tajweed teachers, basics of Islam, and Islamic courses for teens, kids, and adults.',
       inLanguage: 'en-US',
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
+        '@id': ORGANIZATION_ID,
       },
     },
   ],
@@ -178,7 +216,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationAndWebsiteSchema).replace(/</g, '\\u003c'),
+            __html: serializeJsonLd(organizationAndWebsiteSchema),
           }}
         />
         {/* Google tag (gtag.js) */}

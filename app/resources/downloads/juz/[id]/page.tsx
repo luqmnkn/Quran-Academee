@@ -4,6 +4,16 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Download, ArrowLeft, Layers, CheckCircle2, ShieldCheck, HelpCircle, ArrowRight } from 'lucide-react';
 import { JUZ_LIST, getJuzSlug, getJuzParaName } from '@/lib/quranData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildNotFoundMetadata,
+  buildPageMetadata,
+  serializeJsonLd,
+  truncateSnippet,
+} from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
 import QuranPdfViewer from '@/components/QuranPdfViewerWrapper';
 
@@ -22,24 +32,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const juz = JUZ_LIST.find((j) => getJuzSlug(j) === id || String(j.id) === String(id));
 
   if (!juz) {
-    return {
-      title: 'Juz Not Found',
-      description: 'The requested Juz PDF could not be found.',
-      alternates: { canonical: null },
-      robots: { index: false, follow: true },
-    };
+    return buildNotFoundMetadata(
+      'Juz Not Found',
+      'The requested Juz PDF could not be found.'
+    );
   }
 
   const paraName = getJuzParaName(juz);
 
-  const pageTitle = `Download Para ${juz.id} ${paraName} (${juz.name}) PDF - Quran Juz ${juz.id}`;
+  const pageTitle = `Para ${juz.id} (${paraName}) PDF Download`;
   const fullTitle = `${pageTitle} | Quran Academee`;
-  const pageDescription = `Download free simple text PDF for Para ${juz.id} (${paraName}). Spans ${juz.startSurah}. Clear Arabic script for Quran reading, Tajweed & Hifz revision.`;
-  const canonicalUrl = `https://www.quranacademee.com/resources/downloads/juz/${getJuzSlug(juz)}`;
+  const pageDescription = truncateSnippet(
+    `Free printable PDF for Para ${juz.id} (${paraName}), covering ${juz.startSurah}. Clear Arabic script for Quran reading, Tajweed & Hifz.`,
+    150
+  );
+  const canonicalUrl = `${SITE_URL}/resources/downloads/juz/${getJuzSlug(juz)}`;
 
-  return {
+  return buildPageMetadata({
     title: pageTitle,
     description: pageDescription,
+    canonicalUrl,
     keywords: [
       `Para ${juz.id} PDF`,
       `Juz ${juz.id} PDF download`,
@@ -47,39 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${paraName} pdf download`,
       `Juz ${juz.name} simple text pdf`,
       `Quran Para ${juz.id} text`,
-      `Quran Academee Para ${juz.id}`
+      `Quran Academee Para ${juz.id}`,
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: pageDescription,
-      url: canonicalUrl,
-      type: 'article',
-      siteName: 'Quran Academee',
-      images: [
-        {
-          url: '/images/link.png',
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
-      locale: 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description: pageDescription,
-      images: [
-        {
-          url: '/images/link.png',
-          alt: fullTitle,
-        },
-      ],
-    },
-  };
+    ogTitle: fullTitle,
+    ogType: 'article',
+    imageAlt: fullTitle,
+  });
 }
 
 export default async function JuzDownloadDetailPage({ params }: Props) {
@@ -95,97 +80,63 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
   const prevJuz = JUZ_LIST.find((j) => j.id === (juz.id > 1 ? juz.id - 1 : 30)) || JUZ_LIST[0];
   const nextJuz = JUZ_LIST.find((j) => j.id === (juz.id < 30 ? juz.id + 1 : 1)) || JUZ_LIST[0];
 
+  const canonicalUrl = `${SITE_URL}/resources/downloads/juz/${getJuzSlug(juz)}`;
+
   const schemaJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DigitalDocument',
-    'name': `Para ${juz.id} ${paraName} (${juz.name}) PDF`,
-    'description': `High-quality simple text PDF document for Para ${juz.id} (${paraName}), covering ${juz.startSurah} of the Holy Quran.`,
-    'url': `https://www.quranacademee.com/resources/downloads/juz/${getJuzSlug(juz)}`,
-    'encodingFormat': 'application/pdf',
-    'inLanguage': 'ar',
-    'publisher': {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      'name': 'Quran Academee',
-      'url': 'https://www.quranacademee.com'
-    }
+    '@id': `${canonicalUrl}#document`,
+    name: `Para ${juz.id} ${paraName} (${juz.name}) PDF`,
+    description: `High-quality simple text PDF document for Para ${juz.id} (${paraName}), covering ${juz.startSurah} of the Holy Quran.`,
+    url: canonicalUrl,
+    encodingFormat: 'application/pdf',
+    inLanguage: 'ar',
+    publisher: {
+      '@id': ORGANIZATION_ID,
+    },
   };
 
-  const breadcrumbSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.quranacademee.com'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Resources',
-        'item': 'https://www.quranacademee.com/resources'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'name': 'Downloads',
-        'item': 'https://www.quranacademee.com/resources/downloads'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 4,
-        'name': `Para ${juz.id} (${paraName})`,
-        'item': `https://www.quranacademee.com/resources/downloads/juz/${getJuzSlug(juz)}`
-      }
-    ]
-  };
+  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Resources', url: `${SITE_URL}/resources` },
+      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+      { name: `Para ${juz.id} (${paraName})`, url: canonicalUrl },
+    ],
+    `${canonicalUrl}#breadcrumb`
+  );
 
-  const faqSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+  const faqSchemaJsonLd = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        'name': `What Surahs are included in Para ${juz.id}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Para ${juz.id} (${paraName}) spans ${juz.startSurah}.`
-        }
+        question: `What Surahs are included in Para ${juz.id}?`,
+        answer: `Para ${juz.id} (${paraName}) spans ${juz.startSurah}.`,
       },
       {
-        '@type': 'Question',
-        'name': `What is the name of Para ${juz.id}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Para ${juz.id} is titled "${paraName}" (${juz.arabic}).`
-        }
+        question: `What is the name of Para ${juz.id}?`,
+        answer: `Para ${juz.id} is titled "${paraName}" (${juz.arabic}).`,
       },
       {
-        '@type': 'Question',
-        'name': `How can I download the PDF for Para ${juz.id}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Click the "Download Para ${juz.id} PDF" button on Quran Academee to save the complete black & white PDF.`
-        }
-      }
-    ]
-  };
+        question: `How can I download the PDF for Para ${juz.id}?`,
+        answer: `Click the "Download Para ${juz.id} PDF" button on Quran Academee to save the complete black & white PDF.`,
+      },
+    ],
+    `${canonicalUrl}#faq`
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchemaJsonLd) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

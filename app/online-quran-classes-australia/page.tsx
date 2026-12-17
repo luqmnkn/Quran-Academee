@@ -8,11 +8,23 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Online Quran Classes Australia | AEST/AWST Tutors',
-  description:
-    'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!',
+const PAGE_URL = `${SITE_URL}/online-quran-classes-australia`;
+const PAGE_DESCRIPTION =
+  'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Online Quran Classes Australia (AEST)',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes Australia',
     'online quran teacher Australia',
@@ -21,151 +33,73 @@ export const metadata: Metadata = {
     'online quran reading',
     'online Islamic education Australia',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/online-quran-classes-australia',
-  },
-  openGraph: {
-    title: 'Online Quran Classes Australia | AEST/AWST Tutors | Quran Academee',
-    description:
-      'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!',
-    url: 'https://www.quranacademee.com/online-quran-classes-australia',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Online Quran Classes in Australia — Quran Academee',
-      },
-    ],
-    locale: 'en_AU',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran Classes Australia | AEST/AWST Tutors | Quran Academee',
-    description:
-      'Premier online Quran classes for kids and adults in Sydney, Melbourne, Brisbane & Perth. Certified male and female scholars from A$50/month.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Online Quran Classes in Australia — Quran Academee',
-      },
-    ],
-  },
-};
+  ogLocale: 'en_AU',
+  imageAlt: 'Online Quran Classes in Australia — Quran Academee',
+});
 
 export default function OnlineQuranClassesAustraliaPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/online-quran-classes-australia#course',
-    url: 'https://www.quranacademee.com/online-quran-classes-australia',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
     name: 'Online Quran Classes Australia',
     description:
       'Live 1-on-1 online Quran tutoring across Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional Australia. Synchronized AEST and AWST timezones.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['Australian Kids', 'Australian Teens', 'Australian Adults'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '50.00',
-      priceCurrency: 'AUD',
-      category: 'Australia Online Quran Classes',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/online-quran-classes-australia',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
-      },
-    },
-  };
+    audienceType: ['Australian Kids', 'Australian Teens', 'Australian Adults'],
+    offerPrice: '50.00',
+    offerCurrency: 'AUD',
+    offerCategory: 'Australia Online Quran Classes',
+    areaServedCountry: 'Australia',
+    educationalLevel: 'All Levels',
+    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Are class timings matched with Australian Eastern (AEST) and Western (AWST) hours?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! Our tutors operate 24/7 and provide prime afternoon after-school slots (4:00 PM – 8:00 PM) and weekend morning sessions across Sydney, Melbourne, Brisbane (AEST), and Perth (AWST).',
-        },
+        question: 'Are class timings matched with Australian Eastern (AEST) and Western (AWST) hours?',
+        answer:
+          'Yes! Our tutors operate 24/7 and provide prime afternoon after-school slots (4:00 PM – 8:00 PM) and weekend morning sessions across Sydney, Melbourne, Brisbane (AEST), and Perth (AWST).',
       },
       {
-        '@type': 'Question',
-        name: 'Can we pay in Australian Dollars (AUD)?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. We support Australian bank cards and international payment methods. Pricing converts cleanly into AUD with transparent monthly billing.',
-        },
+        question: 'Can we pay in Australian Dollars (AUD)?',
+        answer:
+          'Yes. We support Australian bank cards and international payment methods. Pricing converts cleanly into AUD with transparent monthly billing.',
       },
       {
-        '@type': 'Question',
-        name: 'How do you coordinate with Australian school terms?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our flexible system allows Australian parents to adjust schedules or take pauses during term breaks (Terms 1 to 4) without losing their assigned tutor.',
-        },
+        question: 'How do you coordinate with Australian school terms?',
+        answer:
+          'Our flexible system allows Australian parents to adjust schedules or take pauses during term breaks (Terms 1 to 4) without losing their assigned tutor.',
       },
       {
-        '@type': 'Question',
-        name: 'Can we request a female Quran teacher in Australia?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We have certified female scholars available during Australian peak daytime and evening hours for sisters and young children.',
-        },
+        question: 'Can we request a female Quran teacher in Australia?',
+        answer:
+          'Yes! We have certified female scholars available during Australian peak daytime and evening hours for sisters and young children.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Australia Classes',
-        item: 'https://www.quranacademee.com/online-quran-classes-australia',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Australia Classes', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

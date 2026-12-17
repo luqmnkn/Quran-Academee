@@ -4,6 +4,15 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { DUAS } from '@/lib/quranData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildNotFoundMetadata,
+  buildPageMetadata,
+  serializeJsonLd,
+  truncateSnippet,
+} from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
 import DuaDetailClient from '@/components/DuaDetailClient';
 
@@ -23,23 +32,30 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
   const currentDua = DUAS.find((d) => d.slug === rawId || String(d.id) === String(rawId));
 
   if (!currentDua) {
-    return {
-      title: 'Dua Not Found',
-      description: 'The requested Masnoon Dua card could not be found.',
-      alternates: { canonical: null },
-      robots: { index: false, follow: true },
-    };
+    return buildNotFoundMetadata(
+      'Dua Not Found',
+      'The requested Masnoon Dua card could not be found.'
+    );
   }
 
-  const pageTitle = `${currentDua.title} (${currentDua.category}) | Masnoon Dua`;
-  const fullTitle = `${pageTitle} | Quran Academee`;
-  const pageDescription = `${currentDua.description} Download printable Dua card with Arabic script and English translation.`;
-  const canonicalUrl = `https://www.quranacademee.com/resources/downloads/dua/${currentDua.slug}`;
+  const hasBrandPrefix = currentDua.title.toLowerCase().includes('quran academee');
+  const titleConfig: Metadata['title'] = hasBrandPrefix
+    ? { absolute: `${currentDua.title} — Masnoon Duas` }
+    : `${currentDua.title} (Masnoon Dua)`;
+  const fullTitle = hasBrandPrefix
+    ? `${currentDua.title} — Masnoon Duas`
+    : `${currentDua.title} (Masnoon Dua) | Quran Academee`;
+  const pageDescription = truncateSnippet(
+    `${currentDua.description} Download printable Dua card with Arabic script and English translation.`,
+    150
+  );
+  const canonicalUrl = `${SITE_URL}/resources/downloads/dua/${currentDua.slug}`;
   const encodedImage = encodeURI(currentDua.imagePath);
 
-  return {
-    title: pageTitle,
+  return buildPageMetadata({
+    title: titleConfig,
     description: pageDescription,
+    canonicalUrl,
     keywords: [
       currentDua.title,
       `${currentDua.category} Dua`,
@@ -48,37 +64,13 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
       'Dua card download',
       'Quran Academee Duas',
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: pageDescription,
-      url: canonicalUrl,
-      type: 'article',
-      siteName: 'Quran Academee',
-      images: [
-        {
-          url: encodedImage,
-          width: 800,
-          height: 800,
-          alt: currentDua.title,
-        },
-      ],
-      locale: 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description: pageDescription,
-      images: [
-        {
-          url: encodedImage,
-          alt: currentDua.title,
-        },
-      ],
-    },
-  };
+    ogTitle: fullTitle,
+    ogType: 'article',
+    imageUrl: encodedImage,
+    imageWidth: 3780,
+    imageHeight: 945,
+    imageAlt: currentDua.title,
+  });
 }
 
 export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
@@ -90,62 +82,41 @@ export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
     notFound();
   }
 
+  const canonicalUrl = `${SITE_URL}/resources/downloads/dua/${currentDua.slug}`;
+
   const schemaJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DigitalDocument',
+    '@id': `${canonicalUrl}#document`,
     name: `${currentDua.title} - ${currentDua.category}`,
     description: currentDua.description,
-    url: `https://www.quranacademee.com/resources/downloads/dua/${currentDua.slug}`,
-    image: `https://www.quranacademee.com${encodeURI(currentDua.imagePath)}`,
+    url: canonicalUrl,
+    image: `${SITE_URL}${encodeURI(currentDua.imagePath)}`,
     inLanguage: ['ar', 'en'],
     publisher: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
+      '@id': ORGANIZATION_ID,
     },
   };
 
-  const breadcrumbSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Resources',
-        item: 'https://www.quranacademee.com/resources',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Downloads',
-        item: 'https://www.quranacademee.com/resources/downloads',
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: currentDua.title,
-        item: `https://www.quranacademee.com/resources/downloads/dua/${currentDua.slug}`,
-      },
+  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Resources', url: `${SITE_URL}/resources` },
+      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+      { name: currentDua.title, url: canonicalUrl },
     ],
-  };
+    `${canonicalUrl}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

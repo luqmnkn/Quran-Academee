@@ -59,7 +59,7 @@ export const COURSES_DATA: CourseDetail[] = [
     shortTitle: 'Madani Qaida',
     arabicTitle: 'القاعدة المدنية',
     h1: 'Online Madani Qaida Classes for Kids & Beginners',
-    metaTitle: 'Online Madani Qaida Classes for Kids & Adults',
+    metaTitle: 'Online Madani Qaida for Kids & Adults',
     metaDescription: 'Learn Madani Qaida online with a certified Quran teacher. Master Arabic letters, Makharij & reading rules. Book a 3-day free trial today.',
     keywords: [
       'Madani Qaida online',

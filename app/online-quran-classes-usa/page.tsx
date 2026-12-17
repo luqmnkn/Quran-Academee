@@ -14,11 +14,23 @@ import {
   MapPin,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Online Quran Classes USA | US Timezone Tutors',
-  description:
-    'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.',
+const PAGE_URL = `${SITE_URL}/online-quran-classes-usa`;
+const PAGE_DESCRIPTION =
+  'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Online Quran Classes USA (All Zones)',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes USA',
     'online quran teacher USA',
@@ -27,151 +39,72 @@ export const metadata: Metadata = {
     'online quran reading',
     'online Islamic education USA',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/online-quran-classes-usa',
-  },
-  openGraph: {
-    title: 'Online Quran Classes USA | US Timezone Tutors | Quran Academee',
-    description:
-      'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.',
-    url: 'https://www.quranacademee.com/online-quran-classes-usa',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Online Quran Classes in the USA — Quran Academee',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran Classes USA | US Timezone Tutors | Quran Academee',
-    description:
-      'Top-rated online Quran classes for kids and adults across the USA (EST, CST, MST, PST). Certified male & female tutors from $35/month.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Online Quran Classes in the USA — Quran Academee',
-      },
-    ],
-  },
-};
+  imageAlt: 'Online Quran Classes in the USA — Quran Academee',
+});
 
 export default function OnlineQuranClassesUSAPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/online-quran-classes-usa#course',
-    url: 'https://www.quranacademee.com/online-quran-classes-usa',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
     name: 'Online Quran Classes USA',
     description:
       'Certified 1-on-1 online Quran classes for American Muslim kids and adults across New York, Texas, California, Illinois, and nationwide. Flexible EST, CST, and PST scheduling.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['US Kids', 'US Teens', 'US Adults'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '35.00',
-      priceCurrency: 'USD',
-      category: 'USA Online Quran Classes',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/online-quran-classes-usa',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
-      },
-    },
-  };
+    audienceType: ['US Kids', 'US Teens', 'US Adults'],
+    offerPrice: '35.00',
+    offerCurrency: 'USD',
+    offerCategory: 'USA Online Quran Classes',
+    areaServedCountry: 'United States',
+    educationalLevel: 'All Levels',
+    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Do you offer class times across Eastern, Central, and Pacific time zones?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! Our tutors operate 24/7, providing after-school and evening slots across EST (New York, Florida), CST (Texas, Illinois), MST (Colorado), and PST (California, Washington).',
-        },
+        question: 'Do you offer class times across Eastern, Central, and Pacific time zones?',
+        answer:
+          'Yes! Our tutors operate 24/7, providing after-school and evening slots across EST (New York, Florida), CST (Texas, Illinois), MST (Colorado), and PST (California, Washington).',
       },
       {
-        '@type': 'Question',
-        name: 'How do online classes compare to local weekend Islamic school?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Local Sunday schools often have 15-20 students per class, meaning your child only recites for 3-5 minutes. Our 1-on-1 classes give your child 100% of the scholar’s attention for the entire 30-45 minutes without highway commutes.',
-        },
+        question: 'How do online classes compare to local weekend Islamic school?',
+        answer:
+          'Local Sunday schools often have 15-20 students per class, meaning your child only recites for 3-5 minutes. Our 1-on-1 classes give your child 100% of the scholar’s attention for the entire 30-45 minutes without highway commutes.',
       },
       {
-        '@type': 'Question',
-        name: 'Do you offer multi-child family discounts for American families?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, we offer custom family package discounts when two or more siblings enroll together. Inquire during your free trial consultation for details.',
-        },
+        question: 'Do you offer multi-child family discounts for American families?',
+        answer:
+          'Yes, we offer custom family package discounts when two or more siblings enroll together. Inquire during your free trial consultation for details.',
       },
       {
-        '@type': 'Question',
-        name: 'Can we pay with standard US credit cards and PayPal?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. We accept all major US debit and credit cards (Visa, Mastercard, Amex, Discover) with transparent monthly billing and no long-term contracts.',
-        },
+        question: 'Can we pay with standard US credit cards and PayPal?',
+        answer:
+          'Yes. We accept all major US debit and credit cards (Visa, Mastercard, Amex, Discover) with transparent monthly billing and no long-term contracts.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'USA Classes',
-        item: 'https://www.quranacademee.com/online-quran-classes-usa',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'USA Classes', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

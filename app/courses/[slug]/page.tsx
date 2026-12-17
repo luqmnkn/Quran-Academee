@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -11,10 +10,18 @@ import {
 } from 'lucide-react';
 import {
   COURSES_DATA,
-  getAllCourses,
   getCourseBySlug,
-  CourseDetail,
 } from '@/lib/coursesData';
+import {
+  ORGANIZATION_ID,
+  SITE_NAME,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildNotFoundMetadata,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import TrialModalButton from '@/components/TrialModalButton';
 import ThreeEasySteps from '@/components/ThreeEasySteps';
 import CourseCtaCard from '@/components/CourseCtaCard';
@@ -36,57 +43,22 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const course = getCourseBySlug(slug);
 
   if (!course) {
-    return {
-      title: 'Course Not Found',
-      description: 'The requested Quran course could not be found.',
-      alternates: {
-        canonical: null,
-      },
-      robots: {
-        index: false,
-        follow: true,
-      },
-    };
+    return buildNotFoundMetadata(
+      'Course Not Found',
+      'The requested Quran course could not be found.'
+    );
   }
 
-  const canonicalUrl = `https://www.quranacademee.com/courses/${course.slug}`;
-  const fullTitle = `${course.metaTitle} | Quran Academee`;
+  const canonicalUrl = `${SITE_URL}/courses/${course.slug}`;
 
-  return {
+  return buildPageMetadata({
     title: course.metaTitle,
     description: course.metaDescription,
+    canonicalUrl,
     keywords: course.keywords,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: course.metaDescription,
-      url: canonicalUrl,
-      siteName: 'Quran Academee',
-      images: [
-        {
-          url: '/images/link.png',
-          width: 1200,
-          height: 630,
-          alt: course.title,
-        },
-      ],
-      locale: 'en_US',
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description: course.metaDescription,
-      images: [
-        {
-          url: '/images/link.png',
-          alt: course.title,
-        },
-      ],
-    },
-  };
+    ogType: 'article',
+    imageAlt: course.title,
+  });
 }
 
 export default async function CourseDetailPage(props: PageProps) {
@@ -97,7 +69,7 @@ export default async function CourseDetailPage(props: PageProps) {
     notFound();
   }
 
-  const canonicalUrl = `https://www.quranacademee.com/courses/${course.slug}`;
+  const canonicalUrl = `${SITE_URL}/courses/${course.slug}`;
 
   // Schema.org Course + Offer Structured Data
   const courseSchema = {
@@ -117,24 +89,27 @@ export default async function CourseDetailPage(props: PageProps) {
       audienceType: course.ageGroup,
     },
     provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
+      '@id': ORGANIZATION_ID,
       '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
+      name: SITE_NAME,
+      url: SITE_URL,
     },
-    offers: {
+    offers: course.pricingPlans.map((plan) => ({
       '@type': 'Offer',
-      price: `${course.startingPrice}.00`,
+      name: `${course.shortTitle} — ${plan.name} (${plan.weeklyClasses} Days/Week)`,
+      description: `${plan.classesPerMonth} live 1-on-1 classes per month (${plan.classDuration} each).`,
+      price: `${plan.price}.00`,
       priceCurrency: 'USD',
-      category: 'Online Quran Tuition',
+      category: 'Paid',
       availability: 'https://schema.org/InStock',
       url: canonicalUrl,
-    },
+    })),
     hasCourseInstance: {
       '@type': 'CourseInstance',
       courseMode: 'Online',
       courseWorkload: course.duration,
       instructor: {
+        '@id': ORGANIZATION_ID,
         '@type': 'Organization',
         name: 'Quran Academee Certified Male & Female Scholars',
       },
@@ -142,59 +117,32 @@ export default async function CourseDetailPage(props: PageProps) {
   };
 
   // Schema.org FAQPage Structured Data
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: course.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqSchema = buildFaqSchema(course.faqs, `${canonicalUrl}#faq`);
 
   // Schema.org BreadcrumbList Structured Data
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Courses',
-        item: 'https://www.quranacademee.com/courses',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: course.title,
-        item: `https://www.quranacademee.com/courses/${course.slug}`,
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Courses', url: `${SITE_URL}/courses` },
+      { name: course.title, url: canonicalUrl },
     ],
-  };
+    `${canonicalUrl}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

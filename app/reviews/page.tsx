@@ -4,121 +4,90 @@ import { VIDEO_TESTIMONIALS, TESTIMONIALS } from '@/data';
 import TrustCredibility from '@/components/TrustCredibility';
 import Testimonials from '@/components/Testimonials';
 import CourseCtaCard from '@/components/CourseCtaCard';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Student & Parent Reviews | Video Testimonials',
-  description:
-    'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
+const PAGE_URL = `${SITE_URL}/reviews`;
+const PAGE_DESCRIPTION =
+  'Watch student video recitations and read verified parent reviews for Quran Academee. 98% satisfaction in Tajweed, Hifz & online Quran reading.';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Verified Student & Parent Reviews',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'Quran Academee reviews',
     'online Quran academy reviews',
     'online quran teacher reviews',
     'tajweed student testimonials',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/reviews',
-  },
-  openGraph: {
-    title: 'Student & Parent Reviews | Video Testimonials | Quran Academee',
-    description:
-      'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
-    url: 'https://www.quranacademee.com/reviews',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Student Reviews and Video Testimonials',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Student & Parent Reviews | Video Testimonials | Quran Academee',
-    description:
-      'Watch student video recitations and read verified parent reviews for Quran Academee. Rated 4.9/5 for 1-on-1 Tajweed, Hifz & online Quran reading.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Student Reviews and Video Testimonials',
-      },
-    ],
-  },
-};
+  imageAlt: 'Quran Academee Student Reviews and Video Testimonials',
+});
 
 export default function ReviewsPage() {
   // Schema.org VideoObject for each video testimonial
   const videoObjectSchemas = VIDEO_TESTIMONIALS.map((video) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
+    '@id': `${PAGE_URL}#video-${video.id}`,
     name: `${video.studentName} — ${video.courseName} Student Recitation Review`,
     description: video.snippet,
-    thumbnailUrl: 'https://www.quranacademee.com/images/link.png',
+    thumbnailUrl: `${SITE_URL}/images/link.png`,
     uploadDate: '2026-01-15T08:00:00+00:00',
-    contentUrl: `https://www.quranacademee.com${encodeURI(video.videoUrl)}`,
-    embedUrl: `https://www.quranacademee.com${encodeURI(video.videoUrl)}`,
+    contentUrl: `${SITE_URL}${encodeURI(video.videoUrl)}`,
     publisher: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.quranacademee.com/images/favicon.png',
-      },
+      '@id': ORGANIZATION_ID,
     },
   }));
 
-  // Schema.org AggregateRating and Review Schema
-  const reviewSchema = {
+  // Visible parent and adult student testimonials represented cleanly without unverified aggregate counts
+  const reviewsListSchema = {
     '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    '@id': 'https://www.quranacademee.com/#organization',
-    name: 'Quran Academee',
-    url: 'https://www.quranacademee.com',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: '185',
-      reviewCount: '142',
+    '@type': 'CollectionPage',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
+    name: 'Verified Student & Parent Reviews | Quran Academee',
+    description: PAGE_DESCRIPTION,
+    about: { '@id': ORGANIZATION_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: TESTIMONIALS.length,
+      itemListElement: TESTIMONIALS.map((t, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Review',
+          itemReviewed: {
+            '@id': ORGANIZATION_ID,
+          },
+          author: {
+            '@type': 'Person',
+            name: t.name,
+          },
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: t.rating.toString(),
+            bestRating: '5',
+            worstRating: '1',
+          },
+          reviewBody: t.feedback,
+        },
+      })),
     },
-    review: TESTIMONIALS.map((t) => ({
-      '@type': 'Review',
-      author: {
-        '@type': 'Person',
-        name: t.name,
-      },
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: t.rating.toString(),
-        bestRating: '5',
-      },
-      reviewBody: t.feedback,
-    })),
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Reviews',
-        item: 'https://www.quranacademee.com/reviews',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Reviews', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
@@ -127,16 +96,16 @@ export default function ReviewsPage() {
         <script
           key={idx}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(vSchema).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(vSchema) }}
         />
       ))}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsListSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

@@ -13,11 +13,22 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import TeamMarquee from '@/components/TeamMarquee';
 import { TEACHERS } from '@/lib/teachersData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/teachers`;
+const PAGE_DESCRIPTION =
+  'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Certified Online Quran & Tajweed Teachers',
-  description:
-    'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online quran teacher',
     'quran teacher',
@@ -26,95 +37,54 @@ export const metadata: Metadata = {
     'certified Quran scholars',
     'quran academy',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/teachers',
-  },
-  openGraph: {
-    title: 'Certified Online Quran & Tajweed Teachers | Quran Academee',
-    description:
-      'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
-    url: 'https://www.quranacademee.com/teachers',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Certified Quran & Tajweed Teachers',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Certified Online Quran & Tajweed Teachers | Quran Academee',
-    description:
-      'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Certified Quran & Tajweed Teachers',
-      },
-    ],
-  },
-};
+  imageAlt: 'Quran Academee Certified Quran & Tajweed Teachers',
+});
 
 export default function TeachersPage() {
   const teacherSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${PAGE_URL}#faculty`,
     name: 'Quran Academee Certified Faculty',
     description: 'Verified online Quran scholars, Huffaz, and Tajweed educators.',
+    numberOfItems: TEACHERS.length,
     itemListElement: TEACHERS.map((teacher, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
         '@type': 'Person',
+        '@id': `${PAGE_URL}#${teacher.id}`,
         name: teacher.name,
         jobTitle: teacher.title,
         description: teacher.bio,
-        image: `https://www.quranacademee.com${encodeURI(teacher.image)}`,
+        image: `${SITE_URL}${encodeURI(teacher.image)}`,
         knowsLanguage: teacher.languages,
+        knowsAbout: teacher.specialties,
         worksFor: {
-          '@id': 'https://www.quranacademee.com/#organization',
-          '@type': 'EducationalOrganization',
-          name: 'Quran Academee',
-          url: 'https://www.quranacademee.com',
+          '@id': ORGANIZATION_ID,
         },
       },
     })),
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Teachers',
-        item: 'https://www.quranacademee.com/teachers',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Teachers', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(teacherSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(teacherSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

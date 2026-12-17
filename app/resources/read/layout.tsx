@@ -1,10 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/resources/read`;
+const PAGE_DESCRIPTION =
+  'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Read Holy Quran Online (114 Surahs & 30 Juz)',
-  description:
-    'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online quran reading',
     'read Quran online',
@@ -12,82 +23,32 @@ export const metadata: Metadata = {
     '114 Surahs online',
     '30 Juz online',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/resources/read',
-  },
-  openGraph: {
-    title: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
-    description:
-      'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.',
-    url: 'https://www.quranacademee.com/resources/read',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Read Holy Quran Online — Quran Academee',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
-    description:
-      'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Read Holy Quran Online — Quran Academee',
-      },
-    ],
-  },
-};
+  imageAlt: 'Read Holy Quran Online — Quran Academee',
+});
 
 const readPageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://www.quranacademee.com/resources/read#webpage',
-      url: 'https://www.quranacademee.com/resources/read',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
       name: 'Read Holy Quran Online (114 Surahs & 30 Juz)',
       description:
         'Interactive digital Quran reader featuring complete Arabic script, English translations, and verse-by-verse audio recitations.',
       inLanguage: ['ar', 'en'],
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
-        '@type': 'EducationalOrganization',
-        name: 'Quran Academee',
-        url: 'https://www.quranacademee.com',
+        '@id': ORGANIZATION_ID,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://www.quranacademee.com/resources/read#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.quranacademee.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Resources',
-          item: 'https://www.quranacademee.com/resources',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Read Quran Online',
-          item: 'https://www.quranacademee.com/resources/read',
-        },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: SITE_URL },
+        { name: 'Resources', url: `${SITE_URL}/resources` },
+        { name: 'Read Quran Online', url: PAGE_URL },
       ],
-    },
+      `${PAGE_URL}#breadcrumb`
+    ),
   ],
 };
 
@@ -100,7 +61,7 @@ export default function ReadLayout({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(readPageSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(readPageSchema) }}
       />
       {children}
     </>

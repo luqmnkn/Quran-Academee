@@ -16,11 +16,23 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/online-quran-classes-for-kids`;
+const PAGE_DESCRIPTION =
+  'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes for Kids & Teens',
-  description:
-    'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes for kids',
     'islamic courses for teens',
@@ -28,153 +40,75 @@ export const metadata: Metadata = {
     'online Islamic education',
     'online quran teacher',
     'online quran reading',
+    'tajweed teacher',
     'quran academy',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/online-quran-classes-for-kids',
-  },
-  openGraph: {
-    title: 'Online Quran Classes for Kids & Teens | Quran Academee',
-    description:
-      'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!',
-    url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Online Quran Classes for Kids & Teens at Quran Academee',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran Classes for Kids & Teens | Quran Academee',
-    description:
-      'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Online Quran Classes for Kids & Teens at Quran Academee',
-      },
-    ],
-  },
-};
+  imageAlt: 'Online Quran Classes for Kids & Teens at Quran Academee',
+});
 
 export default function QuranClassesForKidsPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/online-quran-classes-for-kids#course',
-    url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
-    name: 'Online Quran Classes for Kids',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
+    name: 'Online Quran Classes for Kids & Teens',
     description:
-      'Interactive, child-friendly online Quran classes designed for children and teens aged 4 to 15. Covers Madani Qaida, Tajweed, memorization, and basics of Islam with certified tutors.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['Kids (Ages 4-12)', 'Teens (Ages 13-15)'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '35.00',
-      priceCurrency: 'USD',
-      category: 'Kids Online Quran Tuition',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/online-quran-classes-for-kids',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
-      },
-    },
-  };
+      'Interactive, child-friendly online Quran classes designed for children and teens aged 4 to 15. Covers Madani Qaida, online Quran reading, Tajweed, memorization, and basics of Islam with certified tutors.',
+    audienceType: ['Kids (Ages 4-12)', 'Teens (Ages 13-15)'],
+    offerPrice: '35.00',
+    offerCurrency: 'USD',
+    offerCategory: 'Kids Online Quran Tuition',
+    offerUrl: `${SITE_URL}/pricing`,
+    educationalLevel: 'Beginner to Intermediate',
+    about: ['Online Quran Reading', 'Tajweed', 'Basics of Islam', 'Islamic Courses for Teens'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'What is the best age for my child to begin online Quran classes?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Children can start as early as 4 to 5 years old with our introductory Madani Qaida program. Lessons for younger kids are structured in 30-minute interactive blocks with digital games and colorful visual slides to keep them joyful and engaged.',
-        },
+        question: 'What is the best age for my child to begin online Quran classes?',
+        answer:
+          'Children can start as early as 4 to 5 years old with our introductory Madani Qaida program. Lessons for younger kids are structured in 30-minute interactive blocks with digital games and colorful visual slides to keep them joyful and engaged.',
       },
       {
-        '@type': 'Question',
-        name: 'Can I request a female Quran teacher for my child?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We have an experienced roster of certified female scholars who specialize in early childhood Quran education. You can easily specify female teacher preference during registration.',
-        },
+        question: 'Can I request a female Quran teacher for my child?',
+        answer:
+          'Yes! We have an experienced roster of certified female scholars who specialize in early childhood Quran education. You can easily specify female teacher preference during registration.',
       },
       {
-        '@type': 'Question',
-        name: 'Do parents need to sit beside the child during every lesson?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'For kids aged 4-6, we recommend a parent stays nearby during the first 1-2 classes to help with headphones and setup. Once the child is comfortable with their tutor, our teachers manage the full session independently.',
-        },
+        question: 'Do parents need to sit beside the child during every lesson?',
+        answer:
+          'For kids aged 4-6, we recommend a parent stays nearby during the first 1-2 classes to help with headphones and setup. Once the child is comfortable with their tutor, our teachers manage the full session independently.',
       },
       {
-        '@type': 'Question',
-        name: 'How do you prevent screen fatigue during online classes?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our lessons are capped at 30 minutes, featuring interactive letter tracing, reward badges, and vocal repetition drills that prevent passive screen fatigue and maintain high enthusiasm.',
-        },
+        question: 'How do you prevent screen fatigue during online classes?',
+        answer:
+          'Our lessons are capped at 30 minutes, featuring interactive letter tracing, reward badges, and vocal repetition drills that prevent passive screen fatigue and maintain high enthusiasm.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Classes for Kids',
-        item: 'https://www.quranacademee.com/online-quran-classes-for-kids',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Classes for Kids', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

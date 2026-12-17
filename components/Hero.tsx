@@ -41,9 +41,9 @@ function SheikhJawwadSection() {
         <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#0B3951] block">
           Under the supervision of
         </span>
-        <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-[#0B3951] leading-tight">
+        <h2 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-[#0B3951] leading-tight">
           Sheikh Jawwad Moosa
-        </h3>
+        </h2>
         <p className="font-sans text-xs sm:text-base text-slate-600 leading-snug">
           Graduated from Madinah University
         </p>
@@ -74,6 +74,7 @@ function HeroVideoReviews({
             <div className="w-[125px] xs:w-[135px] sm:w-[155px] md:w-[170px] aspect-[9/14] rounded-2xl sm:rounded-3xl overflow-hidden relative bg-slate-100 transition-transform duration-300">
               <video
                 src={video.videoUrl}
+                aria-label={`${video.studentName} — ${video.courseName} recitation preview`}
                 playsInline
                 muted
                 loop
@@ -276,7 +277,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
           <div className="flex flex-col space-y-3 text-center w-full">
             <div className="space-y-2">
               {/* Main Heading title block (Centered three lines for Mobile) */}
-              <motion.h1
+              <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
@@ -285,7 +286,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
                 <span className="block">Start Your Journey</span>{' '}
                 <span className="block text-xs sm:text-sm uppercase tracking-widest text-[#146299] opacity-80 my-1">With</span>{' '}
                 <span className="block font-allura text-transparent bg-clip-text bg-gradient-to-r from-[#1C8DC8] via-[#3D8DC3] to-[#146299] py-1">Quran Academee</span>
-              </motion.h1>
+              </motion.p>
             </div>
           </div>
 

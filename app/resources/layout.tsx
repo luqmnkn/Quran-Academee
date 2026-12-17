@@ -1,13 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { SITE_NAME, SITE_URL, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+const RESOURCES_DESCRIPTION =
+  'Read the Quran online and download free Quran PDFs, 28 Masnoon Duas, and Tajweed study guides across all 114 Surahs and 30 Juz.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: {
     default: 'Free Quran & Masnoon Duas Resources',
-    template: '%s | Quran Academee',
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Read the Quran online and download free Quran PDFs, 28 Masnoon Duas, and Tajweed study guides across all 114 Surahs and 30 Juz.',
+  description: RESOURCES_DESCRIPTION,
+  canonicalUrl: `${SITE_URL}/resources`,
   keywords: [
     'online quran reading',
     'free Quran PDFs',
@@ -15,39 +19,9 @@ export const metadata: Metadata = {
     'basics of islam',
     'online Islamic education resources',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/resources',
-  },
-  openGraph: {
-    title: 'Free Quran & Masnoon Duas Resources | Quran Academee',
-    description:
-      'Read the Quran online and download free Quran PDFs, 28 Masnoon Duas, and Tajweed study guides across all 114 Surahs and 30 Juz.',
-    url: 'https://www.quranacademee.com/resources',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Free Islamic & Quran Resources',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Quran & Masnoon Duas Resources | Quran Academee',
-    description:
-      'Read the Quran online and download free Quran PDFs, 28 Masnoon Duas, and Tajweed study guides across all 114 Surahs and 30 Juz.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Free Islamic & Quran Resources',
-      },
-    ],
-  },
-};
+  ogTitle: 'Free Quran & Masnoon Duas Resources | Quran Academee',
+  imageAlt: 'Quran Academee Free Islamic & Quran Resources',
+});
 
 export default function ResourcesLayout({
   children,

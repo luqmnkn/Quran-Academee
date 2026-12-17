@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  // Always enforce www canonical URL for robots and sitemap
-  const baseUrl = 'https://www.quranacademee.com';
+  // Always enforce www canonical URL for sitemap
+  const baseUrl = SITE_URL;
 
   const isStagingOrPreview =
     (process.env.NODE_ENV as string) === 'staging' ||
@@ -33,11 +34,13 @@ export default function robots(): MetadataRoute.Robots {
           'ChatGPT-User',
           'ClaudeBot',
           'Claude-Web',
+          'anthropic-ai',
           'Google-Extended',
           'PerplexityBot',
           'Applebot-Extended',
           'Meta-ExternalAgent',
           'Meta-ExternalFetcher',
+          'DuckAssistBot',
           'cohere-ai',
           'Amazonbot',
           'Diffbot',
@@ -48,6 +51,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    host: 'www.quranacademee.com',
   };
 }

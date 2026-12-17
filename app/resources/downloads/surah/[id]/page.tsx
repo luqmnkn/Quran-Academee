@@ -4,6 +4,15 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Download, ArrowLeft, BookOpen, CheckCircle2, ShieldCheck, HelpCircle, ArrowRight } from 'lucide-react';
 import { SURAHS, getSurahSlug } from '@/lib/quranData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildNotFoundMetadata,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
 import QuranPdfViewer from '@/components/QuranPdfViewerWrapper';
 
@@ -22,22 +31,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const surah = SURAHS.find((s) => getSurahSlug(s) === id || String(s.id) === String(id));
 
   if (!surah) {
-    return {
-      title: 'Surah Not Found',
-      description: 'The requested Surah PDF could not be found.',
-      alternates: { canonical: null },
-      robots: { index: false, follow: true },
-    };
+    return buildNotFoundMetadata(
+      'Surah Not Found',
+      'The requested Surah PDF could not be found.'
+    );
   }
 
-  const pageTitle = `Download Surah ${surah.name} (${surah.arabic}) PDF - Chapter ${surah.id}`;
+  const pageTitle = `Surah ${surah.name} (${surah.arabic}) PDF — Ch. ${surah.id}`;
   const fullTitle = `${pageTitle} | Quran Academee`;
   const pageDescription = `Download free simple text PDF for Surah ${surah.name} (${surah.transliteration}), ${surah.type} revelation with ${surah.verses} verses for reading & Hifz.`;
-  const canonicalUrl = `https://www.quranacademee.com/resources/downloads/surah/${getSurahSlug(surah)}`;
+  const canonicalUrl = `${SITE_URL}/resources/downloads/surah/${getSurahSlug(surah)}`;
 
-  return {
+  return buildPageMetadata({
     title: pageTitle,
     description: pageDescription,
+    canonicalUrl,
     keywords: [
       `Surah ${surah.name} PDF`,
       `Surah ${surah.name} download`,
@@ -45,39 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `Quran Surah ${surah.name} text`,
       `${surah.transliteration} pdf`,
       `Surah ${surah.name} Arabic text`,
-      `Quran Academee Surah ${surah.id}`
+      `Quran Academee Surah ${surah.id}`,
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: pageDescription,
-      url: canonicalUrl,
-      type: 'article',
-      siteName: 'Quran Academee',
-      images: [
-        {
-          url: '/images/link.png',
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
-      locale: 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description: pageDescription,
-      images: [
-        {
-          url: '/images/link.png',
-          alt: fullTitle,
-        },
-      ],
-    },
-  };
+    ogTitle: fullTitle,
+    ogType: 'article',
+    imageAlt: fullTitle,
+  });
 }
 
 export default async function SurahDownloadDetailPage({ params }: Props) {
@@ -92,99 +73,65 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
   const prevSurah = SURAHS.find((s) => s.id === (surah.id > 1 ? surah.id - 1 : 114)) || SURAHS[0];
   const nextSurah = SURAHS.find((s) => s.id === (surah.id < 114 ? surah.id + 1 : 1)) || SURAHS[0];
 
+  const canonicalUrl = `${SITE_URL}/resources/downloads/surah/${getSurahSlug(surah)}`;
+
   // Schema.org JSON-LD Structured Data for Search Engines
   const schemaJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DigitalDocument',
-    'name': `Surah ${surah.name} (${surah.arabic}) PDF`,
-    'description': `High-quality simple text PDF document for Surah ${surah.name} (${surah.transliteration}), chapter ${surah.id} of the Holy Quran.`,
-    'url': `https://www.quranacademee.com/resources/downloads/surah/${getSurahSlug(surah)}`,
-    'encodingFormat': 'application/pdf',
-    'inLanguage': 'ar',
-    'publisher': {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      'name': 'Quran Academee',
-      'url': 'https://www.quranacademee.com'
-    }
+    '@id': `${canonicalUrl}#document`,
+    name: `Surah ${surah.name} (${surah.arabic}) PDF`,
+    description: `High-quality simple text PDF document for Surah ${surah.name} (${surah.transliteration}), chapter ${surah.id} of the Holy Quran.`,
+    url: canonicalUrl,
+    encodingFormat: 'application/pdf',
+    inLanguage: 'ar',
+    publisher: {
+      '@id': ORGANIZATION_ID,
+    },
   };
 
-  const breadcrumbSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': 'https://www.quranacademee.com'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': 'Resources',
-        'item': 'https://www.quranacademee.com/resources'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 3,
-        'name': 'Downloads',
-        'item': 'https://www.quranacademee.com/resources/downloads'
-      },
-      {
-        '@type': 'ListItem',
-        'position': 4,
-        'name': `Surah ${surah.name}`,
-        'item': `https://www.quranacademee.com/resources/downloads/surah/${getSurahSlug(surah)}`
-      }
-    ]
-  };
+  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Resources', url: `${SITE_URL}/resources` },
+      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+      { name: `Surah ${surah.name}`, url: canonicalUrl },
+    ],
+    `${canonicalUrl}#breadcrumb`
+  );
 
-  const faqSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': [
+  const faqSchemaJsonLd = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        'name': `How many verses (Ayat) are in Surah ${surah.name}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Surah ${surah.name} contains exactly ${surah.verses} verses (Ayat).`
-        }
+        question: `How many verses (Ayat) are in Surah ${surah.name}?`,
+        answer: `Surah ${surah.name} contains exactly ${surah.verses} verses (Ayat).`,
       },
       {
-        '@type': 'Question',
-        'name': `Was Surah ${surah.name} revealed in Makkah or Madinah?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `Surah ${surah.name} is a ${surah.type} Surah.`
-        }
+        question: `Was Surah ${surah.name} revealed in Makkah or Madinah?`,
+        answer: `Surah ${surah.name} is a ${surah.type} Surah.`,
       },
       {
-        '@type': 'Question',
-        'name': `How can I download the PDF for Surah ${surah.name}?`,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': `You can click the "Download Surah PDF" button on Quran Academee to save the clean black & white simple text PDF for offline reading and printing.`
-        }
-      }
-    ]
-  };
+        question: `How can I download the PDF for Surah ${surah.name}?`,
+        answer: `You can click the "Download Surah PDF" button on Quran Academee to save the clean black & white simple text PDF for offline reading and printing.`,
+      },
+    ],
+    `${canonicalUrl}#faq`
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       {/* Inject JSON-LD for Search Engine Optimization */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchemaJsonLd) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

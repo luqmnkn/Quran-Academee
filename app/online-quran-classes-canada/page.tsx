@@ -14,11 +14,23 @@ import {
   MapPin,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Online Quran Classes in Canada | 1-on-1 Lessons',
-  description:
-    'Certified 1-on-1 online Quran classes in Canada across Toronto, Calgary, Vancouver & Ottawa. Male & female Quran teachers from CA$45/mo. Free trial.',
+const PAGE_URL = `${SITE_URL}/online-quran-classes-canada`;
+const PAGE_DESCRIPTION =
+  'Certified 1-on-1 online Quran classes in Canada (Toronto, Calgary, Vancouver & Ottawa). Male & female Quran teachers from CA$45/mo. Free trial.';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Online Quran Classes Canada (1-on-1)',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes Canada',
     'online quran teacher Canada',
@@ -27,151 +39,73 @@ export const metadata: Metadata = {
     'online quran reading',
     'online Islamic education Canada',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/online-quran-classes-canada',
-  },
-  openGraph: {
-    title: 'Online Quran Classes in Canada | 1-on-1 Lessons | Quran Academee',
-    description:
-      'Certified 1-on-1 online Quran classes in Canada across Toronto, Calgary, Vancouver & Ottawa. Male & female Quran teachers from CA$45/mo. Free trial.',
-    url: 'https://www.quranacademee.com/online-quran-classes-canada',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Online Quran Classes in Canada — Quran Academee',
-      },
-    ],
-    locale: 'en_CA',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Online Quran Classes in Canada | 1-on-1 Lessons | Quran Academee',
-    description:
-      'Certified online Quran classes for Muslim families in Toronto, Calgary, Montreal, Vancouver & across Canada. 1-on-1 lessons from CA$45/month.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Online Quran Classes in Canada — Quran Academee',
-      },
-    ],
-  },
-};
+  ogLocale: 'en_CA',
+  imageAlt: 'Online Quran Classes in Canada — Quran Academee',
+});
 
 export default function OnlineQuranClassesCanadaPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/online-quran-classes-canada#course',
-    url: 'https://www.quranacademee.com/online-quran-classes-canada',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
     name: 'Online Quran Classes Canada',
     description:
       'Live 1-on-1 online Quran classes across Toronto, Mississauga, Calgary, Vancouver, Ottawa, and all Canadian provinces. Certified male and female scholars.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['Canadian Kids', 'Canadian Teens', 'Canadian Adults'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '45.00',
-      priceCurrency: 'CAD',
-      category: 'Canada Online Quran Classes',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/online-quran-classes-canada',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
-      },
-    },
-  };
+    audienceType: ['Canadian Kids', 'Canadian Teens', 'Canadian Adults'],
+    offerPrice: '45.00',
+    offerCurrency: 'CAD',
+    offerCategory: 'Canada Online Quran Classes',
+    areaServedCountry: 'Canada',
+    educationalLevel: 'All Levels',
+    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Are class timings coordinated across Canadian time zones?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We support all Canadian time zones—from Eastern Time (Ontario & Quebec) to Mountain Time (Alberta) and Pacific Time (British Columbia). Pick after-school or weekend slots that fit your family routine.',
-        },
+        question: 'Are class timings coordinated across Canadian time zones?',
+        answer:
+          'Yes! We support all Canadian time zones—from Eastern Time (Ontario & Quebec) to Mountain Time (Alberta) and Pacific Time (British Columbia). Pick after-school or weekend slots that fit your family routine.',
       },
       {
-        '@type': 'Question',
-        name: 'Why do Canadian parents prefer online Quran classes over in-person driving?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Canadian winters make traveling in snow and sub-zero temperatures hazardous and stressful. Online 1-on-1 learning allows your child to learn safely, warmly, and consistently at home without missed sessions.',
-        },
+        question: 'Why do Canadian parents prefer online Quran classes over in-person driving?',
+        answer:
+          'Canadian winters make traveling in snow and sub-zero temperatures hazardous and stressful. Online 1-on-1 learning allows your child to learn safely, warmly, and consistently at home without missed sessions.',
       },
       {
-        '@type': 'Question',
-        name: 'Can we pay in Canadian Dollars (CAD)?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We support Canadian debit and credit cards, and your bank will convert cleanly into CAD with no surprise international fees.',
-        },
+        question: 'Can we pay in Canadian Dollars (CAD)?',
+        answer:
+          'Yes! We support Canadian debit and credit cards, and your bank will convert cleanly into CAD with no surprise international fees.',
       },
       {
-        '@type': 'Question',
-        name: 'Do you offer flexibility during Canadian school winter and March breaks?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. You can easily pause, rearrange, or adjust schedules during March break or winter holidays by notifying your coordinator.',
-        },
+        question: 'Do you offer flexibility during Canadian school winter and March breaks?',
+        answer:
+          'Yes. You can easily pause, rearrange, or adjust schedules during March break or winter holidays by notifying your coordinator.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Canada Classes',
-        item: 'https://www.quranacademee.com/online-quran-classes-canada',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Canada Classes', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

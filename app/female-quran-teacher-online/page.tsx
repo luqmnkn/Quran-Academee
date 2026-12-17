@@ -16,11 +16,23 @@ import {
   Lock,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Female Online Quran Teacher for Sisters & Kids',
-  description:
-    'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.',
+const PAGE_URL = `${SITE_URL}/female-quran-teacher-online`;
+const PAGE_DESCRIPTION =
+  'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Female Online Quran Teacher for Sisters',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'female Quran teacher online',
     'online quran teacher',
@@ -30,151 +42,73 @@ export const metadata: Metadata = {
     'online Islamic education',
     'quran academy',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/female-quran-teacher-online',
-  },
-  openGraph: {
-    title: 'Female Online Quran Teacher for Sisters & Kids | Quran Academee',
-    description:
-      'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.',
-    url: 'https://www.quranacademee.com/female-quran-teacher-online',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Female Online Quran Teacher at Quran Academee',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Female Online Quran Teacher for Sisters & Kids | Quran Academee',
-    description:
-      'Learn Quran with certified female Quran teachers online. Private 1-on-1 classes in Tajweed, Hifz, and Qaida for sisters and young children.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Female Online Quran Teacher at Quran Academee',
-      },
-    ],
-  },
-};
+  imageAlt: 'Female Online Quran Teacher at Quran Academee',
+});
 
 export default function FemaleQuranTeacherPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/female-quran-teacher-online#course',
-    url: 'https://www.quranacademee.com/female-quran-teacher-online',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
     name: 'Female Quran Teacher Online Classes',
     description:
       'Private 1-on-1 online Quran classes led exclusively by certified female scholars, Alimas, and Hafizat. Designed for sisters and young children.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['Sisters', 'Teenage Girls', 'Young Children'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '35.00',
-      priceCurrency: 'USD',
-      category: 'Female Scholar Quran Tuition',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/female-quran-teacher-online',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Female Scholars',
-      },
-    },
-  };
+    audienceType: ['Sisters', 'Teenage Girls', 'Young Children'],
+    offerPrice: '35.00',
+    offerCurrency: 'USD',
+    offerCategory: 'Female Scholar Quran Tuition',
+    offerUrl: `${SITE_URL}/pricing`,
+    instructorName: 'Quran Academee Certified Female Scholars',
+    educationalLevel: 'All Levels',
+    about: ['Online Quran Reading', 'Tajweed Teacher', 'Hifz', 'Online Islamic Education'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Are all classes conducted with complete privacy and comfort for sisters?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, 100%. All classes are strictly 1-on-1 with a verified female scholar. Sisters can keep their video cameras off or on based on personal preference without any pressure.',
-        },
+        question: 'Are all classes conducted with complete privacy and comfort for sisters?',
+        answer:
+          'Yes, 100%. All classes are strictly 1-on-1 with a verified female scholar. Sisters can keep their video cameras off or on based on personal preference without any pressure.',
       },
       {
-        '@type': 'Question',
-        name: 'What qualifications do your female Quran teachers possess?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our female faculty members hold official Shahadat-ul-Alamiya degrees, Hifz certificates, and certified Tajweed qualifications. They are fluent in English and trained in compassionate pedagogy.',
-        },
+        question: 'What qualifications do your female Quran teachers possess?',
+        answer:
+          'Our female faculty members hold official Shahadat-ul-Alamiya degrees, Hifz certificates, and certified Tajweed qualifications. They are fluent in English and trained in compassionate pedagogy.',
       },
       {
-        '@type': 'Question',
-        name: 'Can female teachers instruct young boys as well?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Our female teachers frequently teach young boys up to 10-12 years old, as their gentle, nurturing approach is particularly effective during early Madani Qaida and reading stages.',
-        },
+        question: 'Can female teachers instruct young boys as well?',
+        answer:
+          'Yes. Our female teachers frequently teach young boys up to 10-12 years old, as their gentle, nurturing approach is particularly effective during early Madani Qaida and reading stages.',
       },
       {
-        '@type': 'Question',
-        name: 'Can I communicate directly with the teacher regarding progress?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Mothers and adult sisters have direct communication channels with their female scholars via WhatsApp and receive formal monthly evaluation summaries.',
-        },
+        question: 'Can I communicate directly with the teacher regarding progress?',
+        answer:
+          'Yes. Mothers and adult sisters have direct communication channels with their female scholars via WhatsApp and receive formal monthly evaluation summaries.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Female Quran Teachers',
-        item: 'https://www.quranacademee.com/female-quran-teacher-online',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Female Quran Teachers', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

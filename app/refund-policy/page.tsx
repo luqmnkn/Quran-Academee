@@ -1,83 +1,48 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  ORGANIZATION_ID,
+  SITE_NAME,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/refund-policy`;
+const PAGE_DESCRIPTION =
+  'Read the Quran Academee Refund Policy. Understand our fair refund, trial, and cancellation process for online Quran classes and monthly plans.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Refund Policy',
-  description:
-    'Read the Quran Academee Refund Policy. Understand our fair refund, trial, and cancellation process for online Quran classes and monthly plans.',
-  alternates: {
-    canonical: 'https://www.quranacademee.com/refund-policy',
-  },
-  openGraph: {
-    title: 'Refund Policy | Quran Academee',
-    description:
-      'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
-    url: 'https://www.quranacademee.com/refund-policy',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee Refund Policy',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Refund Policy | Quran Academee',
-    description:
-      'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee Refund Policy',
-      },
-    ],
-  },
-};
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
+  imageAlt: 'Quran Academee Refund Policy',
+});
 
 const LAST_UPDATED = 'October 2024';
 const CONTACT_EMAIL = 'contact@quranacademee.com';
-const SITE_NAME = 'Quran Academee';
 
 const refundSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebPage',
-      '@id': 'https://www.quranacademee.com/refund-policy#webpage',
-      url: 'https://www.quranacademee.com/refund-policy',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
       name: 'Refund Policy - Quran Academee',
-      description:
-        'Understand the Quran Academee fair refund and cancellation process for online Quran classes.',
+      description: PAGE_DESCRIPTION,
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
-        '@type': 'EducationalOrganization',
-        name: 'Quran Academee',
-        url: 'https://www.quranacademee.com',
+        '@id': ORGANIZATION_ID,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://www.quranacademee.com/refund-policy#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.quranacademee.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Refund Policy',
-          item: 'https://www.quranacademee.com/refund-policy',
-        },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: SITE_URL },
+        { name: 'Refund Policy', url: PAGE_URL },
       ],
-    },
+      `${PAGE_URL}#breadcrumb`
+    ),
   ],
 };
 
@@ -86,7 +51,7 @@ export default function RefundPolicyPage() {
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-white text-slate-800">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(refundSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(refundSchema) }}
       />
       {/* Hero Banner */}
       <div className="bg-[#0B3951] text-white py-16 px-4 text-center">

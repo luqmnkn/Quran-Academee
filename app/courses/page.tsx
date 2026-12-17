@@ -1,7 +1,13 @@
 import React from 'react';
-import Link from 'next/link';
 import { Award, Users, Clock, ShieldCheck } from 'lucide-react';
 import { getAllCourses } from '@/lib/coursesData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  serializeJsonLd,
+} from '@/lib/seo';
 import ThreeEasySteps from '@/components/ThreeEasySteps';
 import CoursesCarousel from '@/components/CoursesCarousel';
 import CourseCtaCard from '@/components/CourseCtaCard';
@@ -13,37 +19,32 @@ export default function CoursesPage() {
   const courseHubSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Quran Academee Online Quran Courses & Programs',
+    '@id': `${SITE_URL}/courses#course-list`,
+    name: 'Quran Academee Online Quran & Islamic Education Courses',
     description:
-      'Comprehensive catalog of live 1-on-1 online Quran, Tajweed, Hifz, Islamic Studies, and Arabic courses for kids and adults worldwide.',
+      'Comprehensive catalog of live 1-on-1 online Islamic education, online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for teens, kids, and adults.',
     numberOfItems: courses.length,
     itemListElement: courses.map((course, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: course.title,
-      url: `https://www.quranacademee.com/courses/${course.slug}`,
-      description: course.answerFirstSummary,
+      item: {
+        '@type': 'Course',
+        '@id': `${SITE_URL}/courses/${course.slug}#course`,
+        name: course.title,
+        url: `${SITE_URL}/courses/${course.slug}`,
+        description: course.answerFirstSummary,
+        provider: { '@id': ORGANIZATION_ID },
+      },
     })),
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Courses',
-        item: 'https://www.quranacademee.com/courses',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Courses', url: `${SITE_URL}/courses` },
     ],
-  };
+    `${SITE_URL}/courses#breadcrumb`
+  );
 
   const hubFaqs = [
     {
@@ -73,33 +74,22 @@ export default function CoursesPage() {
     },
   ];
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: hubFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
+  const faqSchema = buildFaqSchema(hubFaqs, `${SITE_URL}/courses#faq`);
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org ItemList, Breadcrumbs & FAQs */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseHubSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseHubSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
 
       {/* Background Glow Accents */}

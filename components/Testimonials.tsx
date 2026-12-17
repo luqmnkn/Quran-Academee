@@ -27,6 +27,7 @@ function VideoCardItem({
       {/* Background HTML5 Video Preview */}
       <video
         src={video.videoUrl}
+        aria-label={`${video.studentName} — ${video.courseName} recitation preview`}
         playsInline
         muted
         loop

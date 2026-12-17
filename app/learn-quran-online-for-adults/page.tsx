@@ -15,11 +15,23 @@ import {
   Lock,
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
+import {
+  SITE_URL,
+  buildAudienceCourseSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Learn Quran Online for Adults | 1-on-1 Classes',
-  description:
-    'Private, judgment-free online Quran classes for adults. Learn online Quran reading, Tajweed & Quranic Arabic 1-on-1 with certified teachers 24/7.',
+const PAGE_URL = `${SITE_URL}/learn-quran-online-for-adults`;
+const PAGE_DESCRIPTION =
+  'Private 1-on-1 online Quran classes for adults. Master online Quran reading, Tajweed & Arabic with a certified Quran teacher 24/7. Free trial!';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Learn Quran Online for Adults (1-on-1)',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'learn Quran online for adults',
     'online quran reading',
@@ -29,151 +41,72 @@ export const metadata: Metadata = {
     'online Islamic education',
     'quran academy',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/learn-quran-online-for-adults',
-  },
-  openGraph: {
-    title: 'Learn Quran Online for Adults | 1-on-1 Classes | Quran Academee',
-    description:
-      'Private, judgment-free online Quran classes for adults. Learn online Quran reading, Tajweed & Quranic Arabic 1-on-1 with certified teachers 24/7.',
-    url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Learn Quran Online for Adults at Quran Academee',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Learn Quran Online for Adults | 1-on-1 Classes | Quran Academee',
-    description:
-      'Personalized 1-on-1 online Quran classes for busy adults. Flexible 24/7 scheduling, certified male & female teachers, and private learning.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Learn Quran Online for Adults at Quran Academee',
-      },
-    ],
-  },
-};
+  imageAlt: 'Learn Quran Online for Adults at Quran Academee',
+});
 
 export default function LearnQuranForAdultsPage() {
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': 'https://www.quranacademee.com/learn-quran-online-for-adults#course',
-    url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
+  const courseSchema = buildAudienceCourseSchema({
+    url: PAGE_URL,
     name: 'Learn Quran Online for Adults',
     description:
       'Private, judgment-free 1-on-1 online Quran classes tailored for adult beginners, professionals, and reverts. Master Tajweed, online Quran reading fluency, and Quranic Arabic.',
-    inLanguage: ['en', 'ar'],
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: ['Adults', 'Beginners', 'Reverts'],
-    },
-    provider: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '35.00',
-      priceCurrency: 'USD',
-      category: 'Adult Online Quran Tuition',
-      availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/learn-quran-online-for-adults',
-    },
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
-      },
-    },
-  };
+    audienceType: ['Adults', 'Beginners', 'Reverts'],
+    offerPrice: '35.00',
+    offerCurrency: 'USD',
+    offerCategory: 'Adult Online Quran Tuition',
+    offerUrl: `${SITE_URL}/pricing`,
+    educationalLevel: 'Beginner to Advanced',
+    about: ['Online Quran Reading', 'Tajweed', 'Quranic Arabic', 'Online Islamic Education'],
+  });
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Is it too late for an adult to learn Quran from the beginning?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'It is never too late! Many of our most successful adult students started from zero Arabic knowledge in their 30s, 50s, or 60s. The Prophet ﷺ praised those who struggle to recite, noting they receive double the reward.',
-        },
+        question: 'Is it too late for an adult to learn Quran from the beginning?',
+        answer:
+          'It is never too late! Many of our most successful adult students started from zero Arabic knowledge in their 30s, 50s, or 60s. The Prophet ﷺ praised those who struggle to recite, noting they receive double the reward.',
       },
       {
-        '@type': 'Question',
-        name: 'Are classes completely private and judgment-free?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Every session is 100% private 1-on-1 with your dedicated scholar. There are no other students watching, ensuring complete comfort, confidentiality, and peace of mind.',
-        },
+        question: 'Are classes completely private and judgment-free?',
+        answer:
+          'Yes. Every session is 100% private 1-on-1 with your dedicated scholar. There are no other students watching, ensuring complete comfort, confidentiality, and peace of mind.',
       },
       {
-        '@type': 'Question',
-        name: 'How do I balance lessons with a demanding full-time job or shift work?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our global faculty operates 24 hours a day, 7 days a week. You can book classes early morning before work, late evening after family dinner, or on weekends, with easy rescheduling.',
-        },
+        question: 'How do I balance lessons with a demanding full-time job or shift work?',
+        answer:
+          'Our global faculty operates 24 hours a day, 7 days a week. You can book classes early morning before work, late evening after family dinner, or on weekends, with easy rescheduling.',
       },
       {
-        '@type': 'Question',
-        name: 'Can adult sisters learn with female Quran scholars?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! We have an extensive roster of certified female scholars and Alimas, providing complete privacy and comfort for sisters.',
-        },
+        question: 'Can adult sisters learn with female Quran scholars?',
+        answer:
+          'Yes! We have an extensive roster of certified female scholars and Alimas, providing complete privacy and comfort for sisters.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Classes for Adults',
-        item: 'https://www.quranacademee.com/learn-quran-online-for-adults',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Classes for Adults', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

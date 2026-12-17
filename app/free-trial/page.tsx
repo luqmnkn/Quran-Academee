@@ -1,11 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import InquiryForm from '@/components/InquiryForm';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+const PAGE_URL = `${SITE_URL}/free-trial`;
+const PAGE_DESCRIPTION =
+  'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.';
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Book 3-Day Free Trial Online Quran Class',
-  description:
-    'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.',
+  description: PAGE_DESCRIPTION,
+  canonicalUrl: PAGE_URL,
   keywords: [
     'free trial online Quran class',
     'online quran teacher',
@@ -13,137 +25,81 @@ export const metadata: Metadata = {
     'quran academy',
     'online Islamic education',
   ],
-  alternates: {
-    canonical: 'https://www.quranacademee.com/free-trial',
-  },
-  openGraph: {
-    title: 'Book 3-Day Free Trial Online Quran Class | Quran Academee',
-    description:
-      'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.',
-    url: 'https://www.quranacademee.com/free-trial',
-    siteName: 'Quran Academee',
-    images: [
-      {
-        url: '/images/link.png',
-        width: 1200,
-        height: 630,
-        alt: 'Quran Academee 3-Day Free Trial',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Book 3-Day Free Trial Online Quran Class | Quran Academee',
-    description:
-      'Experience 1-on-1 live Quran classes free with certified scholars. No credit card required, flexible scheduling for kids and adults worldwide.',
-    images: [
-      {
-        url: '/images/link.png',
-        alt: 'Quran Academee 3-Day Free Trial',
-      },
-    ],
-  },
-};
+  imageAlt: 'Quran Academee 3-Day Free Trial',
+});
 
 export default function FreeTrialPage() {
   const trialSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    '@id': 'https://www.quranacademee.com/free-trial#webpage',
-    url: 'https://www.quranacademee.com/free-trial',
+    '@id': `${PAGE_URL}#webpage`,
+    url: PAGE_URL,
     name: 'Book a 3-Day Free Online Quran Trial Class',
     description:
       'Register for 3 complimentary 1-on-1 online Quran classes with certified male or female tutors. No credit card required.',
     publisher: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
+      '@id': ORGANIZATION_ID,
     },
-    offers: {
+    mainEntity: {
       '@type': 'Offer',
+      name: '3-Day Free Trial Online Quran Class',
       price: '0.00',
       priceCurrency: 'USD',
+      category: 'Free',
       description: '3-Day Free Trial Class with certified 1-on-1 scholar',
       availability: 'https://schema.org/InStock',
-      url: 'https://www.quranacademee.com/free-trial',
+      url: PAGE_URL,
     },
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
+  const faqSchema = buildFaqSchema(
+    [
       {
-        '@type': 'Question',
-        name: 'Is the 3-day trial genuinely 100% free?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! There are zero hidden fees, and no credit card or payment information is required to start. You receive 3 full 1-on-1 classes completely free.',
-        },
+        question: 'Is the 3-day trial genuinely 100% free?',
+        answer:
+          'Yes! There are zero hidden fees, and no credit card or payment information is required to start. You receive 3 full 1-on-1 classes completely free.',
       },
       {
-        '@type': 'Question',
-        name: 'Can I request a female teacher for my daughter or myself?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, absolutely. We have dedicated certified female scholars available for sisters and young children.',
-        },
+        question: 'Can I request a female teacher for my daughter or myself?',
+        answer:
+          'Yes, absolutely. We have dedicated certified female scholars available for sisters and young children.',
       },
       {
-        '@type': 'Question',
-        name: 'What software or device do I need?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'You only need a laptop, tablet, or smartphone with an internet connection. Classes take place via Zoom or Google Meet with interactive screen-sharing.',
-        },
+        question: 'What software or device do I need?',
+        answer:
+          'You only need a laptop, tablet, or smartphone with an internet connection. Classes take place via Zoom or Google Meet with interactive screen-sharing.',
       },
       {
-        '@type': 'Question',
-        name: 'What happens after the 3 trial classes?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'If you love the teacher and experience, you can choose a monthly plan starting at $35/month. If not, there is never any obligation to continue.',
-        },
+        question: 'What happens after the 3 trial classes?',
+        answer:
+          'If you love the teacher and experience, you can choose a monthly plan starting at $35/month. If not, there is never any obligation to continue.',
       },
     ],
-  };
+    `${PAGE_URL}#faq`
+  );
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Free Trial',
-        item: 'https://www.quranacademee.com/free-trial',
-      },
+  const breadcrumbSchema = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Free Trial', url: PAGE_URL },
     ],
-  };
+    `${PAGE_URL}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(trialSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(trialSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       {/* Background Glow Accents */}

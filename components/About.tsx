@@ -88,7 +88,7 @@ export default function About({ onOpenTrialModal }: AboutProps) {
             <div className="w-full h-full flex flex-col items-center justify-center">
               <Image
                 src="/images/footerLogo.png"
-                alt="Student learning session with certified female tutor represented by Quran Academee classes"
+                alt="Quran Academee — Online Islamic Education and Quran Academy Emblem"
                 width={500}
                 height={400}
                 priority

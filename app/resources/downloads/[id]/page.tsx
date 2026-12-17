@@ -5,6 +5,15 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Download, ArrowLeft, FileText, CheckCircle2, BookOpen, ShieldCheck } from 'lucide-react';
 import { DOWNLOADABLE_RESOURCES } from '@/lib/quranData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildNotFoundMetadata,
+  buildPageMetadata,
+  serializeJsonLd,
+  truncateSnippet,
+} from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
 
 interface Props {
@@ -22,22 +31,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resource = DOWNLOADABLE_RESOURCES.find((r) => r.id === id);
 
   if (!resource) {
-    return {
-      title: 'Resource Not Found',
-      description: 'The requested educational resource could not be found.',
-      alternates: { canonical: null },
-      robots: { index: false, follow: true },
-    };
+    return buildNotFoundMetadata(
+      'Resource Not Found',
+      'The requested educational resource could not be found.'
+    );
   }
 
-  const pageTitle = `${resource.title} (${resource.category}) Free PDF`;
+  const pageTitle = `${resource.title} Free PDF`;
   const fullTitle = `${pageTitle} | Quran Academee`;
-  const pageDescription = `${resource.description} Free ${resource.format} download (${resource.fileSize}, ${resource.pages} pages).`;
-  const canonicalUrl = `https://www.quranacademee.com/resources/downloads/${resource.id}`;
+  const pageDescription = truncateSnippet(
+    `${resource.description} Free ${resource.format} (${resource.fileSize}, ${resource.pages} pages).`,
+    150
+  );
+  const canonicalUrl = `${SITE_URL}/resources/downloads/${resource.id}`;
 
-  return {
+  return buildPageMetadata({
     title: pageTitle,
     description: pageDescription,
+    canonicalUrl,
     keywords: [
       resource.title,
       resource.category,
@@ -45,37 +56,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'basics of islam',
       'online Islamic education',
     ],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title: fullTitle,
-      description: pageDescription,
-      url: canonicalUrl,
-      type: 'article',
-      siteName: 'Quran Academee',
-      images: [
-        {
-          url: resource.thumbnail,
-          width: 600,
-          height: 800,
-          alt: resource.title,
-        },
-      ],
-      locale: 'en_US',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: fullTitle,
-      description: pageDescription,
-      images: [
-        {
-          url: resource.thumbnail,
-          alt: resource.title,
-        },
-      ],
-    },
-  };
+    ogTitle: fullTitle,
+    ogType: 'article',
+    imageUrl: resource.thumbnail,
+    imageWidth: 2752,
+    imageHeight: 1536,
+    imageAlt: resource.title,
+  });
 }
 
 export default async function BookletDetailPage({ params }: Props) {
@@ -86,64 +73,46 @@ export default async function BookletDetailPage({ params }: Props) {
     notFound();
   }
 
+  const canonicalUrl = `${SITE_URL}/resources/downloads/${resource.id}`;
+  const encodingFormat = resource.downloadPath.toLowerCase().endsWith('.pdf')
+    ? 'application/pdf'
+    : 'image/jpeg';
+
   const schemaJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'DigitalDocument',
+    '@id': `${canonicalUrl}#document`,
     name: resource.title,
     description: resource.description,
-    url: `https://www.quranacademee.com/resources/downloads/${resource.id}`,
-    image: `https://www.quranacademee.com${resource.thumbnail}`,
-    encodingFormat: 'application/pdf',
+    url: canonicalUrl,
+    image: `${SITE_URL}${resource.thumbnail}`,
+    encodingFormat,
     numberOfPages: resource.pages,
     inLanguage: ['en', 'ar'],
     publisher: {
-      '@id': 'https://www.quranacademee.com/#organization',
-      '@type': 'EducationalOrganization',
-      name: 'Quran Academee',
-      url: 'https://www.quranacademee.com',
+      '@id': ORGANIZATION_ID,
     },
   };
 
-  const breadcrumbSchemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.quranacademee.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Resources',
-        item: 'https://www.quranacademee.com/resources',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: 'Downloads',
-        item: 'https://www.quranacademee.com/resources/downloads',
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: resource.title,
-        item: `https://www.quranacademee.com/resources/downloads/${resource.id}`,
-      },
+  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
+    [
+      { name: 'Home', url: SITE_URL },
+      { name: 'Resources', url: `${SITE_URL}/resources` },
+      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+      { name: resource.title, url: canonicalUrl },
     ],
-  };
+    `${canonicalUrl}#breadcrumb`
+  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

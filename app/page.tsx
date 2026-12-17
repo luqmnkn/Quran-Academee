@@ -1,73 +1,80 @@
-'use client';
+import React from 'react';
+import type { Metadata } from 'next';
+import HomeClient from '@/components/HomeClient';
+import { COURSES_DATA } from '@/lib/coursesData';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  TARGET_KEYWORDS,
+  WEBSITE_ID,
+  buildPageMetadata,
+  serializeJsonLd,
+} from '@/lib/seo';
 
-import React, { useState } from 'react';
-import Hero from '../components/Hero';
-import Services from '../components/Services';
-import About from '../components/About';
-import WhyChooseUs from '../components/WhyChooseUs';
-import TrustCredibility from '../components/TrustCredibility';
-import Testimonials from '../components/Testimonials';
-import InquiryForm from '../components/InquiryForm';
-import FAQSection from '../components/FAQSection';
+export const metadata: Metadata = buildPageMetadata({
+  title: {
+    absolute: 'Online Quran Classes & Islamic Education | Quran Academee',
+  },
+  description:
+    'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. Book a 3-day free trial.',
+  canonicalUrl: SITE_URL,
+  keywords: [
+    ...TARGET_KEYWORDS,
+    'online Quran classes',
+    'Quran Academee',
+    'learn Quran online',
+    'female Quran teacher',
+    'online Hifz program',
+  ],
+  ogTitle: 'Online Quran Classes & Islamic Education | Quran Academee',
+  imageAlt: 'Quran Academee — Online Quran Academy & Islamic Education',
+});
+
+const homePageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: SITE_URL,
+      name: 'Online Quran Classes & Islamic Education | Quran Academee',
+      description:
+        'International online Quran academy offering live 1-on-1 online Islamic education, online Quran reading, certified Quran and Tajweed teachers, basics of Islam, and Islamic courses for teens, kids, and adults.',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#featured-courses`,
+      name: 'Quran Academee Online Quran & Islamic Education Courses',
+      numberOfItems: COURSES_DATA.length,
+      itemListElement: COURSES_DATA.map((course, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Course',
+          '@id': `${SITE_URL}/courses/${course.slug}#course`,
+          name: course.title,
+          description: course.answerFirstSummary,
+          url: `${SITE_URL}/courses/${course.slug}`,
+          provider: { '@id': ORGANIZATION_ID },
+        },
+      })),
+    },
+  ],
+};
 
 export default function HomePage() {
-  const [selectedCourseSelection, setSelectedCourseSelection] = useState('');
-
-  // Handle Course Selection by opening the Free Trial Modal
-  const handleOpenTrialModal = (planOrCourseName?: string) => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      params.set('trial', 'true');
-      if (planOrCourseName) {
-        params.set('plan', planOrCourseName);
-      } else {
-        params.delete('plan');
-      }
-      const newUrl = `${window.location.pathname}?${params.toString()}`;
-      window.history.replaceState(null, '', newUrl);
-      window.dispatchEvent(new Event('open-trial-modal'));
-    }
-  };
-
-  const handleCourseSelection = (courseName: string) => {
-    handleOpenTrialModal(courseName);
-  };
-
-  const handleLeadSubmitInHero = (data: any) => {
-    console.log('Lead sync from hero:', data);
-  };
-
   return (
     <>
-      <Hero
-        onOpenTrialModal={() => handleOpenTrialModal()}
-        onSubmitInquiry={handleLeadSubmitInHero}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(homePageSchema),
+        }}
       />
-
-      <Services
-        onSelectCourse={handleCourseSelection}
-        onOpenTrialModal={() => handleOpenTrialModal()}
-      />
-
-      <About onOpenTrialModal={() => handleOpenTrialModal()} />
-
-      <WhyChooseUs />
-
-      <TrustCredibility />
-
-      <Testimonials />
-
-      <InquiryForm
-        sectionId="booktrialclass"
-        prefilledCourse={
-          selectedCourseSelection && selectedCourseSelection.toLowerCase().includes('plan')
-            ? ''
-            : selectedCourseSelection
-        }
-        onClearPrefill={() => setSelectedCourseSelection('')}
-      />
-
-      <FAQSection />
+      <HomeClient />
     </>
   );
 }
