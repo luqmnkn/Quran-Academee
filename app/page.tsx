@@ -2,11 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
 import { COURSES_DATA } from '@/lib/coursesData';
+import { FAQS } from '@/data';
 import {
+  DEFAULT_OG_IMAGE_PATH,
   ORGANIZATION_ID,
   SITE_URL,
   TARGET_KEYWORDS,
   WEBSITE_ID,
+  buildFaqSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -42,6 +45,11 @@ const homePageSchema = {
         'International online Quran academy offering live 1-on-1 online Islamic education, online Quran reading, certified Quran and Tajweed teachers, basics of Islam, and Islamic courses for teens, kids, and adults.',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': ORGANIZATION_ID },
+      mainEntity: { '@id': `${SITE_URL}/#featured-courses` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
+      },
       inLanguage: 'en-US',
     },
     {
@@ -62,6 +70,7 @@ const homePageSchema = {
         },
       })),
     },
+    buildFaqSchema(FAQS, `${SITE_URL}/#faq`, false),
   ],
 };
 

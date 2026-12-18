@@ -140,7 +140,7 @@ export default async function BookletDetailPage({ params }: Props) {
                 width={280}
                 height={340}
                 className="object-contain max-h-full rounded-none shadow"
-                priority
+                preload
               />
               {resource.badge && (
                 <span className="absolute top-4 right-4 px-3.5 py-1 bg-[#1081b7] text-white text-xs font-bold rounded-none shadow-md">

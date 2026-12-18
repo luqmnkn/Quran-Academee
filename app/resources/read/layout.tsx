@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -26,6 +27,8 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: 'Read Holy Quran Online — Quran Academee',
 });
 
+const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+
 const readPageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -33,13 +36,15 @@ const readPageSchema = {
       '@type': 'WebPage',
       '@id': `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: 'Read Holy Quran Online (114 Surahs & 30 Juz)',
+      name: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
       description:
         'Interactive digital Quran reader featuring complete Arabic script, English translations, and verse-by-verse audio recitations.',
       inLanguage: ['ar', 'en'],
+      isPartOf: { '@id': WEBSITE_ID },
       publisher: {
         '@id': ORGANIZATION_ID,
       },
+      breadcrumb: { '@id': breadcrumbId },
     },
     buildBreadcrumbSchema(
       [
@@ -47,7 +52,8 @@ const readPageSchema = {
         { name: 'Resources', url: `${SITE_URL}/resources` },
         { name: 'Read Quran Online', url: PAGE_URL },
       ],
-      `${PAGE_URL}#breadcrumb`
+      breadcrumbId,
+      false
     ),
   ],
 };

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -18,13 +19,19 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalUrl: PAGE_URL,
   keywords: [
     'online Quran classes pricing',
-    'online quran teacher fee',
-    'quran academy tuition',
-    'tajweed classes pricing',
-    'online Islamic education pricing',
+    'online quran teacher',
+    'quran teacher',
+    'tajweed teacher',
+    'online quran reading',
+    'quran academy',
+    'online Islamic education',
+    'basics of islam',
+    'islamic courses for teens',
   ],
   imageAlt: 'Quran Academee Pricing Plans',
 });
+
+const breadcrumbId = `${PAGE_URL}#breadcrumb`;
 
 const pricingPageSchema = {
   '@context': 'https://schema.org',
@@ -33,12 +40,15 @@ const pricingPageSchema = {
       '@type': 'WebPage',
       '@id': `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: 'Online Quran Classes Pricing Plans from $35/month',
+      name: 'Online Quran Classes Pricing Plans from $35/month | Quran Academee',
       description:
         'Explore flexible, affordable online Quran class pricing plans starting from $35/month for Tajweed, Hifz, and Recitation with certified teachers.',
+      inLanguage: 'en-US',
+      isPartOf: { '@id': WEBSITE_ID },
       publisher: {
         '@id': ORGANIZATION_ID,
       },
+      breadcrumb: { '@id': breadcrumbId },
       mainEntity: {
         '@type': 'OfferCatalog',
         name: 'Online Quran Class Tuition Plans',
@@ -81,7 +91,8 @@ const pricingPageSchema = {
         { name: 'Home', url: SITE_URL },
         { name: 'Pricing', url: PAGE_URL },
       ],
-      `${PAGE_URL}#breadcrumb`
+      breadcrumbId,
+      false
     ),
   ],
 };

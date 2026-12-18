@@ -67,8 +67,9 @@ export default function DuaDetailClient({ currentDua, allDuas }: DuaDetailClient
           src={currentDua.imagePath}
           alt={`${currentDua.title} — ${currentDua.category} printable Islamic supplication card`}
           fill
+          sizes="(max-width: 896px) 100vw, 832px"
           className="object-contain p-3"
-          priority
+          preload
         />
       </div>
 

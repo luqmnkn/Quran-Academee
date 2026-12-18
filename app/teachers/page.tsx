@@ -16,6 +16,7 @@ import { TEACHERS } from '@/lib/teachersData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -36,55 +37,72 @@ export const metadata: Metadata = buildPageMetadata({
     'female Quran teacher',
     'certified Quran scholars',
     'quran academy',
+    'online Islamic education',
   ],
   imageAlt: 'Quran Academee Certified Quran & Tajweed Teachers',
 });
 
 export default function TeachersPage() {
-  const teacherSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    '@id': `${PAGE_URL}#faculty`,
-    name: 'Quran Academee Certified Faculty',
-    description: 'Verified online Quran scholars, Huffaz, and Tajweed educators.',
-    numberOfItems: TEACHERS.length,
-    itemListElement: TEACHERS.map((teacher, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Person',
-        '@id': `${PAGE_URL}#${teacher.id}`,
-        name: teacher.name,
-        jobTitle: teacher.title,
-        description: teacher.bio,
-        image: `${SITE_URL}${encodeURI(teacher.image)}`,
-        knowsLanguage: teacher.languages,
-        knowsAbout: teacher.specialties,
-        worksFor: {
-          '@id': ORGANIZATION_ID,
-        },
-      },
-    })),
-  };
+  const facultyId = `${PAGE_URL}#faculty`;
+  const breadcrumbId = `${PAGE_URL}#breadcrumb`;
 
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Teachers', url: PAGE_URL },
+  const teachersPageGraphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: 'Certified Online Quran & Tajweed Teachers | Quran Academee',
+        description: PAGE_DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORGANIZATION_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': facultyId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': facultyId,
+        name: 'Quran Academee Certified Faculty',
+        description: 'Verified online Quran scholars, Huffaz, and Tajweed educators.',
+        numberOfItems: TEACHERS.length,
+        itemListElement: TEACHERS.map((teacher, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Person',
+            '@id': `${PAGE_URL}#${teacher.id}`,
+            name: teacher.name,
+            jobTitle: teacher.title,
+            description: teacher.bio,
+            image: `${SITE_URL}${encodeURI(teacher.image)}`,
+            knowsLanguage: teacher.languages,
+            knowsAbout: teacher.specialties,
+            worksFor: {
+              '@id': ORGANIZATION_ID,
+            },
+          },
+        })),
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Teachers', url: PAGE_URL },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(teacherSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(teachersPageGraphSchema) }}
       />
 
       {/* Background Glow Accents */}

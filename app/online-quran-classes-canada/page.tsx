@@ -16,9 +16,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -44,22 +42,25 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function OnlineQuranClassesCanadaPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Online Quran Classes Canada',
-    description:
-      'Live 1-on-1 online Quran classes across Toronto, Mississauga, Calgary, Vancouver, Ottawa, and all Canadian provinces. Certified male and female scholars.',
-    audienceType: ['Canadian Kids', 'Canadian Teens', 'Canadian Adults'],
-    offerPrice: '45.00',
-    offerCurrency: 'CAD',
-    offerCategory: 'Canada Online Quran Classes',
-    areaServedCountry: 'Canada',
-    educationalLevel: 'All Levels',
-    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Online Quran Classes Canada (1-on-1) | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'Canada Classes',
+    inLanguage: 'en-CA',
+    course: {
+      name: 'Online Quran Classes Canada',
+      description:
+        'Live 1-on-1 online Quran classes across Toronto, Mississauga, Calgary, Vancouver, Ottawa, and all Canadian provinces. Certified male and female scholars.',
+      audienceType: ['Canadian Kids', 'Canadian Teens', 'Canadian Adults'],
+      offerPrice: '45.00',
+      offerCurrency: 'CAD',
+      offerCategory: 'Canada Online Quran Classes',
+      areaServedCountry: 'Canada',
+      educationalLevel: 'All Levels',
+      about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Are class timings coordinated across Canadian time zones?',
         answer:
@@ -81,31 +82,14 @@ export default function OnlineQuranClassesCanadaPage() {
           'Yes. You can easily pause, rearrange, or adjust schedules during March break or winter holidays by notifying your coordinator.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Canada Classes', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

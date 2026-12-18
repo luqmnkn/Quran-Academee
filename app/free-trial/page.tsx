@@ -4,6 +4,7 @@ import InquiryForm from '@/components/InquiryForm';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildPageMetadata,
@@ -20,7 +21,9 @@ export const metadata: Metadata = buildPageMetadata({
   canonicalUrl: PAGE_URL,
   keywords: [
     'free trial online Quran class',
+    'online quran reading',
     'online quran teacher',
+    'quran teacher',
     'tajweed teacher',
     'quran academy',
     'online Islamic education',
@@ -29,77 +32,77 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FreeTrialPage() {
-  const trialSchema = {
+  const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const trialPageGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${PAGE_URL}#webpage`,
-    url: PAGE_URL,
-    name: 'Book a 3-Day Free Online Quran Trial Class',
-    description:
-      'Register for 3 complimentary 1-on-1 online Quran classes with certified male or female tutors. No credit card required.',
-    publisher: {
-      '@id': ORGANIZATION_ID,
-    },
-    mainEntity: {
-      '@type': 'Offer',
-      name: '3-Day Free Trial Online Quran Class',
-      price: '0.00',
-      priceCurrency: 'USD',
-      category: 'Free',
-      description: '3-Day Free Trial Class with certified 1-on-1 scholar',
-      availability: 'https://schema.org/InStock',
-      url: PAGE_URL,
-    },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: 'Book a 3-Day Free Online Quran Trial Class | Quran Academee',
+        description:
+          'Register for 3 complimentary 1-on-1 online Quran classes with certified male or female tutors. No credit card required.',
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+        breadcrumb: { '@id': breadcrumbId },
+        mainEntity: {
+          '@type': 'Offer',
+          name: '3-Day Free Trial Online Quran Class',
+          price: '0.00',
+          priceCurrency: 'USD',
+          category: 'Free',
+          description: '3-Day Free Trial Class with certified 1-on-1 scholar',
+          availability: 'https://schema.org/InStock',
+          url: PAGE_URL,
+        },
+      },
+      buildFaqSchema(
+        [
+          {
+            question: 'Is the 3-day trial genuinely 100% free?',
+            answer:
+              'Yes! There are zero hidden fees, and no credit card or payment information is required to start. You receive 3 full 1-on-1 classes completely free.',
+          },
+          {
+            question: 'Can I request a female teacher for my daughter or myself?',
+            answer:
+              'Yes, absolutely. We have dedicated certified female scholars available for sisters and young children.',
+          },
+          {
+            question: 'What software or device do I need?',
+            answer:
+              'You only need a laptop, tablet, or smartphone with an internet connection. Classes take place via Zoom or Google Meet with interactive screen-sharing.',
+          },
+          {
+            question: 'What happens after the 3 trial classes?',
+            answer:
+              'If you love the teacher and experience, you can choose a monthly plan starting at $35/month. If not, there is never any obligation to continue.',
+          },
+        ],
+        `${PAGE_URL}#faq`,
+        false
+      ),
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Free Trial', url: PAGE_URL },
+        ],
+        breadcrumbId,
+        false
+      ),
+    ],
   };
-
-  const faqSchema = buildFaqSchema(
-    [
-      {
-        question: 'Is the 3-day trial genuinely 100% free?',
-        answer:
-          'Yes! There are zero hidden fees, and no credit card or payment information is required to start. You receive 3 full 1-on-1 classes completely free.',
-      },
-      {
-        question: 'Can I request a female teacher for my daughter or myself?',
-        answer:
-          'Yes, absolutely. We have dedicated certified female scholars available for sisters and young children.',
-      },
-      {
-        question: 'What software or device do I need?',
-        answer:
-          'You only need a laptop, tablet, or smartphone with an internet connection. Classes take place via Zoom or Google Meet with interactive screen-sharing.',
-      },
-      {
-        question: 'What happens after the 3 trial classes?',
-        answer:
-          'If you love the teacher and experience, you can choose a monthly plan starting at $35/month. If not, there is never any obligation to continue.',
-      },
-    ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Free Trial', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(trialSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(trialPageGraphSchema) }}
       />
 
       {/* Background Glow Accents */}

@@ -17,9 +17,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -45,22 +43,24 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function LearnQuranForAdultsPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Learn Quran Online for Adults',
-    description:
-      'Private, judgment-free 1-on-1 online Quran classes tailored for adult beginners, professionals, and reverts. Master Tajweed, online Quran reading fluency, and Quranic Arabic.',
-    audienceType: ['Adults', 'Beginners', 'Reverts'],
-    offerPrice: '35.00',
-    offerCurrency: 'USD',
-    offerCategory: 'Adult Online Quran Tuition',
-    offerUrl: `${SITE_URL}/pricing`,
-    educationalLevel: 'Beginner to Advanced',
-    about: ['Online Quran Reading', 'Tajweed', 'Quranic Arabic', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Learn Quran Online for Adults (1-on-1) | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'Classes for Adults',
+    course: {
+      name: 'Learn Quran Online for Adults',
+      description:
+        'Private, judgment-free 1-on-1 online Quran classes tailored for adult beginners, professionals, and reverts. Master Tajweed, online Quran reading fluency, and Quranic Arabic.',
+      audienceType: ['Adults', 'Beginners', 'Reverts'],
+      offerPrice: '35.00',
+      offerCurrency: 'USD',
+      offerCategory: 'Adult Online Quran Tuition',
+      offerUrl: `${SITE_URL}/pricing`,
+      educationalLevel: 'Beginner to Advanced',
+      about: ['Online Quran Reading', 'Tajweed', 'Quranic Arabic', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Is it too late for an adult to learn Quran from the beginning?',
         answer:
@@ -82,31 +82,14 @@ export default function LearnQuranForAdultsPage() {
           'Yes! We have an extensive roster of certified female scholars and Alimas, providing complete privacy and comfort for sisters.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Classes for Adults', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

@@ -259,7 +259,8 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
               <Image
                 src={imghero}
                 alt="Students learning online Quran reading and Tajweed in 1-on-1 classes at Quran Academee"
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="h-full w-auto object-contain object-bottom drop-shadow-[0_16px_36px_rgba(28,141,200,0.15)] filter contrast-[1.02] block select-none pointer-events-none"
               />
 
@@ -307,7 +308,8 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
               <Image
                 src={imgheroMobile}
                 alt="Students learning online Quran reading and Tajweed in 1-on-1 classes at Quran Academee"
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="h-full w-auto object-contain object-bottom drop-shadow-[0_8px_18px_rgba(28,141,200,0.12)] block z-20 select-none"
               />
 
@@ -366,6 +368,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
           {/* Ambient Video Background Blur */}
           <video
             src={activeVideo.videoUrl}
+            aria-hidden="true"
             autoPlay
             loop
             muted
@@ -403,6 +406,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
             <video
               key={activeVideo.videoUrl}
               src={activeVideo.videoUrl}
+              aria-label={`${activeVideo.studentName} — ${activeVideo.courseName} recitation review`}
               controls
               autoPlay
               playsInline

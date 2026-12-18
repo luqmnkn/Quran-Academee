@@ -89,7 +89,9 @@ export function buildPageMetadata({
       ? `${title} | ${SITE_NAME}`
       : title && typeof title === 'object' && 'absolute' in title
         ? title.absolute
-        : `${SITE_NAME}`);
+        : title && typeof title === 'object' && 'default' in title
+          ? `${title.default} | ${SITE_NAME}`
+          : `${SITE_NAME}`);
 
   return {
     title,
@@ -131,9 +133,13 @@ export function buildPageMetadata({
 /**
  * Builds a Schema.org BreadcrumbList JSON-LD object.
  */
-export function buildBreadcrumbSchema(items: BreadcrumbItem[], id?: string) {
+export function buildBreadcrumbSchema(
+  items: BreadcrumbItem[],
+  id?: string,
+  includeContext = true
+) {
   return {
-    '@context': 'https://schema.org',
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
     '@type': 'BreadcrumbList',
     ...(id ? { '@id': id } : {}),
     itemListElement: items.map((item, index) => ({
@@ -148,9 +154,13 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[], id?: string) {
 /**
  * Builds a Schema.org FAQPage JSON-LD object from visible FAQ items.
  */
-export function buildFaqSchema(faqs: FaqItem[], id?: string) {
+export function buildFaqSchema(
+  faqs: FaqItem[],
+  id?: string,
+  includeContext = true
+) {
   return {
-    '@context': 'https://schema.org',
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
     '@type': 'FAQPage',
     ...(id ? { '@id': id } : {}),
     mainEntity: faqs.map((faq) => ({
@@ -182,27 +192,31 @@ export interface AudienceCourseSchemaOptions {
 /**
  * Builds a Schema.org Course JSON-LD object for audience and regional landing pages.
  */
-export function buildAudienceCourseSchema({
-  url,
-  name,
-  description,
-  audienceType,
-  offerPrice,
-  offerCurrency,
-  offerCategory,
-  offerUrl,
-  instructorName = 'Quran Academee Certified Male & Female Scholars',
-  about,
-  educationalLevel,
-  areaServedCountry,
-}: AudienceCourseSchemaOptions) {
+export function buildAudienceCourseSchema(
+  {
+    url,
+    name,
+    description,
+    audienceType,
+    offerPrice,
+    offerCurrency,
+    offerCategory,
+    offerUrl,
+    instructorName = 'Quran Academee Certified Male & Female Scholars',
+    about,
+    educationalLevel,
+    areaServedCountry,
+  }: AudienceCourseSchemaOptions,
+  includeContext = true
+) {
   return {
-    '@context': 'https://schema.org',
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
     '@type': 'Course',
     '@id': `${url}#course`,
     url,
     name,
     description,
+    image: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
     inLanguage: ['en', 'ar'],
     ...(educationalLevel ? { educationalLevel } : {}),
     ...(about ? { about } : {}),
@@ -213,9 +227,6 @@ export function buildAudienceCourseSchema({
     },
     provider: {
       '@id': ORGANIZATION_ID,
-      '@type': 'EducationalOrganization',
-      name: SITE_NAME,
-      url: SITE_URL,
     },
     offers: {
       '@type': 'Offer',
@@ -239,8 +250,66 @@ export function buildAudienceCourseSchema({
       instructor: {
         '@type': 'Organization',
         name: instructorName,
+        parentOrganization: {
+          '@id': ORGANIZATION_ID,
+        },
       },
     },
+  };
+}
+
+export interface AudienceLandingSchemaOptions {
+  url: string;
+  pageName: string;
+  pageDescription: string;
+  breadcrumbName: string;
+  inLanguage?: string;
+  course: Omit<AudienceCourseSchemaOptions, 'url'>;
+  faqs: FaqItem[];
+}
+
+/**
+ * Builds a unified @graph JSON-LD payload for audience and regional landing pages.
+ */
+export function buildAudienceLandingSchema({
+  url,
+  pageName,
+  pageDescription,
+  breadcrumbName,
+  inLanguage = 'en-US',
+  course,
+  faqs,
+}: AudienceLandingSchemaOptions) {
+  const courseId = `${url}#course`;
+  const faqId = `${url}#faq`;
+  const breadcrumbId = `${url}#breadcrumb`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: pageName,
+        description: pageDescription,
+        inLanguage,
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': courseId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      buildAudienceCourseSchema({ ...course, url }, false),
+      buildFaqSchema(faqs, faqId, false),
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: breadcrumbName, url },
+        ],
+        breadcrumbId,
+        false
+      ),
+    ],
   };
 }
 

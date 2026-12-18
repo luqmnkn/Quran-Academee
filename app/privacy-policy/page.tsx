@@ -4,6 +4,7 @@ import {
   ORGANIZATION_ID,
   SITE_NAME,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -22,6 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const LAST_UPDATED = 'October 2024';
 const CONTACT_EMAIL = 'contact@quranacademee.com';
+const breadcrumbId = `${PAGE_URL}#breadcrumb`;
 
 const privacySchema = {
   '@context': 'https://schema.org',
@@ -32,16 +34,20 @@ const privacySchema = {
       url: PAGE_URL,
       name: 'Privacy Policy - Quran Academee',
       description: PAGE_DESCRIPTION,
+      inLanguage: 'en-US',
+      isPartOf: { '@id': WEBSITE_ID },
       publisher: {
         '@id': ORGANIZATION_ID,
       },
+      breadcrumb: { '@id': breadcrumbId },
     },
     buildBreadcrumbSchema(
       [
         { name: 'Home', url: SITE_URL },
         { name: 'Privacy Policy', url: PAGE_URL },
       ],
-      `${PAGE_URL}#breadcrumb`
+      breadcrumbId,
+      false
     ),
   ],
 };

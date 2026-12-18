@@ -4,6 +4,7 @@ import { getAllCourses } from '@/lib/coursesData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
   serializeJsonLd,
@@ -14,37 +15,7 @@ import CourseCtaCard from '@/components/CourseCtaCard';
 
 export default function CoursesPage() {
   const courses = getAllCourses();
-
-  // ItemList structured data schema for course hub
-  const courseHubSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    '@id': `${SITE_URL}/courses#course-list`,
-    name: 'Quran Academee Online Quran & Islamic Education Courses',
-    description:
-      'Comprehensive catalog of live 1-on-1 online Islamic education, online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for teens, kids, and adults.',
-    numberOfItems: courses.length,
-    itemListElement: courses.map((course, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Course',
-        '@id': `${SITE_URL}/courses/${course.slug}#course`,
-        name: course.title,
-        url: `${SITE_URL}/courses/${course.slug}`,
-        description: course.answerFirstSummary,
-        provider: { '@id': ORGANIZATION_ID },
-      },
-    })),
-  };
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Courses', url: `${SITE_URL}/courses` },
-    ],
-    `${SITE_URL}/courses#breadcrumb`
-  );
+  const pageUrl = `${SITE_URL}/courses`;
 
   const hubFaqs = [
     {
@@ -74,22 +45,61 @@ export default function CoursesPage() {
     },
   ];
 
-  const faqSchema = buildFaqSchema(hubFaqs, `${SITE_URL}/courses#faq`);
+  // Unified @graph structured data for course hub
+  const courseHubGraphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: 'Online Quran & Islamic Education Courses | Quran Academee',
+        description:
+          'Comprehensive catalog of live 1-on-1 online Islamic education, online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for teens, kids, and adults.',
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': `${pageUrl}#course-list` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#course-list`,
+        name: 'Quran Academee Online Quran & Islamic Education Courses',
+        description:
+          'Comprehensive catalog of live 1-on-1 online Islamic education, online Quran reading, Tajweed, Hifz, basics of Islam, and Islamic courses for teens, kids, and adults.',
+        numberOfItems: courses.length,
+        itemListElement: courses.map((course, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Course',
+            '@id': `${SITE_URL}/courses/${course.slug}#course`,
+            name: course.title,
+            url: `${SITE_URL}/courses/${course.slug}`,
+            description: course.answerFirstSummary,
+            provider: { '@id': ORGANIZATION_ID },
+          },
+        })),
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Courses', url: pageUrl },
+        ],
+        `${pageUrl}#breadcrumb`,
+        false
+      ),
+      buildFaqSchema(hubFaqs, `${pageUrl}#faq`, false),
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
-      {/* Schema.org ItemList, Breadcrumbs & FAQs */}
+      {/* Schema.org CollectionPage, ItemList, Breadcrumbs & FAQs */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseHubSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseHubGraphSchema) }}
       />
 
       {/* Background Glow Accents */}

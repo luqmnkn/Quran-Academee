@@ -46,6 +46,7 @@ export default function ResourcesHubClient() {
               src="/images/readingicon.png"
               alt="Interactive online Quran reader with Arabic script and translations"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             {/* White Shade Gradient Overlay: Dark cyan on text side to white glow shade on right side */}
@@ -141,6 +142,7 @@ export default function ResourcesHubClient() {
                     src="/images/dua.jpg"
                     alt="Essential Daily Masnoon Duas Guide handbook cover by Quran Academee"
                     fill
+                    sizes="(max-width: 640px) 100vw, 384px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>

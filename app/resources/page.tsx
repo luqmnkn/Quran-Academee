@@ -1,42 +1,41 @@
 import React from 'react';
 import ResourcesHubClient from '@/components/ResourcesHubClient';
+import {
+  ORGANIZATION_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  buildBreadcrumbSchema,
+  serializeJsonLd,
+} from '@/lib/seo';
+
+const PAGE_URL = `${SITE_URL}/resources`;
+const breadcrumbId = `${PAGE_URL}#breadcrumb`;
 
 const resourcesHubSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'CollectionPage',
-      '@id': 'https://www.quranacademee.com/resources#collection',
-      url: 'https://www.quranacademee.com/resources',
-      name: 'Free Quran & Islamic Learning Resources Hub',
+      '@id': `${PAGE_URL}#collection`,
+      url: PAGE_URL,
+      name: 'Free Quran & Islamic Learning Resources Hub | Quran Academee',
       description:
         'Central repository for free Quran PDFs, 28 Masnoon Duas, interactive digital Quran reader, and authentic educational materials.',
       inLanguage: ['ar', 'en'],
+      isPartOf: { '@id': WEBSITE_ID },
       publisher: {
-        '@id': 'https://www.quranacademee.com/#organization',
-        '@type': 'EducationalOrganization',
-        name: 'Quran Academee',
-        url: 'https://www.quranacademee.com',
+        '@id': ORGANIZATION_ID,
       },
+      breadcrumb: { '@id': breadcrumbId },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://www.quranacademee.com/resources#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.quranacademee.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Resources',
-          item: 'https://www.quranacademee.com/resources',
-        },
+    buildBreadcrumbSchema(
+      [
+        { name: 'Home', url: SITE_URL },
+        { name: 'Resources', url: PAGE_URL },
       ],
-    },
+      breadcrumbId,
+      false
+    ),
   ],
 };
 
@@ -46,7 +45,7 @@ export default function ResourcesHubPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(resourcesHubSchema).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(resourcesHubSchema),
         }}
       />
       <ResourcesHubClient />

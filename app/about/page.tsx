@@ -7,6 +7,7 @@ import CourseCtaCard from '@/components/CourseCtaCard';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -34,52 +35,57 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AboutPage() {
-  const aboutSchema = {
+  const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const aboutPageGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    '@id': `${PAGE_URL}#webpage`,
-    url: PAGE_URL,
-    name: 'About Quran Academee',
-    description:
-      'The story, scholarly leadership, and pedagogical methodology of Quran Academee, under the academic supervision of Sheikh Jawwad Musa.',
-    mainEntity: {
-      '@id': ORGANIZATION_ID,
-    },
-    about: {
-      '@type': 'Person',
-      name: 'Sheikh Jawwad Musa',
-      alternateName: 'Sheikh Jawwad Moosa',
-      jobTitle: 'Academic & Scholarly Supervisor',
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Islamic University of Madinah',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: 'About Quran Academee | Faculty & Scholarly Supervision',
+        description:
+          'The story, scholarly leadership, and pedagogical methodology of Quran Academee, under the academic supervision of Sheikh Jawwad Musa.',
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        breadcrumb: { '@id': breadcrumbId },
+        mainEntity: {
+          '@id': ORGANIZATION_ID,
+        },
+        about: {
+          '@type': 'Person',
+          name: 'Sheikh Jawwad Musa',
+          alternateName: 'Sheikh Jawwad Moosa',
+          jobTitle: 'Academic & Scholarly Supervisor',
+          alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Islamic University of Madinah',
+          },
+          worksFor: {
+            '@id': ORGANIZATION_ID,
+          },
+          description:
+            'Graduate of the Islamic University of Madinah, overseeing Quran Academee’s course design, teacher accreditation, and pedagogical integrity.',
+        },
       },
-      worksFor: {
-        '@id': ORGANIZATION_ID,
-      },
-      description:
-        'Graduate of the Islamic University of Madinah, overseeing Quran Academee’s course design, teacher accreditation, and pedagogical integrity.',
-    },
-  };
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'About', url: PAGE_URL },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'About', url: PAGE_URL },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutPageGraphSchema) }}
       />
 
       {/* Background Glow Accents */}
@@ -194,7 +200,7 @@ export default function AboutPage() {
                   alt="Quran Academee online Islamic education and Quran academy emblem"
                   width={500}
                   height={400}
-                  priority
+                  loading="eager"
                   className="w-[200px] h-[200px] md:w-full md:h-auto object-cover md:object-contain mx-auto"
                 />
               </div>
@@ -232,7 +238,7 @@ export default function AboutPage() {
               alt="Sheikh Jawwad Moosa, Madinah University graduate and Quran Academee academic supervisor"
               width={380}
               height={440}
-              priority
+              loading="eager"
               className="w-full h-auto object-contain drop-shadow-2xl select-none pointer-events-none"
             />
           </div>

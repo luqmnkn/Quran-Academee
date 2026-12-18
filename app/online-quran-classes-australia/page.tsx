@@ -10,9 +10,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -38,22 +36,25 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function OnlineQuranClassesAustraliaPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Online Quran Classes Australia',
-    description:
-      'Live 1-on-1 online Quran tutoring across Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional Australia. Synchronized AEST and AWST timezones.',
-    audienceType: ['Australian Kids', 'Australian Teens', 'Australian Adults'],
-    offerPrice: '50.00',
-    offerCurrency: 'AUD',
-    offerCategory: 'Australia Online Quran Classes',
-    areaServedCountry: 'Australia',
-    educationalLevel: 'All Levels',
-    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Online Quran Classes Australia (AEST) | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'Australia Classes',
+    inLanguage: 'en-AU',
+    course: {
+      name: 'Online Quran Classes Australia',
+      description:
+        'Live 1-on-1 online Quran tutoring across Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional Australia. Synchronized AEST and AWST timezones.',
+      audienceType: ['Australian Kids', 'Australian Teens', 'Australian Adults'],
+      offerPrice: '50.00',
+      offerCurrency: 'AUD',
+      offerCategory: 'Australia Online Quran Classes',
+      areaServedCountry: 'Australia',
+      educationalLevel: 'All Levels',
+      about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Are class timings matched with Australian Eastern (AEST) and Western (AWST) hours?',
         answer:
@@ -75,31 +76,14 @@ export default function OnlineQuranClassesAustraliaPage() {
           'Yes! We have certified female scholars available during Australian peak daytime and evening hours for sisters and young children.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Australia Classes', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

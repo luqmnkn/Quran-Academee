@@ -132,6 +132,7 @@ const organizationAndWebsiteSchema = {
       },
       description:
         'An international online Quran academy offering online Islamic education, 1-on-1 online Quran reading with certified Quran and Tajweed teachers, Hifz memorization, basics of Islam, and Islamic courses for teens, kids, and adults under scholarly supervision.',
+      slogan: 'Recite with Beauty, Understand with Depth, Live with Purpose',
       email: 'contact@quranacademee.com',
       telephone: '+923702680670',
       contactPoint: {
@@ -139,6 +140,7 @@ const organizationAndWebsiteSchema = {
         telephone: '+923702680670',
         email: 'contact@quranacademee.com',
         contactType: 'admissions',
+        areaServed: 'Worldwide',
         availableLanguage: ['English', 'Arabic', 'Urdu'],
       },
       areaServed: [
@@ -182,7 +184,7 @@ const organizationAndWebsiteSchema = {
           '@type': 'Course',
           '@id': `${SITE_URL}/courses/${course.slug}#course`,
           name: course.title,
-          description: course.metaDescription,
+          description: course.answerFirstSummary,
           url: `${SITE_URL}/courses/${course.slug}`,
           provider: { '@id': ORGANIZATION_ID },
         })),
@@ -196,7 +198,11 @@ const organizationAndWebsiteSchema = {
       alternateName: 'Quran Academee Online Quran Academy',
       description:
         'International online Quran academy providing live 1-on-1 online Islamic education, online Quran reading, certified Quran and Tajweed teachers, basics of Islam, and Islamic courses for teens, kids, and adults.',
+      keywords: TARGET_KEYWORDS.join(', '),
       inLanguage: 'en-US',
+      copyrightHolder: {
+        '@id': ORGANIZATION_ID,
+      },
       publisher: {
         '@id': ORGANIZATION_ID,
       },

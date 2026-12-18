@@ -77,7 +77,6 @@ export default function ResourceFooter({ onOpenTrialModal }: ResourceFooterProps
                   width={600}
                   height={500}
                   className="object-contain object-bottom w-full h-full filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.3)]"
-                  priority
                 />
               </div>
             </div>

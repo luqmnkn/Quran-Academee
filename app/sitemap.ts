@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { COURSES_DATA } from '@/lib/coursesData';
 import { TEACHERS } from '@/lib/teachersData';
+import { VIDEO_TESTIMONIALS } from '@/data';
 import {
   SURAHS,
   JUZ_LIST,
@@ -9,7 +10,7 @@ import {
   getSurahSlug,
   getJuzSlug,
 } from '@/lib/quranData';
-import { SITE_URL } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE_PATH, SITE_URL } from '@/lib/seo';
 
 export const revalidate = 86400; // Cache and revalidate sitemap every 24 hours
 
@@ -17,9 +18,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
   const baseUrl = SITE_URL;
 
-  const coreLastModified = new Date('2026-12-17T00:00:00.000Z');
-  const resourceLastModified = new Date('2026-12-17T00:00:00.000Z');
+  const coreLastModified = new Date('2026-12-18T00:00:00.000Z');
+  const resourceLastModified = new Date('2026-12-18T00:00:00.000Z');
   const legalLastModified = new Date('2024-10-01T00:00:00.000Z');
+
+  const escapeXml = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const reviewVideos = VIDEO_TESTIMONIALS.map((video) => ({
+    title: escapeXml(`${video.studentName} — ${video.courseName} Student Recitation Review`),
+    thumbnail_loc: `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`,
+    description: escapeXml(video.snippet),
+    content_loc: `${baseUrl}${encodeURI(video.videoUrl)}`,
+    publication_date: '2026-01-15T08:00:00+00:00',
+    family_friendly: 'yes' as const,
+  }));
 
   // All 8 core courses
   const courseUrls: MetadataRoute.Sitemap = COURSES_DATA.map((course) => ({
@@ -75,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${baseUrl}/images/imghero.png`,
         `${baseUrl}/images/shiekhJawwad.png`,
       ],
+      videos: reviewVideos,
     },
     {
       url: `${baseUrl}/courses`,
@@ -95,6 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       images: [
         `${baseUrl}/images/readingicon.png`,
+        `${baseUrl}/images/pdficon.png`,
         `${baseUrl}/images/dua.jpg`,
       ],
     },
@@ -135,6 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: coreLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
+      videos: reviewVideos,
     },
     // Dedicated conversion page
     {

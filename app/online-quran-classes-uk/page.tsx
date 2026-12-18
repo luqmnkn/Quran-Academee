@@ -16,9 +16,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -44,22 +42,25 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function OnlineQuranClassesUKPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Online Quran Classes UK',
-    description:
-      'Live 1-on-1 online Quran tutoring across London, Birmingham, Manchester, and the UK. British GMT/BST schedule, certified male and female scholars, and Tajweed mastery.',
-    audienceType: ['UK Kids', 'UK Teens', 'UK Adults'],
-    offerPrice: '28.00',
-    offerCurrency: 'GBP',
-    offerCategory: 'UK Online Quran Classes',
-    areaServedCountry: 'United Kingdom',
-    educationalLevel: 'All Levels',
-    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Online Quran Classes UK (GMT/BST) | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'UK Classes',
+    inLanguage: 'en-GB',
+    course: {
+      name: 'Online Quran Classes UK',
+      description:
+        'Live 1-on-1 online Quran tutoring across London, Birmingham, Manchester, and the UK. British GMT/BST schedule, certified male and female scholars, and Tajweed mastery.',
+      audienceType: ['UK Kids', 'UK Teens', 'UK Adults'],
+      offerPrice: '28.00',
+      offerCurrency: 'GBP',
+      offerCategory: 'UK Online Quran Classes',
+      areaServedCountry: 'United Kingdom',
+      educationalLevel: 'All Levels',
+      about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Are class timings coordinated with UK school hours (GMT/BST)?',
         answer:
@@ -81,31 +82,14 @@ export default function OnlineQuranClassesUKPage() {
           'Yes, our classes run year-round with total schedule flexibility. You can pause, adjust, or reschedule lessons during UK school holidays without penalty.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'UK Classes', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

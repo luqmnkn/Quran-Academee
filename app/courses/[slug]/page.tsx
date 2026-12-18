@@ -13,9 +13,10 @@ import {
   getCourseBySlug,
 } from '@/lib/coursesData';
 import {
+  DEFAULT_OG_IMAGE_PATH,
   ORGANIZATION_ID,
-  SITE_NAME,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildNotFoundMetadata,
@@ -70,79 +71,87 @@ export default async function CourseDetailPage(props: PageProps) {
   }
 
   const canonicalUrl = `${SITE_URL}/courses/${course.slug}`;
+  const courseId = `${canonicalUrl}#course`;
+  const faqId = `${canonicalUrl}#faq`;
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
 
-  // Schema.org Course + Offer Structured Data
-  const courseSchema = {
+  // Unified @graph Structured Data (WebPage + Course + FAQPage + BreadcrumbList)
+  const coursePageGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Course',
-    '@id': `${canonicalUrl}#course`,
-    url: canonicalUrl,
-    name: course.title,
-    description: course.answerFirstSummary,
-    inLanguage: ['en', 'ar'],
-    educationalLevel: course.level,
-    about: course.category,
-    teaches: course.learningOutcomes,
-    audience: {
-      '@type': 'EducationalAudience',
-      educationalRole: 'student',
-      audienceType: course.ageGroup,
-    },
-    provider: {
-      '@id': ORGANIZATION_ID,
-      '@type': 'EducationalOrganization',
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    offers: course.pricingPlans.map((plan) => ({
-      '@type': 'Offer',
-      name: `${course.shortTitle} — ${plan.name} (${plan.weeklyClasses} Days/Week)`,
-      description: `${plan.classesPerMonth} live 1-on-1 classes per month (${plan.classDuration} each).`,
-      price: `${plan.price}.00`,
-      priceCurrency: 'USD',
-      category: 'Paid',
-      availability: 'https://schema.org/InStock',
-      url: canonicalUrl,
-    })),
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Online',
-      courseWorkload: course.duration,
-      instructor: {
-        '@id': ORGANIZATION_ID,
-        '@type': 'Organization',
-        name: 'Quran Academee Certified Male & Female Scholars',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: `${course.metaTitle} | Quran Academee`,
+        description: course.metaDescription,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': courseId },
+        breadcrumb: { '@id': breadcrumbId },
       },
-    },
-  };
-
-  // Schema.org FAQPage Structured Data
-  const faqSchema = buildFaqSchema(course.faqs, `${canonicalUrl}#faq`);
-
-  // Schema.org BreadcrumbList Structured Data
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Courses', url: `${SITE_URL}/courses` },
-      { name: course.title, url: canonicalUrl },
+      {
+        '@type': 'Course',
+        '@id': courseId,
+        url: canonicalUrl,
+        name: course.title,
+        description: course.answerFirstSummary,
+        image: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
+        inLanguage: ['en', 'ar'],
+        educationalLevel: course.level,
+        about: course.category,
+        teaches: course.learningOutcomes,
+        audience: {
+          '@type': 'EducationalAudience',
+          educationalRole: 'student',
+          audienceType: course.ageGroup,
+        },
+        provider: {
+          '@id': ORGANIZATION_ID,
+        },
+        offers: course.pricingPlans.map((plan) => ({
+          '@type': 'Offer',
+          name: `${course.shortTitle} — ${plan.name} (${plan.weeklyClasses} Days/Week)`,
+          description: `${plan.classesPerMonth} live 1-on-1 classes per month (${plan.classDuration} each).`,
+          price: `${plan.price}.00`,
+          priceCurrency: 'USD',
+          category: 'Paid',
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl,
+        })),
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'Online',
+          courseWorkload: course.duration,
+          instructor: {
+            '@type': 'Organization',
+            name: 'Quran Academee Certified Male & Female Scholars',
+            parentOrganization: {
+              '@id': ORGANIZATION_ID,
+            },
+          },
+        },
+      },
+      buildFaqSchema(course.faqs, faqId, false),
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Courses', url: `${SITE_URL}/courses` },
+          { name: course.title, url: canonicalUrl },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${canonicalUrl}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
-      {/* Schema.org Scripts */}
+      {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(coursePageGraphSchema) }}
       />
 
       {/* Background Glow Accents */}

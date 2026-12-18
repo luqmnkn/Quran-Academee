@@ -18,9 +18,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -39,6 +37,7 @@ export const metadata: Metadata = buildPageMetadata({
     'basics of islam',
     'online Islamic education',
     'online quran teacher',
+    'quran teacher',
     'online quran reading',
     'tajweed teacher',
     'quran academy',
@@ -47,22 +46,24 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function QuranClassesForKidsPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Online Quran Classes for Kids & Teens',
-    description:
-      'Interactive, child-friendly online Quran classes designed for children and teens aged 4 to 15. Covers Madani Qaida, online Quran reading, Tajweed, memorization, and basics of Islam with certified tutors.',
-    audienceType: ['Kids (Ages 4-12)', 'Teens (Ages 13-15)'],
-    offerPrice: '35.00',
-    offerCurrency: 'USD',
-    offerCategory: 'Kids Online Quran Tuition',
-    offerUrl: `${SITE_URL}/pricing`,
-    educationalLevel: 'Beginner to Intermediate',
-    about: ['Online Quran Reading', 'Tajweed', 'Basics of Islam', 'Islamic Courses for Teens'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Online Quran Classes for Kids & Teens | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'Classes for Kids',
+    course: {
+      name: 'Online Quran Classes for Kids & Teens',
+      description:
+        'Interactive, child-friendly online Quran classes designed for children and teens aged 4 to 15. Covers Madani Qaida, online Quran reading, Tajweed, memorization, and basics of Islam with certified tutors.',
+      audienceType: ['Kids (Ages 4-12)', 'Teens (Ages 13-15)'],
+      offerPrice: '35.00',
+      offerCurrency: 'USD',
+      offerCategory: 'Kids Online Quran Tuition',
+      offerUrl: `${SITE_URL}/pricing`,
+      educationalLevel: 'Beginner to Intermediate',
+      about: ['Online Quran Reading', 'Tajweed', 'Basics of Islam', 'Islamic Courses for Teens'],
+    },
+    faqs: [
       {
         question: 'What is the best age for my child to begin online Quran classes?',
         answer:
@@ -84,31 +85,14 @@ export default function QuranClassesForKidsPage() {
           'Our lessons are capped at 30 minutes, featuring interactive letter tracing, reward badges, and vocal repetition drills that prevent passive screen fatigue and maintain high enthusiasm.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Classes for Kids', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

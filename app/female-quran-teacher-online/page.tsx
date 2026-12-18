@@ -18,9 +18,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -46,23 +44,25 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FemaleQuranTeacherPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Female Quran Teacher Online Classes',
-    description:
-      'Private 1-on-1 online Quran classes led exclusively by certified female scholars, Alimas, and Hafizat. Designed for sisters and young children.',
-    audienceType: ['Sisters', 'Teenage Girls', 'Young Children'],
-    offerPrice: '35.00',
-    offerCurrency: 'USD',
-    offerCategory: 'Female Scholar Quran Tuition',
-    offerUrl: `${SITE_URL}/pricing`,
-    instructorName: 'Quran Academee Certified Female Scholars',
-    educationalLevel: 'All Levels',
-    about: ['Online Quran Reading', 'Tajweed Teacher', 'Hifz', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Female Online Quran Teacher for Sisters | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'Female Quran Teachers',
+    course: {
+      name: 'Female Quran Teacher Online Classes',
+      description:
+        'Private 1-on-1 online Quran classes led exclusively by certified female scholars, Alimas, and Hafizat. Designed for sisters and young children.',
+      audienceType: ['Sisters', 'Teenage Girls', 'Young Children'],
+      offerPrice: '35.00',
+      offerCurrency: 'USD',
+      offerCategory: 'Female Scholar Quran Tuition',
+      offerUrl: `${SITE_URL}/pricing`,
+      instructorName: 'Quran Academee Certified Female Scholars',
+      educationalLevel: 'All Levels',
+      about: ['Online Quran Reading', 'Tajweed Teacher', 'Hifz', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Are all classes conducted with complete privacy and comfort for sisters?',
         answer:
@@ -84,31 +84,14 @@ export default function FemaleQuranTeacherPage() {
           'Yes. Mothers and adult sisters have direct communication channels with their female scholars via WhatsApp and receive formal monthly evaluation summaries.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Female Quran Teachers', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

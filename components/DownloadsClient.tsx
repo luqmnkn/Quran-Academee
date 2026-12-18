@@ -224,6 +224,7 @@ export default function DownloadsClient() {
                     src={currentFilePath}
                     alt={`${currentTitle} printable Dua card preview`}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-contain p-2"
                   />
                 </div>

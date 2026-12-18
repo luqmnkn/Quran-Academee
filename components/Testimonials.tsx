@@ -288,6 +288,7 @@ export default function Testimonials({ videoFirst = false }: TestimonialsProps =
           {/* Ambient Video Background Blur (Fills 9:16 Video Empty Space with Vibrant Glow) */}
           <video
             src={activeVideo.videoUrl}
+            aria-hidden="true"
             autoPlay
             loop
             muted
@@ -325,6 +326,7 @@ export default function Testimonials({ videoFirst = false }: TestimonialsProps =
             <video
               key={activeVideo.videoUrl}
               src={activeVideo.videoUrl}
+              aria-label={`${activeVideo.studentName} — ${activeVideo.courseName} recitation review`}
               controls
               autoPlay
               playsInline

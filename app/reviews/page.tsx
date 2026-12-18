@@ -5,8 +5,10 @@ import TrustCredibility from '@/components/TrustCredibility';
 import Testimonials from '@/components/Testimonials';
 import CourseCtaCard from '@/components/CourseCtaCard';
 import {
+  DEFAULT_OG_IMAGE_PATH,
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildPageMetadata,
   serializeJsonLd,
@@ -25,87 +27,86 @@ export const metadata: Metadata = buildPageMetadata({
     'online Quran academy reviews',
     'online quran teacher reviews',
     'tajweed student testimonials',
+    'quran academy',
+    'tajweed teacher',
+    'online Islamic education',
   ],
   imageAlt: 'Quran Academee Student Reviews and Video Testimonials',
 });
 
 export default function ReviewsPage() {
-  // Schema.org VideoObject for each video testimonial
-  const videoObjectSchemas = VIDEO_TESTIMONIALS.map((video) => ({
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    '@id': `${PAGE_URL}#video-${video.id}`,
-    name: `${video.studentName} — ${video.courseName} Student Recitation Review`,
-    description: video.snippet,
-    thumbnailUrl: `${SITE_URL}/images/link.png`,
-    uploadDate: '2026-01-15T08:00:00+00:00',
-    contentUrl: `${SITE_URL}${encodeURI(video.videoUrl)}`,
-    publisher: {
-      '@id': ORGANIZATION_ID,
-    },
-  }));
+  const breadcrumbId = `${PAGE_URL}#breadcrumb`;
 
-  // Visible parent and adult student testimonials represented cleanly without unverified aggregate counts
-  const reviewsListSchema = {
+  // Unified @graph structured data for VideoObject testimonials, Review collection, and BreadcrumbList
+  const reviewsGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    '@id': `${PAGE_URL}#webpage`,
-    url: PAGE_URL,
-    name: 'Verified Student & Parent Reviews | Quran Academee',
-    description: PAGE_DESCRIPTION,
-    about: { '@id': ORGANIZATION_ID },
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: TESTIMONIALS.length,
-      itemListElement: TESTIMONIALS.map((t, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        item: {
-          '@type': 'Review',
-          itemReviewed: {
-            '@id': ORGANIZATION_ID,
-          },
-          author: {
-            '@type': 'Person',
-            name: t.name,
-          },
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: t.rating.toString(),
-            bestRating: '5',
-            worstRating: '1',
-          },
-          reviewBody: t.feedback,
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: 'Verified Student & Parent Reviews | Quran Academee',
+        description: PAGE_DESCRIPTION,
+        inLanguage: 'en-US',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        about: { '@id': ORGANIZATION_ID },
+        breadcrumb: { '@id': breadcrumbId },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: TESTIMONIALS.length,
+          itemListElement: TESTIMONIALS.map((t, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Review',
+              itemReviewed: {
+                '@id': ORGANIZATION_ID,
+              },
+              author: {
+                '@type': 'Person',
+                name: t.name,
+              },
+              reviewRating: {
+                '@type': 'Rating',
+                ratingValue: t.rating.toString(),
+                bestRating: '5',
+                worstRating: '1',
+              },
+              reviewBody: t.feedback,
+            },
+          })),
+        },
+      },
+      ...VIDEO_TESTIMONIALS.map((video) => ({
+        '@type': 'VideoObject',
+        '@id': `${PAGE_URL}#video-${video.id}`,
+        name: `${video.studentName} — ${video.courseName} Student Recitation Review`,
+        description: video.snippet,
+        thumbnailUrl: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
+        uploadDate: '2026-01-15T08:00:00+00:00',
+        contentUrl: `${SITE_URL}${encodeURI(video.videoUrl)}`,
+        publisher: {
+          '@id': ORGANIZATION_ID,
         },
       })),
-    },
-  };
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Reviews', url: PAGE_URL },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Reviews', url: PAGE_URL },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
-      {/* Schema.org Scripts */}
-      {videoObjectSchemas.map((vSchema, idx) => (
-        <script
-          key={idx}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(vSchema) }}
-        />
-      ))}
+      {/* Schema.org JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsListSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(reviewsGraphSchema) }}
       />
 
       {/* Background Glow Accents */}

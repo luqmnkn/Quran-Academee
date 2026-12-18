@@ -16,9 +16,7 @@ import {
 import TrialModalButton from '@/components/TrialModalButton';
 import {
   SITE_URL,
-  buildAudienceCourseSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
+  buildAudienceLandingSchema,
   buildPageMetadata,
   serializeJsonLd,
 } from '@/lib/seo';
@@ -43,22 +41,24 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function OnlineQuranClassesUSAPage() {
-  const courseSchema = buildAudienceCourseSchema({
+  const landingSchema = buildAudienceLandingSchema({
     url: PAGE_URL,
-    name: 'Online Quran Classes USA',
-    description:
-      'Certified 1-on-1 online Quran classes for American Muslim kids and adults across New York, Texas, California, Illinois, and nationwide. Flexible EST, CST, and PST scheduling.',
-    audienceType: ['US Kids', 'US Teens', 'US Adults'],
-    offerPrice: '35.00',
-    offerCurrency: 'USD',
-    offerCategory: 'USA Online Quran Classes',
-    areaServedCountry: 'United States',
-    educationalLevel: 'All Levels',
-    about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
-  });
-
-  const faqSchema = buildFaqSchema(
-    [
+    pageName: 'Online Quran Classes USA (All Zones) | Quran Academee',
+    pageDescription: PAGE_DESCRIPTION,
+    breadcrumbName: 'USA Classes',
+    course: {
+      name: 'Online Quran Classes USA',
+      description:
+        'Certified 1-on-1 online Quran classes for American Muslim kids and adults across New York, Texas, California, Illinois, and nationwide. Flexible EST, CST, and PST scheduling.',
+      audienceType: ['US Kids', 'US Teens', 'US Adults'],
+      offerPrice: '35.00',
+      offerCurrency: 'USD',
+      offerCategory: 'USA Online Quran Classes',
+      areaServedCountry: 'United States',
+      educationalLevel: 'All Levels',
+      about: ['Online Quran Reading', 'Tajweed', 'Online Islamic Education'],
+    },
+    faqs: [
       {
         question: 'Do you offer class times across Eastern, Central, and Pacific time zones?',
         answer:
@@ -80,31 +80,14 @@ export default function OnlineQuranClassesUSAPage() {
           'Yes. We accept all major US debit and credit cards (Visa, Mastercard, Amex, Discover) with transparent monthly billing and no long-term contracts.',
       },
     ],
-    `${PAGE_URL}#faq`
-  );
-
-  const breadcrumbSchema = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'USA Classes', url: PAGE_URL },
-    ],
-    `${PAGE_URL}#breadcrumb`
-  );
+  });
 
   return (
     <div className="min-h-screen bg-slate-50/50 text-[#0B3951] pt-24 sm:pt-28 pb-20 relative overflow-hidden">
       {/* Schema.org Scripts */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingSchema) }}
       />
 
       {/* Background Glow Accents */}

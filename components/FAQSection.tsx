@@ -12,32 +12,11 @@ export default function FAQSection() {
     setOpenIdx(openIdx === idx ? null : idx);
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
     <section 
       id="faqs" 
       className="py-16 sm:py-20 md:py-24 bg-gradient-to-b from-white via-[#F0F9FF]/40 to-white relative overflow-hidden"
     >
-      {/* FAQ Schema Structured Data for Search Engines & AI Crawlers */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
-        }}
-      />
-
       {/* Background radial highlight */}
       <div className="absolute top-1/4 right-0 w-80 h-80 bg-[#1C8DC8]/3 rounded-full blur-[120px] pointer-events-none" />
 

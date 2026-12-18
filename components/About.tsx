@@ -91,7 +91,6 @@ export default function About({ onOpenTrialModal }: AboutProps) {
                 alt="Quran Academee — Online Islamic Education and Quran Academy Emblem"
                 width={500}
                 height={400}
-                priority
                 className="w-[200px] h-[200px] md:w-full md:h-auto object-cover md:object-contain mx-auto"
               />
             </div>
