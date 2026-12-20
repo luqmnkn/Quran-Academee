@@ -1,30 +1,44 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { 
-  ShieldCheck, 
-  Play, 
-  Pause, 
-  Send, 
-  User, 
-  Mail, 
-  Phone, 
-  MessageSquare, 
-  Loader2, 
-  CheckCircle, 
-  RefreshCw, 
-  LogOut, 
-  Download, 
-  Eye 
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  ShieldCheck,
+  Play,
+  Pause,
+  Send,
+  User,
+  Mail,
+  Phone,
+  MessageSquare,
+  Loader2,
+  CheckCircle,
+  RefreshCw,
+  LogOut,
+  Download,
+  Eye,
 } from 'lucide-react';
+
+interface RecitationItem {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  country: string;
+  audio: string;
+  notes?: string;
+  status: 'pending' | 'reviewed';
+  recommendation?: string;
+  feedbackText?: string;
+  timestamp: string;
+}
 
 export default function AdminDashboard() {
   const [token, setToken] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [recitations, setRecitations] = useState<any[]>([]);
+  const [recitations, setRecitations] = useState<RecitationItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedRecitation, setSelectedRecitation] = useState<any | null>(null);
+  const [selectedRecitation, setSelectedRecitation] = useState<RecitationItem | null>(null);
 
   // Form states for scholar feedback
   const [recommendedCourse, setRecommendedCourse] = useState('Quran Recitation with Tajweed');
@@ -37,63 +51,101 @@ export default function AdminDashboard() {
   const [playingAudio, setPlayingAudio] = useState<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Check if token already exists in localStorage on mount
-  useEffect(() => {
-    const savedToken = localStorage.getItem('qa_admin_token');
-    if (savedToken === 'QA-Admin-Secure-9988') {
-      setToken(savedToken);
-      setIsAuthenticated(true);
-      fetchRecitations(savedToken);
-    }
-  }, []);
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (token.trim() === 'QA-Admin-Secure-9988') {
-      setIsAuthenticated(true);
-      localStorage.setItem('qa_admin_token', token.trim());
-      setErrorMsg('');
-      fetchRecitations(token.trim());
-    } else {
-      setErrorMsg('Invalid administrative token. Please verify the credentials provided.');
-    }
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('qa_admin_token');
-    setIsAuthenticated(false);
-    setToken('');
-    setRecitations([]);
-    setSelectedRecitation(null);
-    stopCurrentAudio();
-  };
-
-  const fetchRecitations = async (authToken: string) => {
-    setIsLoading(true);
-    setErrorMsg('');
-    try {
-      const response = await fetch(`/api/recitations?token=${encodeURIComponent(authToken)}`);
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setRecitations(result.recitations || []);
-      } else {
-        throw new Error(result.message || 'Failed to fetch recitation log.');
-      }
-    } catch (err: any) {
-      console.error('Fetch error:', err);
-      setErrorMsg(err.message || 'Failed to retrieve submitted recitations.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const stopCurrentAudio = () => {
+  const stopCurrentAudio = useCallback(() => {
     if (playingAudio) {
       playingAudio.pause();
       setPlayingAudio(null);
       setIsPlaying(false);
       setActiveAudioId(null);
     }
+  }, [playingAudio]);
+
+  const fetchRecitations = useCallback(async (authToken: string): Promise<boolean> => {
+    setIsLoading(true);
+    setErrorMsg('');
+    try {
+      const response = await fetch('/api/recitations', {
+        headers: {
+          Authorization: `Bearer ${authToken}`,
+        },
+      });
+      const result = (await response.json()) as {
+        success: boolean;
+        message?: string;
+        recitations?: RecitationItem[];
+      };
+      if (response.ok && result.success) {
+        setRecitations(result.recitations || []);
+        return true;
+      }
+      throw new Error(result.message || 'Invalid administrative token.');
+    } catch (err: unknown) {
+      console.error('Fetch error:', err);
+      const msg = err instanceof Error ? err.message : 'Failed to retrieve submitted recitations.';
+      setErrorMsg(msg);
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  // Restore session token if previously verified in this browser session
+  useEffect(() => {
+    const savedToken = sessionStorage.getItem('qa_admin_token');
+    if (!savedToken) return;
+
+    let cancelled = false;
+    fetch('/api/recitations', {
+      headers: { Authorization: `Bearer ${savedToken}` },
+    })
+      .then(async (res) => {
+        const result = (await res.json()) as {
+          success: boolean;
+          recitations?: RecitationItem[];
+        };
+        if (cancelled) return;
+        if (res.ok && result.success) {
+          setRecitations(result.recitations || []);
+          setToken(savedToken);
+          setIsAuthenticated(true);
+        } else {
+          sessionStorage.removeItem('qa_admin_token');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          sessionStorage.removeItem('qa_admin_token');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = token.trim();
+    if (!trimmed) {
+      setErrorMsg('Please enter your administrative access token.');
+      return;
+    }
+    const ok = await fetchRecitations(trimmed);
+    if (ok) {
+      sessionStorage.setItem('qa_admin_token', trimmed);
+      setToken(trimmed);
+      setIsAuthenticated(true);
+      setErrorMsg('');
+    }
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('qa_admin_token');
+    setIsAuthenticated(false);
+    setToken('');
+    setRecitations([]);
+    setSelectedRecitation(null);
+    stopCurrentAudio();
   };
 
   const toggleAudioPlayback = (recitationId: string, base64Audio: string) => {
@@ -126,7 +178,7 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleSelectRecitation = (rec: any) => {
+  const handleSelectRecitation = (rec: RecitationItem) => {
     setSelectedRecitation(rec);
     setRecommendedCourse(rec.recommendation || 'Quran Recitation with Tajweed');
     setFeedbackText(rec.feedbackText || '');
@@ -148,26 +200,25 @@ export default function AdminDashboard() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${token.trim()}`,
         },
         body: JSON.stringify({
           action: 'feedback',
           recitationId: selectedRecitation.id,
           recommendedCourse,
           feedbackText,
-          token: token.trim(),
         }),
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as { success: boolean; message?: string };
 
       if (response.ok && result.success) {
         setFeedbackSuccess(true);
-        // Refresh item in the list
         const updatedRecitations = recitations.map((item) => {
           if (item.id === selectedRecitation.id) {
             return {
               ...item,
-              status: 'reviewed',
+              status: 'reviewed' as const,
               recommendation: recommendedCourse,
               feedbackText,
             };
@@ -175,7 +226,6 @@ export default function AdminDashboard() {
           return item;
         });
         setRecitations(updatedRecitations);
-        // Update selected recitation
         setSelectedRecitation({
           ...selectedRecitation,
           status: 'reviewed',
@@ -185,15 +235,16 @@ export default function AdminDashboard() {
       } else {
         throw new Error(result.message || 'Failed to submit feedback.');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Feedback submit error:', err);
-      alert(err.message || 'Error occurred while saving feedback report.');
+      const msg = err instanceof Error ? err.message : 'Error occurred while saving feedback report.';
+      alert(msg);
     } finally {
       setIsSubmittingFeedback(false);
     }
   };
 
-  const downloadAudio = (rec: any) => {
+  const downloadAudio = (rec: RecitationItem) => {
     try {
       const link = document.createElement('a');
       link.href = rec.audio;
@@ -228,18 +279,18 @@ export default function AdminDashboard() {
               </div>
 
               <p className="text-xs text-slate-400 leading-relaxed max-w-xs font-sans font-medium">
-                Enter your secure administrative desktop token to access student recitation submissions and logs.
+                Enter your secure administrative token to access student recitation submissions and logs.
               </p>
 
               <form onSubmit={handleLogin} className="w-full space-y-4 pt-3 text-left">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 font-mono">Administrative Desktop Token</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 font-mono">Administrative Access Token</label>
                   <input
                     type="password"
                     required
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
-                    placeholder="Enter QA-Admin-Secure-XXXX"
+                    placeholder="Enter administrative token"
                     className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-xs font-semibold text-white placeholder-slate-500 focus:border-[#1C8DC8] focus:outline-none focus:ring-1 focus:ring-[#1C8DC8] transition-all"
                   />
                 </div>
@@ -252,9 +303,10 @@ export default function AdminDashboard() {
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[#1C8DC8] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest cursor-pointer shadow-md transition-all active:scale-98"
+                  disabled={isLoading}
+                  className="w-full bg-gradient-to-r from-[#1C8DC8] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-widest cursor-pointer shadow-md transition-all active:scale-98 disabled:opacity-60"
                 >
-                  Verify Access Token
+                  {isLoading ? 'Verifying...' : 'Verify Access Token'}
                 </button>
               </form>
             </div>
@@ -388,7 +440,7 @@ export default function AdminDashboard() {
 
                           {rec.notes && (
                             <p className="text-xs text-slate-500 font-medium mt-3 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/60 italic line-clamp-2">
-                              "{rec.notes}"
+                              &ldquo;{rec.notes}&rdquo;
                             </p>
                           )}
 
@@ -454,7 +506,7 @@ export default function AdminDashboard() {
                       {selectedRecitation.notes && (
                         <div className="text-[11px] text-slate-400 bg-slate-950/40 p-3 rounded-xl border border-slate-800/80">
                           <span className="font-bold text-slate-500 block mb-1 uppercase tracking-wider font-mono text-[9px]">Student notes</span>
-                          "{selectedRecitation.notes}"
+                          &ldquo;{selectedRecitation.notes}&rdquo;
                         </div>
                       )}
                     </div>
@@ -477,7 +529,7 @@ export default function AdminDashboard() {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 font-mono">Scholar Assessment & Pronunciation Tips *</label>
+                        <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 font-mono">Scholar Assessment &amp; Pronunciation Tips *</label>
                         <textarea
                           rows={6}
                           required
@@ -508,7 +560,7 @@ export default function AdminDashboard() {
                         ) : (
                           <>
                             <Send size={13} />
-                            <span>Save & Email Report</span>
+                            <span>Save &amp; Email Report</span>
                           </>
                         )}
                       </button>

@@ -15,7 +15,6 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,52 +23,6 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Track active section via IntersectionObserver & scroll position
-  useEffect(() => {
-    if (pathname !== '/') {
-      setActiveSection('');
-      return;
-    }
-
-    const handleScroll = () => {
-      if (window.scrollY < 120) {
-        setActiveSection('home');
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -50% 0px',
-      threshold: 0,
-    };
-
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && window.scrollY >= 120) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-    const sections = ['home', 'courses', 'about'];
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      sections.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.unobserve(el);
-      });
-    };
-  }, [pathname]);
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -110,7 +63,6 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
       if (window.location.hash) {
         window.history.pushState(null, '', window.location.pathname);
       }
-      setActiveSection('home');
     }
   };
 
@@ -118,12 +70,10 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
     if (isScrolled) {
       if (isMobileMenuOpen) {
         return 'top-0 w-full rounded-none bg-white border-b border-[#E0F2FE]/60 shadow-[0_4px_20px_rgba(0,0,0,0.05)] px-4 sm:px-8 py-2.5';
-      } else {
-        return 'top-3 w-[92%] max-w-6xl rounded-[28px] bg-white/90 border border-[#E0F2FE] shadow-[0_12px_40px_rgba(28,141,200,0.12)] backdrop-blur-xl px-5 sm:px-8 py-2 md:py-1.5';
       }
-    } else {
-      return 'top-0 w-full max-w-[1920px] rounded-none bg-transparent border-transparent shadow-none backdrop-blur-none px-4 sm:px-8 py-2 sm:py-3';
+      return 'top-3 w-[92%] max-w-6xl rounded-[28px] bg-white/90 border border-[#E0F2FE] shadow-[0_12px_40px_rgba(28,141,200,0.12)] backdrop-blur-xl px-5 sm:px-8 py-2 md:py-1.5';
     }
+    return 'top-0 w-full max-w-[1920px] rounded-none bg-transparent border-transparent shadow-none backdrop-blur-none px-4 sm:px-8 py-2 sm:py-3';
   };
 
   return (
@@ -162,7 +112,7 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
                   <motion.span
                     layoutId="activeNavIndicator"
                     className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#1C8DC8]/60 rounded-full z-0"
-                    transition={{ type: "spring", stiffness: 320, damping: 28, mass: 0.8 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.8 }}
                   />
                 )}
               </Link>
@@ -170,23 +120,26 @@ export default function Header({ onOpenTrialModal }: HeaderProps) {
           })}
         </nav>
 
-        {/* Right Side: Enroll CTA and Mobile Toggle */}
+        {/* Right Side: Free Trial CTA and Mobile Toggle */}
         <div className="flex items-center space-x-3 sm:space-x-6">
           <button
+            type="button"
             onClick={() => {
               setIsMobileMenuOpen(false);
               onOpenTrialModal();
             }}
-            className="bg-gradient-to-r from-[#1C8DC8] via-[#3D8DC3] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white font-extrabold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-2.5 rounded-full transition-all duration-300 shadow-[0_8px_20px_rgba(28,141,200,0.22)] hover:shadow-[0_12px_28px_rgba(28,141,200,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer uppercase tracking-wide"
+            className="bg-gradient-to-r from-[#1C8DC8] via-[#3D8DC3] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white font-extrabold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-2.5 rounded-full transition-all duration-300 shadow-[0_8px_20px_rgba(28,141,200,0.22)] hover:shadow-[0_12px_28px_rgba(28,141,200,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer uppercase tracking-wide whitespace-nowrap"
           >
-            Enroll
+            Free Trial
           </button>
 
           {/* Mobile Hamburger Toggle Button */}
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden text-[#0B3951] hover:text-[#1C8DC8] p-2 transition-colors cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

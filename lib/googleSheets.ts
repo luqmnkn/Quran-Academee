@@ -93,7 +93,7 @@ export async function appendLeadToSheet(data: LeadData): Promise<sheets_v4.Schem
       });
     }
 
-    // 3. Append the lead row to the bottom of the dataset
+    // 3. Append the lead row to the bottom of the dataset (A:H matching headers)
     const appendResponse = await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: `'${sheetTitle}'!A:H`,
@@ -108,6 +108,7 @@ export async function appendLeadToSheet(data: LeadData): Promise<sheets_v4.Schem
             data.phone,
             data.country,
             data.courseInterest,
+            data.preferredTime || 'Flexible / Any Time',
             data.message || '',
           ],
         ],
@@ -115,8 +116,9 @@ export async function appendLeadToSheet(data: LeadData): Promise<sheets_v4.Schem
     });
 
     return appendResponse.data;
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[Google Sheets Append Error]:', error);
-    throw new Error(`Google Sheets logging failed: ${error.message}`);
+    const errMsg = error instanceof Error ? error.message : 'Unknown error';
+    throw new Error(`Google Sheets logging failed: ${errMsg}`);
   }
 }

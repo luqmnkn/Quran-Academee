@@ -12,7 +12,7 @@ function formatStudentName(filename: string): string {
   const nameWithoutExt = filename.replace(/\.[^/.]+$/, '');
   
   // Clean special characters like hyphens/underscores
-  let clean = nameWithoutExt.replace(/[-_]+/g, ' ').trim();
+  const clean = nameWithoutExt.replace(/[-_]+/g, ' ').trim();
   
   // Check if matches known student in default list
   const known = DEFAULT_TESTIMONIALS.find(
