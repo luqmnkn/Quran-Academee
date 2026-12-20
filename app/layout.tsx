@@ -151,12 +151,11 @@ const organizationAndWebsiteSchema = {
         { '@type': 'Place', name: 'Worldwide' },
       ],
       sameAs: [
-        'https://www.facebook.com/quranacademee1',
-        'https://www.instagram.com/quranacademee/',
-        'https://www.youtube.com/@quranacademee',
-        'https://www.linkedin.com/company/quran-academee',
-        'https://www.tiktok.com/@quranacademee',
-        'https://www.reddit.com/user/quranacademee',
+        'https://www.facebook.com/quranacademee1/',
+        'https://www.instagram.com/quranacademee1',
+        'https://www.youtube.com/@quranacademee1/',
+        'https://www.linkedin.com/company/quran-academee/',
+        'https://vm.tiktok.com/ZS9aQUPXsJsD9-S4Mg9/',
       ],
       knowsAbout: [
         'Online Islamic Education',
