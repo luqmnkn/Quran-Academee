@@ -32,6 +32,7 @@ function VideoCardItem({
         muted
         loop
         autoPlay
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
       />
 
@@ -284,7 +285,7 @@ export default function Testimonials({ videoFirst = false }: TestimonialsProps =
 
       {/* FULL-SIZE VIDEO MODAL WITH BLURRED BACKDROP & PREV/NEXT CONTROLS */}
       {activeVideo && selectedVideoIndex !== null && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-between items-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-2xl transition-all">
+        <div role="dialog" aria-modal="true" aria-label={`${activeVideo.studentName} recitation video`} className="fixed inset-0 z-50 flex flex-col justify-between items-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-2xl transition-all">
           {/* Ambient Video Background Blur (Fills 9:16 Video Empty Space with Vibrant Glow) */}
           <video
             src={activeVideo.videoUrl}

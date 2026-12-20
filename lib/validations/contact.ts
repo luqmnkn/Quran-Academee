@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Regex for international phone numbers (e.g. +1 555 123 4567, +923001234567, 03001234567)
+// Regex for international phone numbers (e.g. +1 555 123 4567, +44 7700 900077, +923001234567)
 const phoneRegex = /^(\+?\d{1,4}[\s-]?)?\(?\d{1,4}\)?[\s-]?\d{1,4}[\s-]?\d{1,9}$/;
 
 /**
@@ -44,9 +44,14 @@ export const contactSchema = z.object({
   preferredTime: z
     .string()
     .trim()
-    .max(100)
+    .max(120)
     .optional()
     .default('Flexible / Any Time'),
+
+  teacherPreference: z
+    .enum(['any', 'female', 'male'])
+    .optional()
+    .default('any'),
 
   message: z
     .string()

@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { CheckCircle } from 'lucide-react';
 import TeamMarquee from '@/components/TeamMarquee';
 import CourseCtaCard from '@/components/CourseCtaCard';
 import {
@@ -235,7 +234,7 @@ export default function AboutPage() {
           <div className="relative w-64 sm:w-72 md:w-80 lg:w-[360px] shrink-0 -mt-20 sm:-mt-24 md:-mt-16 md:self-end flex justify-center z-10">
             <Image
               src="/images/shiekhJawwad.png"
-              alt="Sheikh Jawwad Moosa, Madinah University graduate and Quran Academee academic supervisor"
+              alt="Sheikh Jawwad Musa, Madinah University graduate and Quran Academee academic supervisor"
               width={380}
               height={440}
               loading="eager"
@@ -246,7 +245,7 @@ export default function AboutPage() {
           {/* Supervised Information (Desktop: Right centered text. Mobile: Below photo) */}
           <div className="flex-1 text-center py-6 sm:py-8 md:py-12 md:pr-10 lg:pr-14 md:pl-4 space-y-3 z-10">
             <h2 className="font-display font-[900] text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] text-white tracking-tight leading-tight">
-              Supervised by Sheikh Jawwad<br className="hidden sm:inline" /> Moosa
+              Supervised by Sheikh Jawwad<br className="hidden sm:inline" /> Musa
             </h2>
             <p className="text-sm sm:text-base text-white/95 font-bold tracking-wide">
               Graduate, Islamic University of Madinah
