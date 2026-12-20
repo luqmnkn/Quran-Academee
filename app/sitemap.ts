@@ -130,6 +130,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: coreLastModified,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
     // Dedicated course pages
     ...courseUrls,
     // Trust & Profile pages
