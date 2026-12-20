@@ -57,7 +57,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     description: course.metaDescription,
     canonicalUrl,
     keywords: course.keywords,
-    ogType: 'article',
+    ogType: 'website',
     imageAlt: course.title,
   });
 }

@@ -18,9 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
   const baseUrl = SITE_URL;
 
-  const coreLastModified = new Date('2026-12-18T00:00:00.000Z');
-  const resourceLastModified = new Date('2026-12-18T00:00:00.000Z');
-  const legalLastModified = new Date('2024-10-01T00:00:00.000Z');
+  const coreLastModified = new Date('2026-12-21T00:00:00.000Z');
+  const stableCoreLastModified = new Date('2026-12-18T00:00:00.000Z');
+  const resourceLastModified = new Date('2026-12-21T00:00:00.000Z');
+  const resourceHubLastModified = new Date('2026-12-18T00:00:00.000Z');
+  const legalLastModified = new Date('2026-12-21T00:00:00.000Z');
 
   const escapeXml = (value: string) =>
     value
@@ -109,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/resources`,
-      lastModified: resourceLastModified,
+      lastModified: resourceHubLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [
@@ -120,7 +122,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/resources/read`,
-      lastModified: resourceLastModified,
+      lastModified: resourceHubLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -228,7 +230,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: legalLastModified,
+      lastModified: stableCoreLastModified,
       changeFrequency: 'yearly',
       priority: 0.4,
     },

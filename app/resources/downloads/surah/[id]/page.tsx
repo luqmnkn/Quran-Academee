@@ -7,6 +7,7 @@ import { SURAHS, getSurahSlug } from '@/lib/quranData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildNotFoundMetadata,
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `Quran Academee Surah ${surah.id}`,
     ],
     ogTitle: fullTitle,
-    ogType: 'article',
+    ogType: 'website',
     imageAlt: fullTitle,
   });
 }
@@ -74,64 +75,74 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
   const nextSurah = SURAHS.find((s) => s.id === (surah.id < 114 ? surah.id + 1 : 1)) || SURAHS[0];
 
   const canonicalUrl = `${SITE_URL}/resources/downloads/surah/${getSurahSlug(surah)}`;
+  const documentId = `${canonicalUrl}#document`;
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+  const faqId = `${canonicalUrl}#faq`;
+  const pageDescription = `High-quality simple text PDF document for Surah ${surah.name} (${surah.transliteration}), chapter ${surah.id} of the Holy Quran.`;
 
-  // Schema.org JSON-LD Structured Data for Search Engines
-  const schemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'DigitalDocument',
-    '@id': `${canonicalUrl}#document`,
-    name: `Surah ${surah.name} (${surah.arabic}) PDF`,
-    description: `High-quality simple text PDF document for Surah ${surah.name} (${surah.transliteration}), chapter ${surah.id} of the Holy Quran.`,
-    url: canonicalUrl,
-    encodingFormat: 'application/pdf',
-    inLanguage: 'ar',
-    publisher: {
-      '@id': ORGANIZATION_ID,
+  const faqs = [
+    {
+      question: `How many verses in Surah ${surah.name}?`,
+      answer: `Surah ${surah.name} contains ${surah.verses} verses (Ayat).`,
     },
+    {
+      question: 'Where was it revealed?',
+      answer: `Surah ${surah.name} is a ${surah.type} revelation.`,
+    },
+    {
+      question: 'Is this PDF free to download?',
+      answer: 'Yes, all Surah PDFs on Quran Academee are 100% free for learning and study.',
+    },
+  ];
+
+  // Unified @graph Structured Data (WebPage + DigitalDocument + BreadcrumbList + FAQPage)
+  const surahGraphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: `Surah ${surah.name} (${surah.arabic}) PDF — Ch. ${surah.id} | Quran Academee`,
+        description: pageDescription,
+        inLanguage: ['en', 'ar'],
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': documentId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'DigitalDocument',
+        '@id': documentId,
+        name: `Surah ${surah.name} (${surah.arabic}) PDF`,
+        description: pageDescription,
+        url: canonicalUrl,
+        encodingFormat: 'application/pdf',
+        inLanguage: 'ar',
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Resources', url: `${SITE_URL}/resources` },
+          { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+          { name: `Surah ${surah.name}`, url: canonicalUrl },
+        ],
+        breadcrumbId,
+        false
+      ),
+      buildFaqSchema(faqs, faqId, false),
+    ],
   };
-
-  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Resources', url: `${SITE_URL}/resources` },
-      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
-      { name: `Surah ${surah.name}`, url: canonicalUrl },
-    ],
-    `${canonicalUrl}#breadcrumb`
-  );
-
-  const faqSchemaJsonLd = buildFaqSchema(
-    [
-      {
-        question: `How many verses (Ayat) are in Surah ${surah.name}?`,
-        answer: `Surah ${surah.name} contains exactly ${surah.verses} verses (Ayat).`,
-      },
-      {
-        question: `Was Surah ${surah.name} revealed in Makkah or Madinah?`,
-        answer: `Surah ${surah.name} is a ${surah.type} Surah.`,
-      },
-      {
-        question: `How can I download the PDF for Surah ${surah.name}?`,
-        answer: `You can click the "Download Surah PDF" button on Quran Academee to save the clean black & white simple text PDF for offline reading and printing.`,
-      },
-    ],
-    `${canonicalUrl}#faq`
-  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       {/* Inject JSON-LD for Search Engine Optimization */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(surahGraphSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -261,26 +272,15 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">How many verses in Surah {surah.name}?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Surah {surah.name} contains {surah.verses} verses (Ayat).
-                  </p>
-                </div>
-
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">Where was it revealed?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Surah {surah.name} is a {surah.type} revelation.
-                  </p>
-                </div>
-
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">Is this PDF free to download?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Yes, all Surah PDFs on Quran Academee are 100% free for learning and study.
-                  </p>
-                </div>
+                {faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1"
+                  >
+                    <h4 className="text-xs font-bold text-slate-900">{faq.question}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
               </div>
             </div>
 

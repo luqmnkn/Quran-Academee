@@ -25,7 +25,7 @@ const bingVerification =
   process.env.BING_SITE_VERIFICATION;
 
 const DEFAULT_DESCRIPTION =
-  'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. Book a 3-day free trial.';
+  'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. 3-day free trial.';
 
 export const metadata: Metadata = {
   title: {

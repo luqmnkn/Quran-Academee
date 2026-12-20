@@ -14,7 +14,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/about`;
 const PAGE_DESCRIPTION =
-  'Learn about our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 methodology, and certified teachers worldwide.';
+  'About our online Quran academy under Sheikh Jawwad Musa (Madinah University), our 1-on-1 method & certified teachers worldwide.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: {

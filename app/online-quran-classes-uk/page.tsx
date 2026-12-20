@@ -23,7 +23,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/online-quran-classes-uk`;
 const PAGE_DESCRIPTION =
-  'Certified 1-on-1 online Quran classes in the UK. Flexible GMT/BST timings (4pm–8pm) with male & female Quran teachers from £28/mo. Free trial!';
+  '1-on-1 online Quran classes in the UK. Flexible GMT/BST slots (4pm–8pm) with male & female Quran teachers from £28/mo. Free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes UK (GMT/BST)',

@@ -12,7 +12,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/refund-policy`;
 const PAGE_DESCRIPTION =
-  'Read the Quran Academee Refund Policy. Understand our fair refund, trial, and cancellation process for online Quran classes and monthly plans.';
+  'Read the Quran Academee Refund Policy covering our 3-day free trial, refunds & cancellation process for online Quran classes.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Refund Policy',

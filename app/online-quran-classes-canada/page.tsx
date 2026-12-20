@@ -23,7 +23,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/online-quran-classes-canada`;
 const PAGE_DESCRIPTION =
-  'Certified 1-on-1 online Quran classes in Canada (Toronto, Calgary, Vancouver & Ottawa). Male & female Quran teachers from CA$45/mo. Free trial.';
+  '1-on-1 online Quran classes in Canada (Toronto, Calgary, Vancouver & Ottawa). Male & female teachers from CA$45/mo. Free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes Canada (1-on-1)',

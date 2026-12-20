@@ -15,12 +15,13 @@ import {
 } from '@/lib/seo';
 
 const PAGE_URL = `${SITE_URL}/blog`;
+const PAGE_TITLE = 'Blog: Quran & Islamic Education Guides | Quran Academee';
 const PAGE_DESCRIPTION =
-  'Articles, study guides, and practical advice on online Quran reading, Tajweed rules, Hifz memorization, and Islamic education from Quran Academee.';
+  'Guides on online Quran reading, Tajweed, Hifz, basics of Islam & Islamic courses for teens from our certified Quran academy team.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: {
-    absolute: 'Blog | Quran Learning Guides & Islamic Education | Quran Academee',
+    absolute: PAGE_TITLE,
   },
   description: PAGE_DESCRIPTION,
   canonicalUrl: PAGE_URL,
@@ -30,9 +31,14 @@ export const metadata: Metadata = buildPageMetadata({
     'hifz tips',
     'online Islamic education',
     'online quran reading',
+    'online quran teacher',
+    'tajweed teacher',
+    'basics of islam',
+    'islamic courses for teens',
+    'quran academy',
     'Quran Academee blog',
   ],
-  ogTitle: 'Blog | Quran Learning Guides & Islamic Education | Quran Academee',
+  ogTitle: PAGE_TITLE,
   imageAlt: 'Quran Academee Blog, Quran Learning Guides and Islamic Education',
 });
 
@@ -48,6 +54,14 @@ export default function BlogPage() {
         name: `${SITE_NAME} Blog`,
         description: PAGE_DESCRIPTION,
         inLanguage: 'en-US',
+        about: [...BLOG_TOPICS],
+        keywords: [
+          'online Islamic education',
+          'online quran reading',
+          'tajweed teacher',
+          'basics of islam',
+          'islamic courses for teens',
+        ].join(', '),
         isPartOf: { '@id': WEBSITE_ID },
         publisher: { '@id': ORGANIZATION_ID },
         breadcrumb: { '@id': breadcrumbId },

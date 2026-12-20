@@ -17,7 +17,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/online-quran-classes-australia`;
 const PAGE_DESCRIPTION =
-  'Certified 1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with Quran teachers from A$50/mo. Free trial!';
+  '1-on-1 online Quran classes in Sydney, Melbourne, Brisbane & Perth. AEST/AWST timings with teachers from A$50/mo. Free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes Australia (AEST)',

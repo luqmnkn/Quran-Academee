@@ -8,6 +8,7 @@ import { DOWNLOADABLE_RESOURCES } from '@/lib/quranData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildNotFoundMetadata,
   buildPageMetadata,
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       'online Islamic education',
     ],
     ogTitle: fullTitle,
-    ogType: 'article',
+    ogType: 'website',
     imageUrl: resource.thumbnail,
     imageWidth: 2752,
     imageHeight: 1536,
@@ -74,45 +75,59 @@ export default async function BookletDetailPage({ params }: Props) {
   }
 
   const canonicalUrl = `${SITE_URL}/resources/downloads/${resource.id}`;
+  const documentId = `${canonicalUrl}#document`;
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const encodingFormat = resource.downloadPath.toLowerCase().endsWith('.pdf')
     ? 'application/pdf'
     : 'image/jpeg';
 
-  const schemaJsonLd = {
+  const bookletGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'DigitalDocument',
-    '@id': `${canonicalUrl}#document`,
-    name: resource.title,
-    description: resource.description,
-    url: canonicalUrl,
-    image: `${SITE_URL}${resource.thumbnail}`,
-    encodingFormat,
-    numberOfPages: resource.pages,
-    inLanguage: ['en', 'ar'],
-    publisher: {
-      '@id': ORGANIZATION_ID,
-    },
-  };
-
-  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Resources', url: `${SITE_URL}/resources` },
-      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
-      { name: resource.title, url: canonicalUrl },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: `${resource.title} Free PDF | Quran Academee`,
+        description: resource.description,
+        inLanguage: ['en', 'ar'],
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': documentId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'DigitalDocument',
+        '@id': documentId,
+        name: resource.title,
+        description: resource.description,
+        url: canonicalUrl,
+        image: `${SITE_URL}${resource.thumbnail}`,
+        encodingFormat,
+        numberOfPages: resource.pages,
+        inLanguage: ['en', 'ar'],
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Resources', url: `${SITE_URL}/resources` },
+          { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+          { name: resource.title, url: canonicalUrl },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${canonicalUrl}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(bookletGraphSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

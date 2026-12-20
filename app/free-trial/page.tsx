@@ -13,7 +13,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/free-trial`;
 const PAGE_DESCRIPTION =
-  'Claim your 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours worldwide.';
+  'Book a 3-day free online Quran trial class with certified 1-on-1 Quran & Tajweed teachers. No card required. Flexible hours.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Book 3-Day Free Trial Online Quran Class',

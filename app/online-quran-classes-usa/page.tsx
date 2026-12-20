@@ -23,7 +23,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/online-quran-classes-usa`;
 const PAGE_DESCRIPTION =
-  'Live 1-on-1 online Quran classes across the USA (EST, CST, MST & PST). Certified male & female Quran teachers from $35/mo. Book a free trial.';
+  '1-on-1 online Quran classes across the USA (EST, CST, MST, PST). Male & female Quran teachers from $35/mo. Book a free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes USA (All Zones)',

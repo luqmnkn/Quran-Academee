@@ -11,7 +11,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/pricing`;
 const PAGE_DESCRIPTION =
-  'Affordable 1-on-1 online Quran class pricing from $35/month for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial today.';
+  'Affordable 1-on-1 online Quran pricing from $35/mo for Quran reading, Tajweed, Hifz & Islamic courses. Book a 3-day free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes Pricing from $35/mo',

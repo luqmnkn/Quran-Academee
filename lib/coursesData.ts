@@ -60,7 +60,7 @@ export const COURSES_DATA: CourseDetail[] = [
     arabicTitle: 'القاعدة المدنية',
     h1: 'Online Madani Qaida Classes for Kids & Beginners',
     metaTitle: 'Online Madani Qaida for Kids & Adults',
-    metaDescription: 'Learn Madani Qaida online with a certified Quran teacher. Master Arabic letters, Makharij & reading rules. Book a 3-day free trial today.',
+    metaDescription: 'Learn Madani Qaida online with a certified Quran teacher. Master Arabic letters, Makharij & reading rules. Try 3 free classes.',
     keywords: [
       'Madani Qaida online',
       'Noorani Qaida online',
@@ -247,7 +247,7 @@ export const COURSES_DATA: CourseDetail[] = [
     arabicTitle: 'تلاوة القرآن الكريم',
     h1: 'Online Quran Reading Classes with Fluency & Tajweed',
     metaTitle: 'Online Quran Reading Classes with Fluency',
-    metaDescription: 'Master online Quran reading fluently with a certified 1-on-1 Quran teacher. Learn Mushaf fluency, Waqf rules & Tajweed. Book a free trial.',
+    metaDescription: 'Master online Quran reading fluently with a 1-on-1 Quran teacher. Learn Mushaf fluency, Waqf rules & Tajweed. Free 3-day trial.',
     keywords: [
       'online quran reading',
       'online quran teacher',
@@ -427,7 +427,7 @@ export const COURSES_DATA: CourseDetail[] = [
     arabicTitle: 'قواعد التجويد',
     h1: 'Online Tajweed Classes with Certified Quran Scholars',
     metaTitle: 'Online Tajweed Classes with Tajweed Teacher',
-    metaDescription: 'Learn Tajweed online 1-on-1 with a certified Tajweed teacher. Master Tarteel, Noon Sakinah, Mudood & Makharij. Book a free trial class today.',
+    metaDescription: 'Learn Tajweed online 1-on-1 with a certified Tajweed teacher. Master Tarteel, Noon Sakinah, Mudood & Makharij. Book a free trial.',
     keywords: [
       'tajweed teacher',
       'online tajweed classes',
@@ -608,7 +608,7 @@ export const COURSES_DATA: CourseDetail[] = [
     arabicTitle: 'حفظ القرآن الكريم',
     h1: 'Online Quran Memorization (Hifz) Program for Kids & Adults',
     metaTitle: 'Online Quran Memorization (Hifz) Program',
-    metaDescription: 'Memorize the Quran online 1-on-1 with senior Huffaz and Quran teachers. Structured Sabaq, Sabqi, and Manzil revision. Book a free trial.',
+    metaDescription: 'Memorize the Quran online 1-on-1 with senior Huffaz & Quran teachers. Structured Sabaq, Sabqi & Manzil revision. Free trial.',
     keywords: [
       'online Hifz program',
       'Quran memorization online',
@@ -1136,7 +1136,7 @@ export const COURSES_DATA: CourseDetail[] = [
     arabicTitle: 'العربية القرآنية',
     h1: 'Online Quranic Arabic Classes to Understand the Quran Directly',
     metaTitle: 'Online Quranic Arabic for Teens & Adults',
-    metaDescription: 'Learn Quranic Arabic online with certified scholars. Ideal Islamic course for teens & adults covering Nahw, Sarf & vocabulary. Free trial!',
+    metaDescription: 'Learn Quranic Arabic online with certified scholars. Islamic course for teens & adults covering Nahw, Sarf & roots. Free trial.',
     keywords: [
       'Quranic Arabic online',
       'islamic courses for teens',

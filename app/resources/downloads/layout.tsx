@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL, buildPageMetadata } from '@/lib/seo';
 
 const DOWNLOADS_DESCRIPTION =
-  'Download clean, printable PDFs for all 114 Surahs, 30 Juz (Paras), and 28 Masnoon Duas for offline Quran reading, memorization, and revision.';
+  'Download printable PDFs for all 114 Surahs, 30 Juz & 28 Masnoon Duas for offline Quran reading, Hifz & revision. 100% free.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: {

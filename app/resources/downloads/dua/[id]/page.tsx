@@ -7,6 +7,7 @@ import { DUAS } from '@/lib/quranData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildNotFoundMetadata,
   buildPageMetadata,
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
       'Quran Academee Duas',
     ],
     ogTitle: fullTitle,
-    ogType: 'article',
+    ogType: 'website',
     imageUrl: encodedImage,
     imageWidth: 3780,
     imageHeight: 945,
@@ -83,40 +84,58 @@ export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
   }
 
   const canonicalUrl = `${SITE_URL}/resources/downloads/dua/${currentDua.slug}`;
+  const documentId = `${canonicalUrl}#document`;
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+  const hasBrandPrefix = currentDua.title.toLowerCase().includes('quran academee');
+  const schemaTitle = hasBrandPrefix
+    ? `${currentDua.title} — Masnoon Duas`
+    : `${currentDua.title} (Masnoon Dua) | Quran Academee`;
 
-  const schemaJsonLd = {
+  const duaGraphSchema = {
     '@context': 'https://schema.org',
-    '@type': 'DigitalDocument',
-    '@id': `${canonicalUrl}#document`,
-    name: `${currentDua.title} - ${currentDua.category}`,
-    description: currentDua.description,
-    url: canonicalUrl,
-    image: `${SITE_URL}${encodeURI(currentDua.imagePath)}`,
-    inLanguage: ['ar', 'en'],
-    publisher: {
-      '@id': ORGANIZATION_ID,
-    },
-  };
-
-  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Resources', url: `${SITE_URL}/resources` },
-      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
-      { name: currentDua.title, url: canonicalUrl },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: schemaTitle,
+        description: currentDua.description,
+        inLanguage: ['ar', 'en'],
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': documentId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'DigitalDocument',
+        '@id': documentId,
+        name: `${currentDua.title} - ${currentDua.category}`,
+        description: currentDua.description,
+        url: canonicalUrl,
+        image: `${SITE_URL}${encodeURI(currentDua.imagePath)}`,
+        inLanguage: ['ar', 'en'],
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Resources', url: `${SITE_URL}/resources` },
+          { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+          { name: currentDua.title, url: canonicalUrl },
+        ],
+        breadcrumbId,
+        false
+      ),
     ],
-    `${canonicalUrl}#breadcrumb`
-  );
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(duaGraphSchema) }}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

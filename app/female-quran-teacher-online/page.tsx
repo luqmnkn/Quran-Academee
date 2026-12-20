@@ -25,7 +25,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/female-quran-teacher-online`;
 const PAGE_DESCRIPTION =
-  'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, online Quran reading & Hifz for sisters and kids. Free 3-day trial.';
+  'Learn with a certified female online Quran teacher. Private 1-on-1 Tajweed, Quran reading & Hifz for sisters & kids. Free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Female Online Quran Teacher for Sisters',

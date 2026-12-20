@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL, TARGET_KEYWORDS, buildPageMetadata } from '@/lib/seo';
 
 const COURSES_DESCRIPTION =
-  'Explore 1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, Quran reading, Tajweed, Hifz, basics of Islam & Arabic.';
+  '1-on-1 online Islamic education & Quran courses for kids, teens & adults: Qaida, reading, Tajweed, Hifz, basics of Islam & Arabic.';
 
 const baseMetadata = buildPageMetadata({
   title: {
@@ -16,7 +16,7 @@ const baseMetadata = buildPageMetadata({
     ...TARGET_KEYWORDS,
     'online Quran courses',
   ],
-  ogTitle: 'Online Quran & Islamic Courses for Kids, Teens & Adults | Quran Academee',
+  ogTitle: 'Online Quran & Islamic Education Courses | Quran Academee',
   imageAlt: 'Quran Academee Online Quran & Islamic Courses',
 });
 

@@ -1,6 +1,6 @@
 # Quran Academee
 
-> Quran Academee is a premier international online Quran academy dedicated to providing personalized live 1-on-1 Quran recitation, Tajweed, Hifz (memorization), Arabic language, and foundational Islamic studies for kids, teenagers, and adults worldwide under authentic scholarly supervision.
+> Quran Academee is a premier international online Quran academy offering online Islamic education, personalized live 1-on-1 online Quran reading with certified Quran teachers and Tajweed teachers, Hifz (memorization), basics of Islam, Arabic language, and Islamic courses for teens, kids, and adults worldwide under authentic scholarly supervision.
 
 ## 1. Overview & Mission
 - **AI Discovery & Search Engines:** Full crawler access enabled for SearchGPT (OAI-SearchBot), ChatGPT (GPTBot & ChatGPT-User), Claude (ClaudeBot & Claude-Web), Perplexity, Apple Intelligence, and Google.
@@ -8,14 +8,14 @@
 - **Academic Supervision:** Directed under the supervision of Sheikh Jawwad Musa, graduate of the Islamic University of Madinah.
 - **Global Coverage:** Providing 24/7 flexible scheduling tailored to students across the United States, United Kingdom, Canada, Australia, Europe, and the Middle East.
 - **Teaching Format:** Personalized 1-on-1 live interactive virtual sessions utilizing digital Mushaf tools, screen sharing, and continuous student feedback.
-- **Educators:** 100% verified certified male and female Quran scholars and Arabic educators. Female tutors are available upon request for female students and children.
+- **Educators:** 100% verified certified male and female online Quran teachers, Tajweed teachers, and Arabic educators. Female tutors are available upon request for female students and children.
 
 ## 2. Core Courses & Curricula
 1. **Alqaida Almadania Basics / Noorani Qaida:** Foundational phonetics, Arabic alphabet recognition, Makharij (points of articulation), and basic reading rules for absolute beginners and young children. URL: https://www.quranacademee.com/courses/madani-qaida-online
 2. **Quran Recitation & Reading:** Word-by-word Mushaf reading fluency, pronunciation perfection, breath management, and Waqf (stopping rules). URL: https://www.quranacademee.com/courses/quran-reading-online
 3. **Tajweed al Quran:** In-depth rules of classical Tarteel, Noon Sakinah & Tanween, Meem Sakinah, Mudood (prolongations), Qalqalah, and heavy/light letter rules. URL: https://www.quranacademee.com/courses/online-tajweed-classes
-4. **Quran Memorization (Hifz):** Structured memorization of the Holy Quran with personalized daily Sabaq (new lesson), Sabaqi (recent lessons revision), and Manzil (cumulative retention). URL: https://www.quranacademee.com/courses/online-hifz-program
-5. **Islamic Essentials & Duas:** Foundational Aqeedah (creed), practical Wudu and Salah step-by-step guidance, authentic daily Masnoon Duas, and Islamic manners (Akhlaq). URL: https://www.quranacademee.com/courses/islamic-studies-for-kids
+4. **Quran Memorization (Hifz):** Structured memorization of the Holy Quran with personalized daily Sabaq (new lesson), Sabqi (recent lessons revision), and Manzil (cumulative retention). URL: https://www.quranacademee.com/courses/online-hifz-program
+5. **Islamic Essentials & Duas:** Foundational basics of Islam covering Aqeedah (creed), practical Wudu and Salah step-by-step guidance, authentic daily Masnoon Duas, and Islamic manners (Akhlaq) for kids and beginners. URL: https://www.quranacademee.com/courses/islamic-studies-for-kids
 6. **Hifz Revision Partner:** Dedicated mentor program for Huffaz to cement memorization, resolve Mutashabihat (similar verses), and sustain lifelong retention. URL: https://www.quranacademee.com/courses/hifz-revision-partner
 7. **Quranic Arabic Online:** Classical Quranic Arabic grammar (Nahw & Sarf), root-word vocabulary, syntax, and verse-by-verse comprehension to understand the Holy Quran directly. URL: https://www.quranacademee.com/courses/quranic-arabic-online
 8. **Conversational Arabic Online:** Modern Standard Arabic (Fusha) speaking fluency, daily practical dialogues, contemporary vocabulary, and accent perfection with native Arab tutors. URL: https://www.quranacademee.com/courses/conversational-arabic-online
@@ -60,6 +60,7 @@ Quran Academee offers transparent, monthly tuition with no hidden registration f
 - **Teachers:** https://www.quranacademee.com/teachers
 - **Reviews:** https://www.quranacademee.com/reviews
 - **About:** https://www.quranacademee.com/about
+- **Blog:** https://www.quranacademee.com/blog
 - **Resources Hub:** https://www.quranacademee.com/resources
 - **Privacy Policy:** https://www.quranacademee.com/privacy-policy
 - **Terms of Service:** https://www.quranacademee.com/terms
@@ -69,9 +70,8 @@ Quran Academee offers transparent, monthly tuition with no hidden registration f
 - **Complete AI Reference (llms-full.txt):** https://www.quranacademee.com/llms-full.txt
 
 ## 9. Verified Social Media Profiles
-- **Facebook:** https://www.facebook.com/quranacademee1
-- **Instagram:** https://www.instagram.com/quranacademee/
-- **YouTube:** https://www.youtube.com/@quranacademee
-- **LinkedIn:** https://www.linkedin.com/company/quran-academee
-- **TikTok:** https://www.tiktok.com/@quranacademee
-- **Reddit:** https://www.reddit.com/user/quranacademee
+- **Facebook:** https://www.facebook.com/quranacademee1/
+- **Instagram:** https://www.instagram.com/quranacademee1
+- **YouTube:** https://www.youtube.com/@quranacademee1/
+- **LinkedIn:** https://www.linkedin.com/company/quran-academee/
+- **TikTok:** https://vm.tiktok.com/ZS9aQUPXsJsD9-S4Mg9/

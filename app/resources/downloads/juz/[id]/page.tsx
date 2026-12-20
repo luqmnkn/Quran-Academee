@@ -7,6 +7,7 @@ import { JUZ_LIST, getJuzSlug, getJuzParaName } from '@/lib/quranData';
 import {
   ORGANIZATION_ID,
   SITE_URL,
+  WEBSITE_ID,
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildNotFoundMetadata,
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `Quran Academee Para ${juz.id}`,
     ],
     ogTitle: fullTitle,
-    ogType: 'article',
+    ogType: 'website',
     imageAlt: fullTitle,
   });
 }
@@ -81,62 +82,72 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
   const nextJuz = JUZ_LIST.find((j) => j.id === (juz.id < 30 ? juz.id + 1 : 1)) || JUZ_LIST[0];
 
   const canonicalUrl = `${SITE_URL}/resources/downloads/juz/${getJuzSlug(juz)}`;
+  const documentId = `${canonicalUrl}#document`;
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+  const faqId = `${canonicalUrl}#faq`;
+  const pageDescription = `High-quality simple text PDF document for Para ${juz.id} (${paraName}), covering ${juz.startSurah} of the Holy Quran.`;
 
-  const schemaJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'DigitalDocument',
-    '@id': `${canonicalUrl}#document`,
-    name: `Para ${juz.id} ${paraName} (${juz.name}) PDF`,
-    description: `High-quality simple text PDF document for Para ${juz.id} (${paraName}), covering ${juz.startSurah} of the Holy Quran.`,
-    url: canonicalUrl,
-    encodingFormat: 'application/pdf',
-    inLanguage: 'ar',
-    publisher: {
-      '@id': ORGANIZATION_ID,
+  const faqs = [
+    {
+      question: `What Surahs are in Para ${juz.id}?`,
+      answer: `Para ${juz.id} covers ${juz.startSurah}.`,
     },
+    {
+      question: `What is the Arabic name of Para ${juz.id}?`,
+      answer: `It is titled ${juz.arabic} (${paraName}).`,
+    },
+    {
+      question: 'Is this Para PDF free?',
+      answer: 'Yes, 100% free for all students, parents, and teachers.',
+    },
+  ];
+
+  const juzGraphSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: `Para ${juz.id} (${paraName}) PDF Download | Quran Academee`,
+        description: pageDescription,
+        inLanguage: ['en', 'ar'],
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        mainEntity: { '@id': documentId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'DigitalDocument',
+        '@id': documentId,
+        name: `Para ${juz.id} ${paraName} (${juz.name}) PDF`,
+        description: pageDescription,
+        url: canonicalUrl,
+        encodingFormat: 'application/pdf',
+        inLanguage: 'ar',
+        publisher: {
+          '@id': ORGANIZATION_ID,
+        },
+      },
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', url: SITE_URL },
+          { name: 'Resources', url: `${SITE_URL}/resources` },
+          { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
+          { name: `Para ${juz.id} (${paraName})`, url: canonicalUrl },
+        ],
+        breadcrumbId,
+        false
+      ),
+      buildFaqSchema(faqs, faqId, false),
+    ],
   };
-
-  const breadcrumbSchemaJsonLd = buildBreadcrumbSchema(
-    [
-      { name: 'Home', url: SITE_URL },
-      { name: 'Resources', url: `${SITE_URL}/resources` },
-      { name: 'Downloads', url: `${SITE_URL}/resources/downloads` },
-      { name: `Para ${juz.id} (${paraName})`, url: canonicalUrl },
-    ],
-    `${canonicalUrl}#breadcrumb`
-  );
-
-  const faqSchemaJsonLd = buildFaqSchema(
-    [
-      {
-        question: `What Surahs are included in Para ${juz.id}?`,
-        answer: `Para ${juz.id} (${paraName}) spans ${juz.startSurah}.`,
-      },
-      {
-        question: `What is the name of Para ${juz.id}?`,
-        answer: `Para ${juz.id} is titled "${paraName}" (${juz.arabic}).`,
-      },
-      {
-        question: `How can I download the PDF for Para ${juz.id}?`,
-        answer: `Click the "Download Para ${juz.id} PDF" button on Quran Academee to save the complete black & white PDF.`,
-      },
-    ],
-    `${canonicalUrl}#faq`
-  );
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-[#f0f9ff] to-[#d7effa] text-slate-800 pt-24 pb-16 overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchemaJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchemaJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(juzGraphSchema) }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -262,26 +273,15 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">What Surahs are in Para {juz.id}?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Para {juz.id} covers {juz.startSurah}.
-                  </p>
-                </div>
-
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">What is the Arabic name of Para {juz.id}?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    It is titled {juz.arabic} ({paraName}).
-                  </p>
-                </div>
-
-                <div className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1">
-                  <h4 className="text-xs font-bold text-slate-900">Is this Para PDF free?</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Yes, 100% free for all students, parents, and teachers.
-                  </p>
-                </div>
+                {faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="bg-[#f0f9ff] p-4 rounded-none border border-[#38aae3]/15 space-y-1"
+                  >
+                    <h4 className="text-xs font-bold text-slate-900">{faq.question}</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
