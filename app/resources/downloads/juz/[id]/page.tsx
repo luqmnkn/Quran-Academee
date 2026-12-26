@@ -16,6 +16,7 @@ import {
   truncateSnippet,
 } from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
+import ResourceTrialCta from '@/components/ResourceTrialCta';
 import QuranPdfViewer from '@/components/QuranPdfViewerWrapper';
 
 interface Props {
@@ -218,9 +219,16 @@ export default async function JuzDownloadDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="text-xs text-slate-500 flex items-center gap-2 pt-2">
-                <ShieldCheck className="w-4 h-4 text-[#1081b7]" />
-                <span>Verified Quranic Script &bull; Direct Download</span>
+              <div className="space-y-4 pt-2">
+                <ResourceTrialCta
+                  title={`Study & Memorize Para ${juz.id} (${paraName}) 1-on-1`}
+                  description={`Build steady recitation fluency and structured Hifz retention for Para ${juz.id} with live feedback from a certified Quran teacher in 3 free trial classes.`}
+                  courseName="Quran Memorization (Hifz)"
+                />
+                <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#1081b7]" />
+                  <span>Verified Quranic Script &bull; Direct Download</span>
+                </div>
               </div>
             </div>
 

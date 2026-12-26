@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { COURSES_DATA } from '@/lib/coursesData';
+import { BLOG_POSTS } from '@/lib/blogData';
 import { TEACHERS } from '@/lib/teachersData';
 import { VIDEO_TESTIMONIALS } from '@/data';
 import {
@@ -48,6 +49,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'weekly',
     priority: 0.85,
   }));
+
+  // All published blog articles
+  const blogPostUrls: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => {
+    const rawDate = post.updatedAt || post.publishedAt;
+    const parsedDate = rawDate ? new Date(rawDate) : coreLastModified;
+    const lastModified = Number.isNaN(parsedDate.getTime())
+      ? coreLastModified
+      : parsedDate;
+
+    return {
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    };
+  });
 
   // All 114 Surah PDF download pages
   const surahUrls: MetadataRoute.Sitemap = SURAHS.map((surah) => ({
@@ -138,6 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...blogPostUrls,
     // Dedicated course pages
     ...courseUrls,
     // Trust & Profile pages

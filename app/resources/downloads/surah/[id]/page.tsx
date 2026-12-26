@@ -15,6 +15,7 @@ import {
   serializeJsonLd,
 } from '@/lib/seo';
 import ResourceFooter from '@/components/ResourceFooter';
+import ResourceTrialCta from '@/components/ResourceTrialCta';
 import QuranPdfViewer from '@/components/QuranPdfViewerWrapper';
 
 interface Props {
@@ -217,9 +218,16 @@ export default async function SurahDownloadDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="text-xs text-slate-500 flex items-center gap-2 pt-2">
-                <ShieldCheck className="w-4 h-4 text-[#1081b7]" />
-                <span>Verified Quranic Script &bull; Official Quran Academee Library</span>
+              <div className="space-y-4 pt-2">
+                <ResourceTrialCta
+                  title={`Recite Surah ${surah.name} with Certified Tajweed`}
+                  description={`Want guided help mastering Surah ${surah.name} (${surah.arabic}) pronunciation, Makharij, or memorization? Book 3 free 1-on-1 trial classes with a qualified scholar.`}
+                  courseName="Quran Recitation & Reading"
+                />
+                <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#1081b7]" />
+                  <span>Verified Quranic Script &bull; Official Quran Academee Library</span>
+                </div>
               </div>
             </div>
 

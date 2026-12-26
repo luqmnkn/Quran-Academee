@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Download } from 'lucide-react';
 import { DuaItem } from '@/lib/quranData';
+import ResourceTrialCta from '@/components/ResourceTrialCta';
 
 interface DuaDetailClientProps {
   currentDua: DuaItem;
@@ -81,6 +82,13 @@ export default function DuaDetailClient({ currentDua, allDuas }: DuaDetailClient
         <Download className="w-4 h-4" />
         <span>Download High-Resolution Dua Card</span>
       </button>
+
+      {/* Free Trial Funnel CTA */}
+      <ResourceTrialCta
+        title="Learn Daily Masnoon Duas & Islamic Essentials Live"
+        description="Help your family memorize authentic daily Duas, Salah, and proper Arabic pronunciation with a dedicated 1-on-1 teacher. Start with 3 free trial classes."
+        courseName="Islamic Essentials & Duas"
+      />
     </div>
   );
 }
