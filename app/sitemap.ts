@@ -11,7 +11,7 @@ import {
   getSurahSlug,
   getJuzSlug,
 } from '@/lib/quranData';
-import { DEFAULT_OG_IMAGE_PATH, SITE_URL } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE_PATH, REGIONAL_HREFLANG_MAP, SITE_URL } from '@/lib/seo';
 
 export const revalidate = 86400; // Cache and revalidate sitemap every 24 hours
 
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
   const baseUrl = SITE_URL;
 
+  const updatedTodayLastModified = new Date('2026-12-29T00:00:00.000Z');
   const coreLastModified = new Date('2026-12-21T00:00:00.000Z');
   const stableCoreLastModified = new Date('2026-12-18T00:00:00.000Z');
   const resourceLastModified = new Date('2026-12-21T00:00:00.000Z');
@@ -45,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 8 core courses
   const courseUrls: MetadataRoute.Sitemap = COURSES_DATA.map((course) => ({
     url: `${baseUrl}/courses/${course.slug}`,
-    lastModified: coreLastModified,
+    lastModified: updatedTodayLastModified,
     changeFrequency: 'weekly',
     priority: 0.85,
   }));
@@ -85,7 +86,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 28 Daily Masnoon Duas pages
   const duaUrls: MetadataRoute.Sitemap = DUAS.map((dua) => ({
     url: `${baseUrl}/resources/downloads/dua/${dua.slug}`,
-    lastModified: resourceLastModified,
+    lastModified:
+      !dua.title.toLowerCase().includes('quran academee') &&
+      `${dua.title} (Masnoon Dua) | Quran Academee`.length > 60
+        ? updatedTodayLastModified
+        : resourceLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
     images: [`${baseUrl}${encodeURI(dua.imagePath)}`],
@@ -161,7 +166,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Trust & Profile pages
     {
       url: `${baseUrl}/about`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [
@@ -193,46 +198,58 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Audience pillar pages
     {
       url: `${baseUrl}/online-quran-classes-for-kids`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/learn-quran-online-for-adults`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/female-quran-teacher-online`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     // Country targeted geo pages
     {
       url: `${baseUrl}/online-quran-classes-uk`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: {
+        languages: { ...REGIONAL_HREFLANG_MAP },
+      },
     },
     {
       url: `${baseUrl}/online-quran-classes-usa`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: {
+        languages: { ...REGIONAL_HREFLANG_MAP },
+      },
     },
     {
       url: `${baseUrl}/online-quran-classes-canada`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: {
+        languages: { ...REGIONAL_HREFLANG_MAP },
+      },
     },
     {
       url: `${baseUrl}/online-quran-classes-australia`,
-      lastModified: coreLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: {
+        languages: { ...REGIONAL_HREFLANG_MAP },
+      },
     },
     // Downloadable Surahs, Juz, Duas and Booklets
     ...surahUrls,

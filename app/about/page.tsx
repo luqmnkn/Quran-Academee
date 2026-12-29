@@ -54,6 +54,7 @@ export default function AboutPage() {
         },
         about: {
           '@type': 'Person',
+          '@id': `${PAGE_URL}#sheikh-jawwad-musa`,
           name: 'Sheikh Jawwad Musa',
           alternateName: 'Sheikh Jawwad Moosa',
           jobTitle: 'Academic & Scholarly Supervisor',

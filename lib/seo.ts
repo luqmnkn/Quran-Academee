@@ -21,6 +21,13 @@ export const TARGET_KEYWORDS = [
   'islamic courses for teens',
 ] as const;
 
+export const REGIONAL_HREFLANG_MAP = {
+  'en-US': `${SITE_URL}/online-quran-classes-usa`,
+  'en-GB': `${SITE_URL}/online-quran-classes-uk`,
+  'en-CA': `${SITE_URL}/online-quran-classes-canada`,
+  'en-AU': `${SITE_URL}/online-quran-classes-australia`,
+} as const;
+
 export interface BreadcrumbItem {
   name: string;
   url: string;
@@ -35,6 +42,7 @@ export interface PageMetadataOptions {
   title: Metadata['title'];
   description: string;
   canonicalUrl: string;
+  alternatesLanguages?: Record<string, string>;
   keywords?: string[];
   ogTitle?: string;
   ogDescription?: string;
@@ -72,6 +80,7 @@ export function buildPageMetadata({
   title,
   description,
   canonicalUrl,
+  alternatesLanguages,
   keywords,
   ogTitle,
   ogDescription,
@@ -99,6 +108,7 @@ export function buildPageMetadata({
     ...(keywords ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
+      ...(alternatesLanguages ? { languages: alternatesLanguages } : {}),
     },
     openGraph: {
       title: resolvedTitle,
@@ -183,7 +193,6 @@ export interface AudienceCourseSchemaOptions {
   offerCurrency: string;
   offerCategory: string;
   offerUrl?: string;
-  instructorName?: string;
   about?: string[];
   educationalLevel?: string;
   areaServedCountry?: string;
@@ -202,7 +211,6 @@ export function buildAudienceCourseSchema(
     offerCurrency,
     offerCategory,
     offerUrl,
-    instructorName = 'Quran Academee Certified Male & Female Scholars',
     about,
     educationalLevel,
     areaServedCountry,
@@ -230,11 +238,15 @@ export function buildAudienceCourseSchema(
     },
     offers: {
       '@type': 'Offer',
+      name: offerCategory,
       price: offerPrice,
       priceCurrency: offerCurrency,
-      category: offerCategory,
+      category: 'Paid',
       availability: 'https://schema.org/InStock',
       url: offerUrl || url,
+      offeredBy: {
+        '@id': ORGANIZATION_ID,
+      },
       ...(areaServedCountry
         ? {
             areaServed: {
@@ -247,13 +259,6 @@ export function buildAudienceCourseSchema(
     hasCourseInstance: {
       '@type': 'CourseInstance',
       courseMode: 'Online',
-      instructor: {
-        '@type': 'Organization',
-        name: instructorName,
-        parentOrganization: {
-          '@id': ORGANIZATION_ID,
-        },
-      },
     },
   };
 }

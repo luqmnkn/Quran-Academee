@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import TrialModalButton from '@/components/TrialModalButton';
 import {
+  REGIONAL_HREFLANG_MAP,
   SITE_URL,
   buildAudienceLandingSchema,
   buildPageMetadata,
@@ -29,6 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes USA (All Zones)',
   description: PAGE_DESCRIPTION,
   canonicalUrl: PAGE_URL,
+  alternatesLanguages: { ...REGIONAL_HREFLANG_MAP },
   keywords: [
     'online Quran classes USA',
     'online quran teacher USA',

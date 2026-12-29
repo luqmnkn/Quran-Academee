@@ -21,8 +21,6 @@ export default function LayoutContent({
   const [selectedCourseSelection, setSelectedCourseSelection] = useState('');
   const [selectedDetailsSelection, setSelectedDetailsSelection] = useState('');
 
-  const isAdminPage = pathname === '/admin';
-
   // Smooth Hash Scrolling for Next.js App Router
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -129,18 +127,16 @@ export default function LayoutContent({
   return (
     <>
       {/* Sticky Header */}
-      {!isAdminPage && (
-        <Header onOpenTrialModal={() => handleOpenTrialModal()} />
-      )}
+      <Header onOpenTrialModal={() => handleOpenTrialModal()} />
 
       {/* Dynamic Page Content */}
       <main>{children}</main>
 
       {/* Footer */}
-      {!isAdminPage && <Footer />}
+      <Footer />
 
       {/* Floating WhatsApp Button */}
-      {!isAdminPage && <WhatsAppButton />}
+      <WhatsAppButton />
 
       {/* Free Trial Popup Modal (Centered Modal) */}
       {isTrialModalOpen && (
@@ -192,9 +188,7 @@ export default function LayoutContent({
       )}
 
       {/* Floating Bar Controls */}
-      {!isAdminPage && (
-        <FloatingControls onOpenTrialModal={() => handleOpenTrialModal()} />
-      )}
+      <FloatingControls onOpenTrialModal={() => handleOpenTrialModal()} />
     </>
   );
 }
