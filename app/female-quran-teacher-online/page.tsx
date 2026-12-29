@@ -58,7 +58,6 @@ export default function FemaleQuranTeacherPage() {
       offerCurrency: 'USD',
       offerCategory: 'Female Scholar Quran Tuition',
       offerUrl: `${SITE_URL}/pricing`,
-      instructorName: 'Quran Academee Certified Female Scholars',
       educationalLevel: 'All Levels',
       about: ['Online Quran Reading', 'Tajweed Teacher', 'Hifz', 'Online Islamic Education'],
     },

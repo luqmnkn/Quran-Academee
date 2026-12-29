@@ -40,12 +40,18 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
   }
 
   const hasBrandPrefix = currentDua.title.toLowerCase().includes('quran academee');
+  const withSuffix = `${currentDua.title} (Masnoon Dua)`;
+  const useSuffix = !hasBrandPrefix && `${withSuffix} | Quran Academee`.length <= 60;
   const titleConfig: Metadata['title'] = hasBrandPrefix
     ? { absolute: `${currentDua.title} — Masnoon Duas` }
-    : `${currentDua.title} (Masnoon Dua)`;
+    : useSuffix
+      ? withSuffix
+      : currentDua.title;
   const fullTitle = hasBrandPrefix
     ? `${currentDua.title} — Masnoon Duas`
-    : `${currentDua.title} (Masnoon Dua) | Quran Academee`;
+    : useSuffix
+      ? `${withSuffix} | Quran Academee`
+      : `${currentDua.title} | Quran Academee`;
   const pageDescription = truncateSnippet(
     `${currentDua.description} Download printable Dua card with Arabic script and English translation.`,
     150
@@ -87,9 +93,13 @@ export default async function DuaDetailPage({ params }: DuaDetailPageProps) {
   const documentId = `${canonicalUrl}#document`;
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const hasBrandPrefix = currentDua.title.toLowerCase().includes('quran academee');
+  const withSuffix = `${currentDua.title} (Masnoon Dua)`;
+  const useSuffix = !hasBrandPrefix && `${withSuffix} | Quran Academee`.length <= 60;
   const schemaTitle = hasBrandPrefix
     ? `${currentDua.title} — Masnoon Duas`
-    : `${currentDua.title} (Masnoon Dua) | Quran Academee`;
+    : useSuffix
+      ? `${withSuffix} | Quran Academee`
+      : `${currentDua.title} | Quran Academee`;
 
   const duaGraphSchema = {
     '@context': 'https://schema.org',
