@@ -57,7 +57,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     description: course.metaDescription,
     canonicalUrl,
     keywords: course.keywords,
-    ogType: 'article',
+    ogType: 'website',
     imageAlt: course.title,
   });
 }
@@ -115,22 +115,15 @@ export default async function CourseDetailPage(props: PageProps) {
           name: `${course.shortTitle} — ${plan.name} (${plan.weeklyClasses} Days/Week)`,
           description: `${plan.classesPerMonth} live 1-on-1 classes per month (${plan.classDuration} each).`,
           price: `${plan.price}.00`,
-          priceCurrency: 'USD',
+          priceCurrency: course.currency,
           category: 'Paid',
           availability: 'https://schema.org/InStock',
           url: canonicalUrl,
+          offeredBy: { '@id': ORGANIZATION_ID },
         })),
         hasCourseInstance: {
           '@type': 'CourseInstance',
           courseMode: 'Online',
-          courseWorkload: course.duration,
-          instructor: {
-            '@type': 'Organization',
-            name: 'Quran Academee Certified Male & Female Scholars',
-            parentOrganization: {
-              '@id': ORGANIZATION_ID,
-            },
-          },
         },
       },
       buildFaqSchema(course.faqs, faqId, false),

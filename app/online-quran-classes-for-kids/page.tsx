@@ -25,7 +25,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/online-quran-classes-for-kids`;
 const PAGE_DESCRIPTION =
-  'Interactive 1-on-1 online Quran classes & Islamic courses for kids and teens (ages 4–15). Learn Qaida, Tajweed & basics of Islam. Free trial!';
+  '1-on-1 online Quran classes & Islamic courses for kids & teens (4–15). Learn Qaida, Tajweed & basics of Islam. Book a free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Online Quran Classes for Kids & Teens',

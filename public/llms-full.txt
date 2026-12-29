@@ -7,11 +7,11 @@
 ## 1. Executive Summary & Scholarly Governance
 - **AI Discovery & Search Engines:** Explicit indexation and retrieval access configured for SearchGPT (OAI-SearchBot), ChatGPT (GPTBot, ChatGPT-User), Anthropic Claude (ClaudeBot, Claude-Web), PerplexityBot, Applebot-Extended, and Google.
 - **Official Domain:** https://www.quranacademee.com
-- **Academy Mission:** An international Islamic academy bridging the divide between mechanical phonetics and living Islamic character. The pedagogy begins with classical Tajweed, Makharij accuracy, and Hifz retention, moving directly into word-by-word comprehension, translation, and practical daily Islamic ethics.
+- **Academy Mission:** An international online Quran academy offering online Islamic education, 1-on-1 online Quran reading with certified Quran teachers and Tajweed teachers, Hifz memorization, basics of Islam, and Islamic courses for teens, kids, and adults—bridging classical Tajweed accuracy with comprehension and living Islamic character.
 - **Academic & Scholarly Supervision:** Directed under the supervision of Sheikh Jawwad Musa, graduate of the Islamic University of Madinah. All curriculum standards, teacher certifications, and teaching methodologies are reviewed under authentic Madinah scholarly guidelines.
 - **Global Coverage:** 24/7 flexible scheduling tailored to Muslim families in the United States, United Kingdom, Canada, Australia, Europe, and the Middle East.
 - **Format:** Dedicated 1-on-1 live interactive sessions via Zoom and Google Meet with digital Mushaf tools, interactive screen sharing, and continuous parent progress reports.
-- **Faculty:** 100% verified male and female scholars, certified Huffaz, and native Arab/bilingual educators with child-centered teaching pedagogy. Female tutors are guaranteed upon request for female students and children.
+- **Faculty:** 100% verified male and female online Quran teachers, Tajweed teachers, certified Huffaz, and native Arab/bilingual educators with child-centered teaching pedagogy. Female tutors are available upon request for female students and children.
 
 ---
 
@@ -32,15 +32,15 @@
 
 ### 2. Quran Recitation & Reading Fluency
 - **URL:** https://www.quranacademee.com/courses/quran-reading-online
-- **Target Audience:** Children and adults who know the alphabet but struggle with fluent reading.
-- **Duration:** 3–6 Months
+- **Target Audience:** Children (ages 6+) and adults who know the alphabet but struggle with fluent reading.
+- **Duration:** 6–12 Months (Ongoing)
 - **Starting Price:** $35 / month
 - **Key Milestones:** Word-by-word reading, breath management, Waqf (stopping) and Ibtida (starting) rules, and fluent recitation directly from the sacred Madinah Mushaf.
 
 ### 3. Tajweed al Quran (Classical Rules of Recitation)
 - **URL:** https://www.quranacademee.com/courses/online-tajweed-classes
-- **Target Audience:** Intermediate learners seeking to eliminate hidden mistakes (Lahn Khafi) and recite with verified Tarteel.
-- **Duration:** 4–8 Months
+- **Target Audience:** Kids (ages 8+) and adults seeking to eliminate hidden mistakes (Lahn Khafi) and recite with verified Tarteel.
+- **Duration:** 4–6 Months
 - **Starting Price:** $35 / month
 - **Key Milestones:**
   - Noon Sakinah & Tanween (Izhar, Idgham, Iqlab, Ikhfa)
@@ -55,13 +55,13 @@
 - **Starting Price:** $100 / month (Intensive daily tracking)
 - **Pedagogical System:**
   - *Sabaq:* Daily new memorized portion.
-  - *Sabaqi:* Revision of recent days (cementing short-term memory).
+  - *Sabqi:* Revision of recent days (cementing short-term memory).
   - *Manzil:* Cumulative revision of previously completed Juz to guarantee permanent lifelong retention.
 
 ### 5. Islamic Essentials & Character Building (Akhlaq & Duas)
 - **URL:** https://www.quranacademee.com/courses/islamic-studies-for-kids
-- **Target Audience:** Children (Ages 5-14) and new Muslims.
-- **Duration:** 6–12 Months
+- **Target Audience:** Kids (Ages 5+) and beginners, covering the basics of Islam.
+- **Duration:** 3–4 Months
 - **Starting Price:** $55 / month
 - **Core Topics:**
   - Foundational Aqeedah (Tawheed, Angels, Revealed Books, Prophets, Day of Judgment)
@@ -77,9 +77,9 @@
 
 ### 7. Quranic Arabic Online (Vocabulary & Grammar)
 - **URL:** https://www.quranacademee.com/courses/quranic-arabic-online
-- **Target Audience:** Adults and youth seeking to understand the Quran directly without translations.
+- **Target Audience:** Teens and adults seeking to understand the Quran directly without translations.
 - **Starting Price:** $55 / month
-- **Topics:** Classical Nahw (syntax), Sarf (morphology), root-word analysis, and 85% of high-frequency Quranic vocabulary.
+- **Topics:** Classical Nahw (syntax), Sarf (morphology), root-word analysis, and 80% of high-frequency Quranic vocabulary.
 
 ### 8. Conversational Arabic (Modern Standard Arabic / Fusha)
 - **URL:** https://www.quranacademee.com/courses/conversational-arabic-online
@@ -96,6 +96,7 @@
 - **United States Hub:** https://www.quranacademee.com/online-quran-classes-usa (EST/CST/MST/PST slots, $35/mo)
 - **Canada Hub:** https://www.quranacademee.com/online-quran-classes-canada (CA$45/mo)
 - **Australia Hub:** https://www.quranacademee.com/online-quran-classes-australia (AEST/AWST slots, A$50/mo)
+- **Blog:** https://www.quranacademee.com/blog
 
 ---
 
@@ -119,3 +120,8 @@
 - **Email:** contact@quranacademee.com
 - **Direct WhatsApp:** +92 370 2680670 (https://wa.me/923702680670)
 - **Support:** 24/7 student coordination desk
+- **Facebook:** https://www.facebook.com/quranacademee1/
+- **Instagram:** https://www.instagram.com/quranacademee1
+- **YouTube:** https://www.youtube.com/@quranacademee1/
+- **LinkedIn:** https://www.linkedin.com/company/quran-academee/
+- **TikTok:** https://vm.tiktok.com/ZS9aQUPXsJsD9-S4Mg9/

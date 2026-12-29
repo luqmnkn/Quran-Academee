@@ -328,7 +328,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     courseName: 'Online Tajweed Classes',
     duration: 'Dedicated Student',
     snippet:
-      'We are proud to share the progress of one of our dedicated students. With regular Tajweed classes at Quran Academee, he has improved his fluency and pronunciation significantly.',
+      'We are proud to share the progress of one of our dedicated students. With regular Tajweed classes at Quran Academee, she has improved her fluency and pronunciation significantly.',
     thumbnailGradient: 'from-[#0e94d3]/20 via-[#1081b7]/25 to-[#116c9c]/30',
     videoUrl: '/video-reviews/Yusra.mp4',
   },
@@ -339,7 +339,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     courseName: 'Tajweed & Recitation',
     duration: 'Young Learner',
     snippet:
-      'Anabya is reading with proper tajweed rules , Mashallah she is 7 yrs old baby',
+      'Anabiya is reciting with proper Tajweed rules at just 7 years old, MashaAllah.',
     thumbnailGradient: 'from-[#1081b7]/30 via-[#38aae3]/20 to-[#116c9c]/40',
     videoUrl: '/video-reviews/Anabya.mp4',
   },
@@ -350,7 +350,7 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     courseName: 'Quran Recitation Session',
     duration: 'Dedicated Student',
     snippet:
-      'Alhamdulillah! Listen to the beautiful recitation of our student. MashaAllah, his hard work and love for the Quran is truly inspiring.',
+      'Alhamdulillah! Listen to the beautiful recitation of our student. MashaAllah, her hard work and love for the Quran is truly inspiring.',
     thumbnailGradient: 'from-amber-500/20 via-[#1081b7]/25 to-[#0B3951]/20',
     videoUrl: '/video-reviews/khadija.mp4',
   },

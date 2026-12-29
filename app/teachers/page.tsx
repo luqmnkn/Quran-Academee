@@ -24,7 +24,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/teachers`;
 const PAGE_DESCRIPTION =
-  'Meet verified online Quran teachers & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English for 1-on-1 classes.';
+  'Meet verified online Quran & Tajweed teachers at Quran Academee. Certified male & female scholars fluent in English, 1-on-1.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Certified Online Quran & Tajweed Teachers',

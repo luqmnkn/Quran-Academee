@@ -7,14 +7,15 @@ export interface LeadData {
   country: string;
   courseInterest: string;
   preferredTime?: string;
+  teacherPreference?: string;
   message: string;
   plan: string;
 }
 
 declare global {
   interface Window {
-    dataLayer: any[];
-    gtag?: (...args: any[]) => void;
+    dataLayer: Record<string, unknown>[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -40,6 +41,8 @@ export function trackLeadSubmission(data: LeadData) {
         value: 1,
         course_interest: data.courseInterest,
         country: data.country,
+        preferred_time: data.preferredTime || 'Flexible / Any Time',
+        teacher_preference: data.teacherPreference || 'any',
         plan_selected: data.plan || 'None',
       });
     }

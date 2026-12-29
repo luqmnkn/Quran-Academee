@@ -16,7 +16,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/reviews`;
 const PAGE_DESCRIPTION =
-  'Watch student video recitations and read verified parent reviews for Quran Academee. 98% satisfaction in Tajweed, Hifz & online Quran reading.';
+  'Student recitation videos & parent reviews for Quran Academee. See 98% satisfaction across Tajweed, Hifz & online Quran reading.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Verified Student & Parent Reviews',

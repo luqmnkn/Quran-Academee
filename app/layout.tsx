@@ -25,7 +25,7 @@ const bingVerification =
   process.env.BING_SITE_VERIFICATION;
 
 const DEFAULT_DESCRIPTION =
-  'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. Book a 3-day free trial.';
+  'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. 3-day free trial.';
 
 export const metadata: Metadata = {
   title: {
@@ -180,12 +180,21 @@ const organizationAndWebsiteSchema = {
         '@type': 'OfferCatalog',
         name: 'Online Quran & Islamic Education Courses',
         itemListElement: COURSES_DATA.map((course) => ({
-          '@type': 'Course',
-          '@id': `${SITE_URL}/courses/${course.slug}#course`,
-          name: course.title,
-          description: course.answerFirstSummary,
+          '@type': 'Offer',
+          price: `${course.startingPrice}.00`,
+          priceCurrency: course.currency,
+          category: 'Paid',
+          availability: 'https://schema.org/InStock',
           url: `${SITE_URL}/courses/${course.slug}`,
-          provider: { '@id': ORGANIZATION_ID },
+          offeredBy: { '@id': ORGANIZATION_ID },
+          itemOffered: {
+            '@type': 'Course',
+            '@id': `${SITE_URL}/courses/${course.slug}#course`,
+            name: course.title,
+            description: course.answerFirstSummary,
+            url: `${SITE_URL}/courses/${course.slug}`,
+            provider: { '@id': ORGANIZATION_ID },
+          },
         })),
       },
     },

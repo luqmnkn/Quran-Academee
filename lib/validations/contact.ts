@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Regex for international phone numbers (e.g. +1 555 123 4567, +923001234567, 03001234567)
+// Regex for international phone numbers (e.g. +1 555 123 4567, +44 7700 900077, +923001234567)
 const phoneRegex = /^(\+?\d{1,4}[\s-]?)?\(?\d{1,4}\)?[\s-]?\d{1,4}[\s-]?\d{1,9}$/;
 
 /**
@@ -44,9 +44,14 @@ export const contactSchema = z.object({
   preferredTime: z
     .string()
     .trim()
-    .max(100)
+    .max(120)
     .optional()
     .default('Flexible / Any Time'),
+
+  teacherPreference: z
+    .enum(['any', 'female', 'male'])
+    .optional()
+    .default('any'),
 
   message: z
     .string()
@@ -61,55 +66,4 @@ export const contactSchema = z.object({
   botField: z.string().trim().optional().or(z.literal('')),
 });
 
-/**
- * Validation schema for audio recitation submissions
- */
-export const recitationSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, { message: 'Full Name is required' })
-    .max(100),
-
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .email({ message: 'Please enter a valid email address' }),
-
-  phone: z
-    .string()
-    .trim()
-    .regex(phoneRegex, { message: 'Please enter a valid phone number' }),
-
-  country: z
-    .string()
-    .trim()
-    .min(1, { message: 'Country is required' }),
-
-  audio: z
-    .string()
-    .min(1, { message: 'Recitation audio recording is required' }),
-
-  notes: z
-    .string()
-    .trim()
-    .max(500, { message: 'Notes cannot exceed 500 characters' })
-    .optional()
-    .or(z.literal(''))
-    .transform((val) => (val === '' ? undefined : val)),
-});
-
-/**
- * Validation schema for admin/scholar feedback submissions
- */
-export const feedbackSchema = z.object({
-  recitationId: z.string().min(1, { message: 'Recitation ID is required' }),
-  recommendedCourse: z.string().min(1, { message: 'Recommended course is required' }),
-  feedbackText: z.string().min(10, { message: 'Feedback text must be at least 10 characters' }),
-  token: z.string().min(1, { message: 'Admin authentication token is required' }),
-});
-
 export type ContactInput = z.infer<typeof contactSchema>;
-export type RecitationInput = z.infer<typeof recitationSchema>;
-export type FeedbackInput = z.infer<typeof feedbackSchema>;

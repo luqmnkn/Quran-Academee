@@ -24,7 +24,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/learn-quran-online-for-adults`;
 const PAGE_DESCRIPTION =
-  'Private 1-on-1 online Quran classes for adults. Master online Quran reading, Tajweed & Arabic with a certified Quran teacher 24/7. Free trial!';
+  'Private 1-on-1 online Quran classes for adults. Learn online Quran reading, Tajweed & Arabic with a Quran teacher 24/7. Free trial.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Learn Quran Online for Adults (1-on-1)',

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Globe, ChevronDown } from 'lucide-react';
+import { Check, Globe, ChevronDown, ShieldCheck } from 'lucide-react';
 
 interface PricingProps {
   onBookTrial?: (planName: string, planDetails: string) => void;
@@ -10,16 +11,22 @@ interface PricingProps {
 
 import worldCountries from 'world-countries';
 
+interface WorldCountryEntry {
+  cca2: string;
+  name: { common: string };
+  flag: string;
+}
+
 const PRESET_COUNTRIES: Record<string, { symbol: string; rate: number }> = {
   US: { symbol: '$', rate: 1.0 },
   GB: { symbol: '£', rate: 0.8 },
-  CA: { symbol: 'CA$', rate: 1.35 },
+  CA: { symbol: 'CA$', rate: 1.29 },
   AU: { symbol: 'A$', rate: 1.5 },
   SA: { symbol: 'SR ', rate: 3.75 },
   AE: { symbol: 'AED ', rate: 3.67 },
 };
 
-const COUNTRIES = worldCountries.map((c: any) => {
+const COUNTRIES = (worldCountries as WorldCountryEntry[]).map((c) => {
   const code = c.cca2.toUpperCase();
   const preset = PRESET_COUNTRIES[code];
   return {
@@ -574,16 +581,19 @@ const COURSE_INFO = {
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export default function Pricing({
-  onBookTrial = (plan, details) => console.log('Booked:', plan, details),
+  onBookTrial,
 }: PricingProps) {
-  const handleBookTrial = (planName: string, planDetails: string) => {
-    if (onBookTrial && onBookTrial.toString() !== '() => {}') {
+  const handleBookTrial = (planName: string, planDetails: string, courseTitle?: string) => {
+    if (onBookTrial) {
       onBookTrial(planName, planDetails);
     }
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       params.set('trial', 'true');
       params.set('plan', planName);
+      if (courseTitle) {
+        params.set('course', courseTitle);
+      }
       if (planDetails) {
         params.set('details', planDetails);
       }
@@ -966,7 +976,6 @@ export default function Pricing({
                     className="absolute right-0 mt-2 w-52 bg-white border border-sky-100 rounded-2xl shadow-xl py-2 z-50 overflow-hidden text-left"
                   >
                     {PRICING_CATEGORIES.map((category) => {
-                      const iconName = category.icon;
                       const isActive = activeTab === category.id;
                       return (
                         <button
@@ -995,7 +1004,6 @@ export default function Pricing({
         {/* Course Selector Cards (Desktop Only) */}
         <div className="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 max-w-6xl mx-auto mb-14 px-4">
           {PRICING_CATEGORIES.map((category) => {
-            const iconName = category.icon;
             const isActive = activeTab === category.id;
             return (
               <button
@@ -1130,7 +1138,8 @@ export default function Pricing({
 
                   <div className="pt-8 mt-auto">
                     <button
-                      onClick={() => handleBookTrial(plan.name, planDetailsString)}
+                      type="button"
+                      onClick={() => handleBookTrial(`${activeCategory.title} - ${plan.name}`, planDetailsString, activeCategory.title)}
                       className={`w-full py-4 px-5 font-display font-black text-xs uppercase tracking-widest rounded-none transition-all duration-300 cursor-pointer flex items-center justify-center space-x-1.5 ${
                         isActiveCard
                           ? 'bg-gradient-to-r from-[#1C8DC8] via-[#3D8DC3] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white shadow-[0_12px_32px_rgba(28,141,200,0.28)] hover:shadow-[0_16px_40px_rgba(28,141,200,0.42)] hover:-translate-y-0.5 active:translate-y-0 border-0'
@@ -1145,6 +1154,26 @@ export default function Pricing({
             })}
           </motion.div>
         </AnimatePresence>
+
+        {/* Trust & Billing Assurance Bar */}
+        <div className="max-w-5xl mx-auto mt-10 bg-white border border-sky-100 rounded-2xl px-6 py-4 shadow-sm flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-600 font-medium">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#0B3951]">
+            <ShieldCheck size={15} className="text-[#1C8DC8]" />
+            3-Day 100% Free Trial (No Card Required)
+          </span>
+          <span className="hidden sm:inline text-slate-300">|</span>
+          <span>No Long-Term Contracts</span>
+          <span className="hidden sm:inline text-slate-300">|</span>
+          <span>Visa, Mastercard, Amex &amp; PayPal</span>
+          <span className="hidden sm:inline text-slate-300">|</span>
+          <Link href="/refund-policy" className="text-[#1C8DC8] font-bold hover:underline">
+            48h Prorated Refund Guarantee
+          </Link>
+          <span className="hidden sm:inline text-slate-300">|</span>
+          <Link href="/teachers" className="text-[#1C8DC8] font-bold hover:underline">
+            Meet Our Certified Teachers
+          </Link>
+        </div>
       </div>
 
       {/* SECTION 2: Custom "Make Your Own Plan" Card (100vh on all screens) */}
@@ -1334,9 +1363,10 @@ export default function Pricing({
               </div>
 
               <button
+                type="button"
                 onClick={() => {
                   const details = `Custom: ${courseData.label} - ${customDays} Days/Week (${selectedDaysList.join(', ')}) - ${customDuration} (${customDays * 4} Classes/Month) - ${currentCountry.symbol}${customPriceConverted}/month`;
-                  handleBookTrial('Custom Plan', details);
+                  handleBookTrial(`${courseData.label} - Custom Plan`, details, courseData.label);
                 }}
                 className="w-full bg-gradient-to-r from-[#1C8DC8] via-[#3D8DC3] to-[#146299] hover:from-[#146299] hover:to-[#1C8DC8] text-white font-display font-black text-xs uppercase tracking-widest py-4 rounded-none transition-all duration-300 shadow-[0_12px_32px_rgba(28,141,200,0.28)] hover:shadow-[0_16px_40px_rgba(28,141,200,0.42)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border-0 mt-2"
               >

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Play, X } from 'lucide-react';
 import imghero from '../public/images/imghero.png';
@@ -42,7 +43,7 @@ function SheikhJawwadSection() {
           Under the supervision of
         </span>
         <h2 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-[#0B3951] leading-tight">
-          Sheikh Jawwad Moosa
+          Sheikh Jawwad Musa
         </h2>
         <p className="font-sans text-xs sm:text-base text-slate-600 leading-snug">
           Graduated from Madinah University
@@ -105,7 +106,7 @@ function HeroVideoReviews({
 }
 
 
-export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
+export default function Hero({ onOpenTrialModal }: HeroProps) {
   const [videoList, setVideoList] = useState<VideoTestimonial[]>(VIDEO_TESTIMONIALS);
   const [selectedVideoIndex, setSelectedVideoIndex] = useState<number | null>(null);
 
@@ -147,7 +148,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedVideoIndex]);
+  }, [selectedVideoIndex, videoList.length]);
 
   // Lock scroll when video modal is open
   useEffect(() => {
@@ -160,19 +161,6 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
       document.body.style.overflow = '';
     };
   }, [selectedVideoIndex]);
-
-  const handleScrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
 
   return (
     <section 
@@ -228,12 +216,12 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
               </button>
 
-              <button
-                onClick={() => window.location.href = '/pricing'}
+              <Link
+                href="/pricing"
                 className="bg-white/80 backdrop-blur-md border border-[#1C8DC8]/30 hover:border-[#1C8DC8] text-[#146299] font-extrabold text-xs sm:text-base px-6 sm:px-8 py-4 sm:py-4.5 rounded-none transition-all duration-300 shadow-[0_8px_24px_rgba(28,141,200,0.08)] hover:shadow-[0_12px_32px_rgba(28,141,200,0.18)] hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center cursor-pointer whitespace-nowrap"
               >
                 Choose Plan
-              </button>
+              </Link>
             </motion.div>
 
             {/* Sheikh Jawwad Section (after two buttons) */}
@@ -333,12 +321,12 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
               <ChevronRight className="w-4 h-4" />
             </button>
 
-            <button
-              onClick={() => window.location.href = '/pricing'}
+            <Link
+              href="/pricing"
               className="w-1/2 border border-[#1C8DC8]/30 text-[#146299] bg-white/80 backdrop-blur font-bold text-xs py-3.5 rounded-none shadow-[0_8px_20px_rgba(28,141,200,0.08)] flex items-center justify-center cursor-pointer whitespace-nowrap active:scale-98"
             >
               Choose Plan
-            </button>
+            </Link>
           </motion.div>
 
           {/* Sheikh Jawwad Section (after two buttons and before review cards) */}
@@ -364,7 +352,7 @@ export default function Hero({ onSubmitInquiry, onOpenTrialModal }: HeroProps) {
 
       {/* FULL-SIZE VIDEO MODAL WITH BLURRED BACKDROP & PREV/NEXT CONTROLS */}
       {activeVideo && selectedVideoIndex !== null && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-between items-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-2xl transition-all">
+        <div role="dialog" aria-modal="true" aria-label={`${activeVideo.studentName} recitation video`} className="fixed inset-0 z-50 flex flex-col justify-between items-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-2xl transition-all">
           {/* Ambient Video Background Blur */}
           <video
             src={activeVideo.videoUrl}

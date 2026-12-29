@@ -12,7 +12,7 @@ import {
 
 const PAGE_URL = `${SITE_URL}/privacy-policy`;
 const PAGE_DESCRIPTION =
-  'Read the Quran Academee Privacy Policy to understand how we collect, use, and protect your personal information during online Quran classes.';
+  'Read the Quran Academee Privacy Policy on how we collect, use & protect your personal data during online Quran classes.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',

@@ -5,6 +5,7 @@ import { COURSES_DATA } from '@/lib/coursesData';
 import { FAQS } from '@/data';
 import {
   DEFAULT_OG_IMAGE_PATH,
+  DEFAULT_OG_IMAGE_SIZE,
   ORGANIZATION_ID,
   SITE_URL,
   TARGET_KEYWORDS,
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
     absolute: 'Online Quran Classes & Islamic Education | Quran Academee',
   },
   description:
-    'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. Book a 3-day free trial.',
+    'Online Islamic education & 1-on-1 Quran reading with certified Quran & Tajweed teachers for kids, teens & adults. 3-day free trial.',
   canonicalUrl: SITE_URL,
   keywords: [
     ...TARGET_KEYWORDS,
@@ -44,11 +45,14 @@ const homePageSchema = {
       description:
         'International online Quran academy offering live 1-on-1 online Islamic education, online Quran reading, certified Quran and Tajweed teachers, basics of Islam, and Islamic courses for teens, kids, and adults.',
       isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
       about: { '@id': ORGANIZATION_ID },
       mainEntity: { '@id': `${SITE_URL}/#featured-courses` },
       primaryImageOfPage: {
         '@type': 'ImageObject',
         url: `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`,
+        width: DEFAULT_OG_IMAGE_SIZE.width,
+        height: DEFAULT_OG_IMAGE_SIZE.height,
       },
       inLanguage: 'en-US',
     },
