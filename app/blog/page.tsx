@@ -65,6 +65,23 @@ export default function BlogPage() {
         isPartOf: { '@id': WEBSITE_ID },
         publisher: { '@id': ORGANIZATION_ID },
         breadcrumb: { '@id': breadcrumbId },
+        ...(BLOG_POSTS.length > 0
+          ? {
+              blogPost: BLOG_POSTS.map((post) => ({
+                '@type': 'BlogPosting',
+                '@id': `${SITE_URL}/blog/${post.slug}#article`,
+                headline: post.title,
+                description: post.metaDescription || post.excerpt,
+                url: `${SITE_URL}/blog/${post.slug}`,
+                datePublished: post.publishedAt,
+                dateModified: post.updatedAt || post.publishedAt,
+                author: {
+                  '@type': 'Person',
+                  name: post.author,
+                },
+              })),
+            }
+          : {}),
       },
       buildBreadcrumbSchema(
         [
@@ -119,7 +136,7 @@ export default function BlogPage() {
             {BLOG_POSTS.map((post) => (
               <article
                 key={post.slug}
-                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md hover:border-[#1C8DC8]/40 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
@@ -128,16 +145,27 @@ export default function BlogPage() {
                     </span>
                     <span>{post.readTime}</span>
                   </div>
-                  <h2 className="font-display font-bold text-xl text-[#0B3951] mb-2 leading-snug">
-                    {post.title}
+                  <h2 className="font-display font-bold text-xl text-[#0B3951] group-hover:text-[#116c9c] transition-colors mb-2 leading-snug">
+                    <Link href={`/blog/${post.slug}`} className="hover:underline">
+                      {post.title}
+                    </Link>
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {post.excerpt}
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-xs text-slate-500">
-                  <span>{post.author}</span>
-                  <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+                <div className="pt-4 border-t border-slate-100 space-y-3">
+                  <div className="flex items-center justify-between text-xs text-slate-500">
+                    <span>{post.author}</span>
+                    <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+                  </div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1081b7] hover:text-[#116c9c] transition-colors"
+                  >
+                    <span>Read Full Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </article>
             ))}

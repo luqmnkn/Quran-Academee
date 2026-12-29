@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Layers, ArrowLeft, Download, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SURAHS, JUZ_LIST } from '@/lib/quranData';
 import ResourceFooter from '@/components/ResourceFooter';
+import ResourceTrialCta from '@/components/ResourceTrialCta';
 import QuranInteractiveReader from '@/components/QuranInteractiveReader';
 
 export default function OnlineReaderPage() {
@@ -34,6 +35,13 @@ export default function OnlineReaderPage() {
       <div className="max-w-7xl mx-auto space-y-3 sm:space-y-4 w-full">
         {/* Semantic H1 for SEO & Accessibility */}
         <h1 className="sr-only">Read Holy Quran Online (114 Surahs &amp; 30 Juz) - Quran Academee</h1>
+
+        {/* Conversion Banner for Informational Readers */}
+        <ResourceTrialCta
+          compact={true}
+          title={`Recite ${contentType === 'surah' ? `Surah ${currentTitle}` : currentTitle} with a Certified Tajweed Teacher`}
+          courseName={contentType === 'juz' ? 'Quran Memorization (Hifz)' : 'Quran Recitation & Reading'}
+        />
 
         {/* Reader Container */}
         <div className="bg-white rounded-none shadow-2xl border border-[#38aae3]/25 relative w-full max-w-full">

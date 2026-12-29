@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Download } from 'lucide-react';
 import { SURAHS, JUZ_LIST, DUAS, getJuzSlug, getJuzParaName, getSurahSlug } from '@/lib/quranData';
 import ResourceFooter from '@/components/ResourceFooter';
+import ResourceTrialCta from '@/components/ResourceTrialCta';
 import QuranPdfViewer from '@/components/QuranPdfViewerWrapper';
 
 export default function DownloadsClient() {
@@ -192,6 +193,24 @@ export default function DownloadsClient() {
               <Download className="w-4 h-4" />
               <span>Download {resourceCategory === 'duas' ? 'Dua Image' : 'PDF Document'}</span>
             </a>
+
+            <ResourceTrialCta
+              compact={true}
+              title={
+                resourceCategory === 'duas'
+                  ? 'Learn Duas & Islamic Studies 1-on-1'
+                  : resourceCategory === 'juz'
+                  ? 'Need Hifz or Juz Revision Support?'
+                  : 'Practice Quran Recitation with a Live Teacher'
+              }
+              courseName={
+                resourceCategory === 'duas'
+                  ? 'Islamic Essentials & Duas'
+                  : resourceCategory === 'juz'
+                  ? 'Quran Memorization (Hifz)'
+                  : 'Quran Recitation & Reading'
+              }
+            />
           </div>
 
           {/* Right Column (7 Cols): Live Preview */}
