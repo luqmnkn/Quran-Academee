@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageTitle = `Para ${juz.id} (${paraName}) PDF Download`;
   const fullTitle = `${pageTitle} | Quran Academee`;
   const pageDescription = truncateSnippet(
-    `Free printable PDF for Para ${juz.id} (${paraName}), covering ${juz.startSurah}. Clear Arabic script for Quran reading, Tajweed & Hifz.`,
+    `Free printable PDF for Para ${juz.id} (${paraName}), covering ${juz.startSurah}. Clear Arabic text for reading & Hifz.`,
     150
   );
   const canonicalUrl = `${SITE_URL}/resources/downloads/juz/${getJuzSlug(juz)}`;

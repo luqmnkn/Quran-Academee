@@ -19,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Always use the www version as the canonical base
   const baseUrl = SITE_URL;
 
-  const updatedTodayLastModified = new Date('2026-12-29T00:00:00.000Z');
+  const updatedTodayLastModified = new Date('2026-12-31T00:00:00.000Z');
+  const prevSeoLastModified = new Date('2026-12-29T00:00:00.000Z');
   const coreLastModified = new Date('2026-12-21T00:00:00.000Z');
   const stableCoreLastModified = new Date('2026-12-18T00:00:00.000Z');
   const resourceLastModified = new Date('2026-12-21T00:00:00.000Z');
@@ -46,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 8 core courses
   const courseUrls: MetadataRoute.Sitemap = COURSES_DATA.map((course) => ({
     url: `${baseUrl}/courses/${course.slug}`,
-    lastModified: updatedTodayLastModified,
+    lastModified: prevSeoLastModified,
     changeFrequency: 'weekly',
     priority: 0.85,
   }));
@@ -78,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 30 Para / Juz PDF download pages
   const juzUrls: MetadataRoute.Sitemap = JUZ_LIST.map((juz) => ({
     url: `${baseUrl}/resources/downloads/juz/${getJuzSlug(juz)}`,
-    lastModified: resourceLastModified,
+    lastModified: updatedTodayLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
@@ -86,11 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // All 28 Daily Masnoon Duas pages
   const duaUrls: MetadataRoute.Sitemap = DUAS.map((dua) => ({
     url: `${baseUrl}/resources/downloads/dua/${dua.slug}`,
-    lastModified:
-      !dua.title.toLowerCase().includes('quran academee') &&
-      `${dua.title} (Masnoon Dua) | Quran Academee`.length > 60
-        ? updatedTodayLastModified
-        : resourceLastModified,
+    lastModified: updatedTodayLastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
     images: [`${baseUrl}${encodeURI(dua.imagePath)}`],
@@ -99,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Downloadable booklet resources (e.g., daily-duas handbook)
   const bookletUrls: MetadataRoute.Sitemap = DOWNLOADABLE_RESOURCES.map((r) => ({
     url: `${baseUrl}/resources/downloads/${r.id}`,
-    lastModified: resourceLastModified,
+    lastModified: updatedTodayLastModified,
     changeFrequency: 'monthly',
     priority: 0.7,
     images: [`${baseUrl}${encodeURI(r.thumbnail)}`],
@@ -144,13 +141,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/resources/read`,
-      lastModified: resourceHubLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/resources/downloads`,
-      lastModified: resourceLastModified,
+      lastModified: updatedTodayLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -166,7 +163,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Trust & Profile pages
     {
       url: `${baseUrl}/about`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
       images: [
@@ -198,26 +195,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Audience pillar pages
     {
       url: `${baseUrl}/online-quran-classes-for-kids`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/learn-quran-online-for-adults`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/female-quran-teacher-online`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
     // Country targeted geo pages
     {
       url: `${baseUrl}/online-quran-classes-uk`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
       alternates: {
@@ -226,7 +223,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/online-quran-classes-usa`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
       alternates: {
@@ -235,7 +232,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/online-quran-classes-canada`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
       alternates: {
@@ -244,7 +241,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/online-quran-classes-australia`,
-      lastModified: updatedTodayLastModified,
+      lastModified: prevSeoLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
       alternates: {

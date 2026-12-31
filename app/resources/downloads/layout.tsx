@@ -7,7 +7,7 @@ const DOWNLOADS_DESCRIPTION =
 
 export const metadata: Metadata = buildPageMetadata({
   title: {
-    default: 'Download Holy Quran & Daily Masnoon Duas PDFs',
+    default: 'Free Quran & Masnoon Duas PDF Downloads',
     template: `%s | ${SITE_NAME}`,
   },
   description: DOWNLOADS_DESCRIPTION,
@@ -19,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
     'Masnoon Duas PDF',
     'online quran reading',
   ],
-  ogTitle: 'Download Holy Quran & Daily Masnoon Duas PDFs | Quran Academee',
+  ogTitle: 'Free Quran & Masnoon Duas PDF Downloads | Quran Academee',
   imageAlt: 'Download Holy Quran and Duas PDFs — Quran Academee',
 });
 

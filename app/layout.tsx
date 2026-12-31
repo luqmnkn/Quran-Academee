@@ -155,7 +155,7 @@ const organizationAndWebsiteSchema = {
         'https://www.instagram.com/quranacademee1',
         'https://www.youtube.com/@quranacademee1/',
         'https://www.linkedin.com/company/quran-academee/',
-        'https://vm.tiktok.com/ZS9aQUPXsJsD9-S4Mg9/',
+        'https://www.tiktok.com/@quranacademee1',
       ],
       knowsAbout: [
         'Online Islamic Education',

@@ -77,7 +77,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://vm.tiktok.com/ZS9aQUPXsJsD9-S4Mg9/"
+                href="https://www.tiktok.com/@quranacademee1"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-[#000000] text-white flex items-center justify-center transition-all duration-300 border border-transparent shadow-md hover:shadow-[0_0_15px_rgba(0,0,0,0.4)] hover:-translate-y-1 transform group"

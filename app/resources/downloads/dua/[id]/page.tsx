@@ -52,10 +52,20 @@ export async function generateMetadata({ params }: DuaDetailPageProps): Promise<
     : useSuffix
       ? `${withSuffix} | Quran Academee`
       : `${currentDua.title} | Quran Academee`;
-  const pageDescription = truncateSnippet(
-    `${currentDua.description} Download printable Dua card with Arabic script and English translation.`,
-    150
-  );
+  const rawDescription = currentDua.description.replace(/\s+/g, ' ').trim();
+  const longCandidate = `${rawDescription} Free printable Arabic & English Dua card.`;
+  const shortCandidate = `${rawDescription} Printable Arabic & English card.`;
+  const firstClause = rawDescription.split(' to help ')[0].replace(/[.,;:\s]+$/, '');
+  const pageDescription =
+    longCandidate.length <= 150
+      ? longCandidate
+      : shortCandidate.length <= 150
+        ? shortCandidate
+        : rawDescription.length <= 150
+          ? rawDescription
+          : firstClause.length >= 60 && firstClause.length <= 118
+            ? `${firstClause}. Free printable Dua card.`
+            : truncateSnippet(rawDescription, 150);
   const canonicalUrl = `${SITE_URL}/resources/downloads/dua/${currentDua.slug}`;
   const encodedImage = encodeURI(currentDua.imagePath);
 

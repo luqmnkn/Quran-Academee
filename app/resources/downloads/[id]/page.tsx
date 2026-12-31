@@ -40,10 +40,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const pageTitle = `${resource.title} Free PDF`;
   const fullTitle = `${pageTitle} | Quran Academee`;
-  const pageDescription = truncateSnippet(
-    `${resource.description} Free ${resource.format} (${resource.fileSize}, ${resource.pages} pages).`,
-    150
-  );
+  const normalizedDescription = resource.description.replace(/\s+/g, ' ').trim();
+  const fullCandidate = `${normalizedDescription} Free ${resource.format} (${resource.fileSize}, ${resource.pages} pages).`;
+  const pageDescription =
+    fullCandidate.length <= 150
+      ? fullCandidate
+      : normalizedDescription.length <= 150
+        ? normalizedDescription
+        : truncateSnippet(normalizedDescription, 150);
   const canonicalUrl = `${SITE_URL}/resources/downloads/${resource.id}`;
 
   return buildPageMetadata({

@@ -14,7 +14,7 @@ const PAGE_DESCRIPTION =
   'Read the Holy Quran online across all 114 Surahs & 30 Juz with audio recitations and interactive digital Mushaf for desktop and mobile.';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Read Holy Quran Online (114 Surahs & 30 Juz)',
+  title: 'Read Quran Online (114 Surahs & 30 Juz)',
   description: PAGE_DESCRIPTION,
   canonicalUrl: PAGE_URL,
   keywords: [
@@ -36,7 +36,7 @@ const readPageSchema = {
       '@type': 'WebPage',
       '@id': `${PAGE_URL}#webpage`,
       url: PAGE_URL,
-      name: 'Read Holy Quran Online (114 Surahs & 30 Juz) | Quran Academee',
+      name: 'Read Quran Online (114 Surahs & 30 Juz) | Quran Academee',
       description:
         'Interactive digital Quran reader featuring complete Arabic script, English translations, and verse-by-verse audio recitations.',
       inLanguage: ['ar', 'en'],
